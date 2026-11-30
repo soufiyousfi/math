@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افهم دروسي: محور قطعة مستقيم وخواصه (الثانية متوسط)</title>
+<meta name="description" content="افهم وأبرّر: الخاصية من الكتاب، لماذا هي صحيحة، شكل متحرك، حساب وبرهان تكملهما بنفسك، خطأ شائع، وخلاصة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="افهم دروسي (الثانية متوسط): محور قطعة مستقيم وخواصه — كيف ولماذا">
+<meta property="og:description" content="افهم وأبرّر: الخاصية من الكتاب، لماذا هي صحيحة، شكل متحرك، حساب وبرهان تكملهما بنفسك، خطأ شائع، وخلاصة.">
+<meta property="og:image" content="https://soufiyousfi.github.io/math/2m/t1/fahm/img/fahm-m2-0-a-mihwar-fb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://soufiyousfi.github.io/math/2m/t1/fahm/fahm-m2-0-a-mihwar.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--b1:#123a63;--b2:#1d6fa5;--y:#f5c518;--ink:#1d2433;--mut:#5b6474;--bg:#f7f4ec;--card:#fff;--line:#e3ddd0;
+--c1:#1f5fd1;--c2:#d62839;--c3:#7a3fe0;--c4:#0f9960;--c5:#e07a10;--give:#e8f0ff;--prop:#e6f6ee;--conc:#fff4c2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.8;
+background-image:linear-gradient(#ece6d8 1px,transparent 1px),linear-gradient(90deg,#ece6d8 1px,transparent 1px);background-size:28px 28px}
+header.top{background:var(--b1);color:#fff;padding:14px 16px 12px;border-bottom:5px solid var(--y)}
+header .school{font-size:13px;opacity:.9}
+header .badge{display:inline-block;background:var(--y);color:#3a2c00;border-radius:16px;padding:1px 12px;font-size:15px;font-weight:700;margin:6px 0 2px}
+header h1{margin:4px 0 2px;font-size:26px;line-height:1.4}
+header .sub{font-size:14px;opacity:.95}
+nav.toc{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:18px;padding:2px 12px;background:#fbfaf6}
+main{max-width:760px;margin:0 auto;padding:14px 16px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 18px;border-right:6px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h2{margin:0 0 8px;font-size:22px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.card h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;font-size:18px;flex:0 0 auto}
+.k1{--c:var(--c1)}.k2{--c:var(--c2)}.k3{--c:var(--c3)}.k4{--c:var(--c4)}.k5{--c:var(--c5)}.k6{--c:var(--b1)}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Times New Roman",Georgia,serif;font-size:1.07em;font-weight:700;white-space:nowrap}
+.mb{direction:ltr;text-align:center;font-family:"Times New Roman",Georgia,serif;font-size:1.12em;font-weight:700;margin:6px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}
+.sq>span{border-top:2px solid currentColor;padding:0 2px;margin-right:1px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.book{background:#fbfaf6;border:1px dashed #c9bfa8;border-radius:12px;padding:8px 12px;margin:8px 0}
+.book .src{font-size:14px;color:var(--mut)}
+.ifthen{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+.ifthen div{padding:6px 12px}
+.ifthen .if{background:var(--give)}
+.ifthen .then{background:var(--conc)}
+.lbl{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:0 8px;margin-left:6px;color:#fff}
+.lbl.lg{background:var(--c1)}.lbl.lp{background:var(--c4)}.lbl.lc{background:#9a7400}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:440px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+figure svg text{direction:ltr;unicode-bidi:bidi-override}
+figcaption{font-size:14px;color:var(--mut)}
+.mv{transition:transform 1.4s ease-in-out,opacity .8s;transform-box:view-box}
+.btn{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--b2);color:#fff;min-height:48px;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--b1);border:2px solid var(--b2)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.slider{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}
+.slider input{flex:1;height:34px;accent-color:var(--b2);direction:ltr}
+.think{background:#fff8e1;border:1px solid #f0d27a;border-radius:12px;padding:8px 12px;margin:10px 0}
+.think b{color:#8a6100}
+.task{font-weight:700;color:var(--b1)}
+.sol{display:none;margin-top:10px}
+.sol.on{display:block}
+table.why{width:100%;border-collapse:collapse;margin:6px 0;font-size:17px}
+table.why th{background:var(--b1);color:#fff;padding:6px 8px;font-size:16px}
+table.why td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.why td:first-child{width:42%;text-align:center;background:#fbfaf6}
+.proof p{margin:6px 0;padding:6px 10px;border-radius:10px}
+.proof .g{background:var(--give)}
+.proof .p{background:var(--prop)}
+.proof .c{background:var(--conc);font-weight:700}
+input.bl{font:inherit;font-weight:700;font-size:18px;width:var(--w,4.2em);min-height:40px;border:2px dashed #8aa4c8;border-radius:8px;padding:0 4px;text-align:center;background:#fff;color:var(--ink);direction:ltr;vertical-align:middle}
+input.bl.ar{direction:rtl}
+input.bl::placeholder{font-size:13px;color:#9aa6ba;font-weight:600}
+.chs{font-size:14px;color:#5a6478;font-weight:600;margin-inline-start:4px;white-space:nowrap}
+input.bl.ok{border:2px solid var(--c4);background:#e6f6ee}
+input.bl.ko{border:2px solid var(--c2);background:#fdecee}
+input.bl.sh{border:2px solid var(--b2);background:#e8f0ff}
+.hint{display:block;font-size:15px;color:#8a1c28;margin-top:2px}
+.fb{font-weight:700;min-height:1.6em;text-align:center}
+.fb.ok{color:var(--c4)}.fb.ko{color:var(--c2)}
+.wrong{background:#fdecee;border:1px solid #f2b8bf;border-radius:12px;padding:8px 12px}
+.wrong .x{color:var(--c2);font-weight:700}
+.tool{width:100%;border-collapse:collapse;font-size:17px}
+.tool td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+.tool td:first-child{font-weight:700;width:42%;background:#f2f6fb}
+.tmpl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tmpl span{border-radius:10px;padding:2px 12px;font-weight:700}
+.tmpl .a{background:var(--give)}.tmpl .b{background:var(--prop)}.tmpl .c{background:var(--conc)}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:15px;color:var(--mut)}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:10px 16px 24px}
+footer a{color:var(--b2)}
+@media (max-width:560px){table.why,table.why tbody,table.why tr,table.why td{display:block;width:auto!important}table.why tr:first-child{display:none}table.why tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden}table.why td{border:0}table.why td:last-child::before{content:attr(data-h) " ";font-weight:700;color:var(--c4)}}
+@media (max-width:420px){body{font-size:18px}header h1{font-size:23px}.card{padding:12px 12px 14px}table.why,.tool{font-size:16px}}
+@media print{body{background:#fff}nav.toc,.btn,.btns,.think,.slider,footer .noprint{display:none!important}.sol{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="school">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div>
+  <div class="badge">📖 افهم دروسي (افهم وأبرّر)</div>
+  <h1>محور قطعة مستقيم وخواصه</h1>
+  <div class="sub">الثانية متوسط · المقطع 2: إنشاء أشكال هندسية بسيطة — التناظر المركزي · الكتاب المدرسي ص 106 و107</div>
+</header>
+<nav class="toc"><a href="#q">① السؤال</a><a href="#tool">② الأداة</a><a href="#why">③ لماذا؟</a><a href="#calc">④ أحسب وأبرّر</a><a href="#calc2">⑤ أكمل</a><a href="#proof">⑥ أبرهن</a><a href="#err">⑦ خطأ شائع</a><a href="#sum">⑧ الخلاصة</a></nav>
+<main>
+<section class="card k1" id="q"><h2><span class="n">1</span>السؤال الذي يجيب عنه الدرس</h2><p>ما هو محور قطعة؟ ولماذا تكفي نقطتان على بعدين متساويين من طرفيها لنعرف محورها؟</p><p class="note">هذه الخاصية تستعملها في كل المستويات: المثلث المتساوي الساقين، المعيّن، الإنشاءات، الدائرة المحيطة بمثلث (3م)، وحتى في شهادة التعليم المتوسط.</p></section><section class="card k2" id="tool"><h2><span class="n">2</span>الأداة: من الكتاب المدرسي</h2><div class="book">«محور قطعة مستقيم هو المستقيم العمودي على هذه القطعة في منتصفها.»<div class="src">الكتاب المدرسي للسنة الثانية متوسط، الباب 7 «إنشاء أشكال هندسية بسيطة»، «معارف 3» ص 106</div></div><div class="book">«محور قطعة مستقيم هو مجموعة النقط المتساوية المسافة عن طرفيها.»<div class="src">الكتاب المدرسي للسنة الثانية متوسط، الباب 7 «إنشاء أشكال هندسية بسيطة»، «خاصية» ص 106</div></div><div class="book">«M نقطة حيث MA = MB معناه النقطة M تنتمي إلى محور [AB].»<div class="src">الكتاب المدرسي للسنة الثانية متوسط، الباب 7 «إنشاء أشكال هندسية بسيطة»، «مثال» ص 106</div></div><div class="book">«يمكن استغلال هذه الخاصية لإنشاء (أو تبرير) محور قطعة مستقيم، أو مستقيمين متعامدين.»<div class="src">الكتاب المدرسي للسنة الثانية متوسط، الباب 7 «إنشاء أشكال هندسية بسيطة»، «ملاحظة» ص 106</div></div><p><b>نفس الفكرة بصيغة «إذا كان … فإنّ …»</b> (المعطى بالأزرق، والنتيجة بالأصفر):</p><div class="ifthen"><div class="if"><span class="lbl lg">إذا كان</span>المستقيم (d) محور القطعة [AB]</div><div class="then"><span class="lbl lc">فإنّ</span>(d) عمودي على (AB) ويشمل منتصف [AB]</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كان</span>المستقيم (d) عموديا على [AB] في منتصفها</div><div class="then"><span class="lbl lc">فإنّ</span>(d) محور القطعة [AB]</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كانت</span>النقطة M تنتمي إلى محور [AB]</div><div class="then"><span class="lbl lc">فإنّ</span><span class="m">MA = MB</span></div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كانت</span>M نقطة حيث <span class="m">MA = MB</span></div><div class="then"><span class="lbl lc">فإنّ</span>M تنتمي إلى محور [AB]</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كانت</span>M و N نقطتين مختلفتين حيث <span class="m">MA = MB</span> و <span class="m">NA = NB</span></div><div class="then"><span class="lbl lc">فإنّ</span>المستقيم (MN) هو محور [AB]</div></div></section><section class="card k3" id="why"><h2><span class="n">3</span>حرّك النقطة M على المحور</h2><p>حرّك المؤشر: النقطة M تصعد على المحور (d). راقب الطولين MA و MB.</p><div id="whyA"><figure><svg viewBox="0 0 380 220" role="img" aria-label="نقطة على محور قطعة"><line x1="190" y1="8" x2="190" y2="200" stroke="#d62839" stroke-width="2"/><text x="196" y="216" font-size="15" font-weight="700" fill="#d62839">(d)</text><line x1="100" y1="190" x2="280" y2="190" stroke="#1d2433" stroke-width="2.5"/><polyline points="190,178 202,178 202,190" fill="none" stroke="#1d2433" stroke-width="1.3"/><line x1="142" y1="184" x2="148" y2="196" stroke="#1d2433" stroke-width="1.5"/><line x1="232" y1="184" x2="238" y2="196" stroke="#1d2433" stroke-width="1.5"/><text x="84" y="208" font-size="17" font-weight="700">A</text><text x="284" y="208" font-size="17" font-weight="700">B</text><text x="172" y="210" font-size="17" font-weight="700">I</text><line id="la" x1="100" y1="190" x2="190" y2="170" stroke="#1f5fd1" stroke-width="2.5"/><line id="lb" x1="280" y1="190" x2="190" y2="170" stroke="#e07a10" stroke-width="2.5"/><circle id="P" cx="190" cy="170" r="6" fill="#d62839"/><text id="pl" x="198" y="162" font-size="17" font-weight="700" fill="#d62839">M</text><text id="ta" x="8" y="40" font-size="16" font-weight="700" fill="#1f5fd1" direction="ltr">MA = 3,1 cm</text><text id="tb" x="262" y="40" font-size="16" font-weight="700" fill="#e07a10" direction="ltr">MB = 3,1 cm</text></svg><figcaption>النقطة I منتصف القطعة [AB] وطولها <span class="m">AB = 6 cm</span>، والمستقيم (d) عمودي عليها في I</figcaption></figure></div><label class="slider"><span>موضع M</span><input type="range" id="whyA-r" min="0" max="8" step="1" value="0"><span class="m" id="whyA-v"></span></label><p class="note" id="whyA-msg" aria-live="polite"></p><p>والعكس صحيح: كل نقطة تبعد بالتساوي عن A و B تقع على المحور. لهذا يكفي أن نجد نقطتين من هذا النوع لنرسم المحور كاملا.</p></section><section class="card k4" id="calc"><h2><span class="n">4</span>أحسب وأبرّر</h2><p>(d) محور القطعة [AB] ويقطعها في I. أكمل.</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="calcB"><table class="why"><tr><th>الحساب</th><th>لماذا؟</th></tr><tr><td>M نقطة من (d) و <span class="m">MA = 4,5 cm</span> ← <span class="m">MB = <input class="bl" id="bl1" data-a="4,5" style="--w:3.5em" autocomplete="off" aria-label="خانة" inputmode=decimal> cm</span></td><td data-h="لماذا؟">M على المحور، إذن <input class="bl" id="bl2" data-a="MA = MB|MB = MA" style="--w:5.9em" autocomplete="off" aria-label="خانة">.</td></tr><tr><td><span class="m">AB = 7 cm</span> ← <span class="m">AI = <input class="bl" id="bl3" data-a="3,5" style="--w:3.5em" autocomplete="off" aria-label="خانة" inputmode=decimal> cm</span></td><td data-h="لماذا؟">المحور يشمل <input class="bl ar" id="bl4" data-a="منتصف|المنتصف" style="--w:4.7em" autocomplete="off" aria-label="خانة"><span class="chs">(اكتب: منتصف أو طرف)</span> [AB].</td></tr><tr><td>الزاوية بين (d) و (AB) قيسها <input class="bl" id="bl5" data-a="90" style="--w:2.8em" autocomplete="off" aria-label="خانة" inputmode=decimal>°</td><td data-h="لماذا؟">المحور <input class="bl ar" id="bl6" data-a="عمودي|عمودي على القطعة" style="--w:4.7em" autocomplete="off" aria-label="خانة"><span class="chs">(اكتب: موازٍ أو عمودي)</span> على (AB).</td></tr><tr><td><span class="m">EA = EB = 5 cm</span> و <span class="m">FA = FB = 3 cm</span></td><td data-h="لماذا؟">(EF) هو <input class="bl ar" id="bl7" data-a="محور [AB]|محور|المحور" style="--w:7.2em" autocomplete="off" aria-label="خانة"><span class="chs">(اكتب: محور [AB] أو منتصف [AB)</span>]: نقطتان على بعدين متساويين من A و B.</td></tr></table><div class="btns"><button class="btn" type="button" data-check="calcB">✔ تحقق</button><button class="btn alt" type="button" data-fill="calcB">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k4" id="calc2"><h2><span class="n">5</span>مثال من نوع الشهادة: المعيّن</h2><p>ABCD معيّن. بيّن أن (AC) محور [BD]، ثم استنتج أن القطرين متعامدان.</p><div class="think"><b>فكّر قبل أن تكتب:</b> كم نقطة تحتاج لتعرف المحور؟ وما هما النقطتان المتساويتا البعد عن B و D؟</div><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="calc2B"><div class="proof"><p class="g"><span class="lbl lg">لدينا</span>ABCD معيّن، إذن أضلاعه متقايسة: <span class="m">AB = <input class="bl" id="bl8" data-a="AD" style="--w:2.8em" autocomplete="off" aria-label="خانة"></span> و <span class="m">CB = <input class="bl" id="bl9" data-a="CD" style="--w:2.8em" autocomplete="off" aria-label="خانة"></span>.</p><p class="p"><span class="lbl lp">وبما أنّ</span>كل نقطة على بعدين متساويين من طرفي قطعة تنتمي إلى محورها،</p><p class="c"><span class="lbl lc">فإنّ</span>A و C تنتميان إلى محور [BD]، والمستقيم (AC) هو <input class="bl ar" id="bl10" data-a="محور [BD]|محور|المحور" style="--w:7.2em" autocomplete="off" aria-label="خانة"><span class="chs">(اكتب: محور [BD] أو منتصف [BD)</span>].</p><p class="c"><span class="lbl lc">ومنه</span>المحور عمودي على القطعة في منتصفها، إذن <span class="m">(AC) <input class="bl" id="bl11" data-a="⊥|عمودي على" style="--w:2.6em" autocomplete="off" aria-label="خانة" placeholder="⊥ //"> (BD)</span>.</p></div><div class="btns"><button class="btn" type="button" data-check="calc2B">✔ تحقق</button><button class="btn alt" type="button" data-fill="calc2B">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k5" id="proof"><h2><span class="n">6</span>أبرهن: المثلث المتساوي الساقين</h2><p>ABC مثلث متساوي الساقين رأسه A. بيّن أن A تنتمي إلى محور [BC].</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="proofB"><div class="proof"><p class="g"><span class="lbl lg">لدينا</span>المثلث ABC متساوي الساقين رأسه A، إذن <span class="m">AB = <input class="bl" id="bl12" data-a="AC" style="--w:2.8em" autocomplete="off" aria-label="خانة"></span>.</p><p class="p"><span class="lbl lp">وبما أنّ</span>كل نقطة على بعدين متساويين من طرفي قطعة تنتمي إلى محورها،</p><p class="c"><span class="lbl lc">فإنّ</span>A تنتمي إلى <input class="bl ar" id="bl13" data-a="محور [BC]|محور|المحور" style="--w:7.2em" autocomplete="off" aria-label="خانة"><span class="chs">(اكتب: محور [BC] أو منتصف [BC)</span>].</p></div><div class="btns"><button class="btn" type="button" data-check="proofB">✔ تحقق</button><button class="btn alt" type="button" data-fill="proofB">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k2" id="err"><h2><span class="n">7</span>خطأ شائع: أين الخطأ؟</h2><p>كتب تلميذ:</p><div class="wrong">«لدينا MA = MB، إذن المستقيم الذي يشمل M هو محور [AB].»</div><div class="think"><b>فكّر:</b> كم مستقيما يشمل النقطة M؟</div><button class="btn alt" type="button" data-show="errS">أظهر الخطأ</button><div class="sol" id="errS"><p><span class="x" style="color:#d62839;font-weight:700">✗ الخطأ:</span> نقطة واحدة لا تكفي: يشمل M عدد لا نهائي من المستقيمات. نعرف فقط أن M على المحور.</p><p><b>✔ الصواب:</b> نحتاج نقطتين M و N حيث MA = MB و NA = NB، فيكون (MN) هو المحور. أو: المستقيم العمودي على [AB] ويشمل M.</p></div></section><section class="card k6" id="sum"><h2><span class="n">8</span>الخلاصة: لأثبت أن … أستعمل …</h2><table class="tool"><tr><td>لأبرّر أن نقطة على محور [AB]</td><td>أبيّن أنها على بعدين متساويين من A و B.</td></tr><tr><td>لأبرّر أن مستقيما هو محور [AB]</td><td>أجد عليه نقطتين متساويتي البعد عن A و B، أو أبيّن أنه عمودي على [AB] في منتصفها.</td></tr><tr><td>إذا عرفت أن (d) محور [AB]</td><td>أستنتج: (d) ⊥ (AB)، و (d) يشمل منتصف [AB]، و كل نقطة منه متساوية البعد عن A و B.</td></tr></table><p><b>طريقة كتابة التبرير:</b></p><div class="tmpl"><span class="a">لدينا … (المعطيات)</span><span class="b">وبما أنّ … (الخاصية أو القاعدة)</span><span class="c">فإنّ … (النتيجة)</span></div><div class="next"><a class="btn" href="../dars/itqan-m2-insha.html">✍️ جرّب نفسك: أُتقِن الإنشاءات</a></div></section>
+</main>
+<footer>
+  <div>📖 افهم دروسي (افهم وأبرّر) — رياضيات المتوسط</div>
+  <div class="noprint"><a href="../../../index.html">الصفحة الرئيسية</a> · <a href="#" onclick="window.print();return false">🖨️ اطبع الدرس</a></div>
+</footer>
+<script>window.ANIMS=[{id:'whyA',slider:{f:function(v){var y=170-v*18,d=Math.sqrt(8100+(190-y)*(190-y))/30,s=d.toFixed(1).replace('.',',');return {'#P':{a:{cy:y}},'#la':{a:{y2:y}},'#lb':{a:{y2:y}},'#pl':{a:{y:y-8}},'#ta':{tx:'MA = '+s+' cm'},'#tb':{tx:'MB = '+s+' cm'}};},fmt:function(v){return v;},msg:function(v){return 'أينما كانت M على المحور يبقى <span class=m>MA = MB</span>. لماذا؟ لأن المحور يقسم الشكل إلى نصفين متناظرين: نظيرة A هي B، و [MA] تنطبق على [MB].';}}}];</script>
+<script>
+(function(){
+function N(s){s=String(s||'').trim().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+ .replace(/[٫,]/g,'.').replace(/[−–]/g,'-').replace(/[x*]/gi,'×').replace(/\s+/g,'').replace(/[()]/g,function(c){return c;}).toLowerCase();
+ s=s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});return s;}
+function same(v,a){var x=N(v),y=N(a);if(x===y)return true;var fx=parseFloat(x),fy=parseFloat(y);
+ return /^-?\d+(\.\d+)?$/.test(x)&&/^-?\d+(\.\d+)?$/.test(y)&&Math.abs(fx-fy)<1e-9;}
+document.querySelectorAll('input.bl').forEach(function(i){i.addEventListener('input',function(){i.classList.remove('ko','ok');});});
+document.querySelectorAll('[data-check]').forEach(function(b){
+ var box=document.getElementById(b.dataset.check),fb=box.querySelector('.fb');
+ b.addEventListener('click',function(){
+  var ins=box.querySelectorAll('input.bl'),bad=0,empty=0;
+  ins.forEach(function(i){if(i.readOnly)return;var v=i.value;if(!v.trim()){empty++;return;}
+   var ok=i.dataset.a.split('|').some(function(a){return same(v,a);});
+   var h=i.parentNode.querySelector('.hint[data-for="'+i.id+'"]');
+   if(ok){i.classList.add('ok');i.readOnly=true;if(h)h.remove();}
+   else{bad++;i.classList.add('ko');i.dataset.n=(+i.dataset.n||0)+1;
+    if(+i.dataset.n>=2){i.value=i.dataset.a.split('|')[0];i.classList.remove('ko');i.classList.add('sh');i.readOnly=true;if(h)h.remove();}
+    else if(i.dataset.h&&!h){h=document.createElement('span');h.className='hint';h.dataset.for=i.id;h.textContent='💡 '+i.dataset.h;i.insertAdjacentElement('afterend',h);}}});
+  fb.className='fb '+(bad||empty?'ko':'ok');
+  fb.textContent=bad?'صحّح الخانات الحمراء (بعد محاولتين يظهر الجواب بالأزرق).':empty?'املأ كل الخانات.':'✔ أحسنت، كل الخانات صحيحة.';
+ });});
+document.querySelectorAll('[data-fill]').forEach(function(b){b.addEventListener('click',function(){
+ var box=document.getElementById(b.dataset.fill);box.querySelectorAll('input.bl').forEach(function(i){if(!i.classList.contains('ok')){i.value=i.dataset.a.split('|')[0];i.classList.remove('ko');i.classList.add('sh');i.readOnly=true;}});
+ box.querySelectorAll('.hint').forEach(function(h){h.remove();});var fb=box.querySelector('.fb');fb.className='fb';fb.textContent='الحل الكامل بالأزرق. أعد قراءته سطرا سطرا.';});});
+document.querySelectorAll('[data-show]').forEach(function(b){var t0=b.textContent;b.addEventListener('click',function(){
+ var s=document.getElementById(b.dataset.show),on=!s.classList.contains('on');s.classList.toggle('on',on);b.textContent=on?'أخفِ':t0;});});
+(window.ANIMS||[]).forEach(function(A){
+ var root=document.getElementById(A.id),msg=document.getElementById(A.id+'-msg');
+ function apply(st){Object.keys(st).forEach(function(sel){root.querySelectorAll(sel).forEach(function(e){var v=st[sel];
+  if(v.t!==undefined)e.style.transform=v.t;if(v.o!==undefined)e.style.opacity=v.o;if(v.tx!==undefined)e.textContent=v.tx;if(v.a)Object.keys(v.a).forEach(function(k){e.setAttribute(k,v.a[k]);});if(v.f!==undefined)e.setAttribute('fill',v.f);});});}
+ if(A.start)apply(A.start);
+ (A.steps||[]).forEach(function(s,k){var b=document.getElementById(A.id+'-b'+k);if(b)b.addEventListener('click',function(){apply(s.set);if(msg)msg.innerHTML=s.msg||'';});});
+ if(A.slider){var r=document.getElementById(A.id+'-r'),out=document.getElementById(A.id+'-v');
+  var f=A.slider.f;function go(){var v=+r.value;if(out)out.textContent=A.slider.fmt?A.slider.fmt(v):v;apply(f(v));if(msg&&A.slider.msg)msg.innerHTML=A.slider.msg(v);}
+  r.addEventListener('input',go);go();}
+});
+})();
+</script>
+</body>
+</html>
