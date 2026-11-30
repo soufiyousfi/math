@@ -620,12 +620,12 @@ function card(it, where) {
       `<span class="sc">${fmt(P.d ? P.s : P.s)} / ${P.m || 20}${P.st ? " · ⭐ " + P.st : ""}</span></div>` +
       `<div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
   }
-  const go = !isHtml ? "افتح الملف" : done ? "أعد المحاولة" : P ? "أكمل الحل" : it.section === "fahm" ? "افتح الدرس" : it.section === "dars" ? "ابدأ الدرس" : it.section === "al3ab" ? "ابدأ اللعب" : "ابدأ الحل";
+  const go = !isHtml ? "افتح الملف" : done ? "أعد المحاولة" : P ? "أكمل الحل" : it.section === "fahm" ? (/\/haraka-/.test(it.url || "") ? "شاهد الإنشاء" : "افتح الدرس") : it.section === "dars" ? "ابدأ الدرس" : it.section === "al3ab" ? "ابدأ اللعب" : "ابدأ الحل";
   const sheet = isHtml && it.nEx && ["fard", "wadjib", "series", "tahaddi", "chahada", "ikhtibar", "idmaj"].includes(it.section)
     ? `<a class="alt" href="${esc(it.url)}#sheet" title="قراءة الموضوع كاملا دون حل">📄 الموضوع</a>` : "";
-  const pupil = /mu2allif/.test(it.url || ""), itqan = /itqan-/.test(it.url || ""), lab = /mukhtabar-/.test(it.url || "");
+  const pupil = /mu2allif/.test(it.url || ""), itqan = /itqan-/.test(it.url || ""), lab = /mukhtabar-/.test(it.url || ""), anim = /\/haraka-/.test(it.url || "");
   return `<article class="card s-${it.section}${done ? " done" : ""}${pupil ? " pupil" : ""}${itqan ? " itqan" : ""}">
-    <div class="top">${where === true ? badge(it) : ""}${pupil ? `<span class="pupil-b">🌟 إبداع التلاميذ</span>` : ""}${itqan ? `<span class="itqan-b">🎯 أُتقِن خطوة بخطوة</span>` : ""}${lab ? `<span class="itqan-b">✋ مختبر بالسحب</span>` : ""}<span class="type">${s[3]} ${s[2]}</span>${ct.seq ? `<span class="seq">${esc(ct.seq)}</span>` : ""}${isNew(it.date) ? `<span class="new" title="جديد"><span class="dot"></span></span>` : ""}</div>
+    <div class="top">${where === true ? badge(it) : ""}${pupil ? `<span class="pupil-b">🌟 إبداع التلاميذ</span>` : ""}${itqan ? `<span class="itqan-b">🎯 أُتقِن خطوة بخطوة</span>` : ""}${lab ? `<span class="itqan-b">✋ مختبر بالسحب</span>` : ""}${anim ? `<span class="itqan-b">🎬 إنشاء متحرك</span>` : ""}<span class="type">${s[3]} ${s[2]}</span>${ct.seq ? `<span class="seq">${esc(ct.seq)}</span>` : ""}${isNew(it.date) ? `<span class="new" title="جديد"><span class="dot"></span></span>` : ""}</div>
     <h3>${esc(ct.t)}</h3>
     ${meta.length ? `<div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>` : ""}
     ${tps.length ? `<p class="topics">${tps.map(esc).join(" · ")}</p>` : ""}
@@ -774,6 +774,7 @@ function seqGroups(list) {
 function seqButtons(list) {
   const g = {};
   for (const it of list) (g[seqNum(it)] = g[seqNum(it)] || []).push(it);
+  for (const k in g) g[k].sort((a, b) => /\/haraka-/.test(a.url) - /\/haraka-/.test(b.url));   /* 🎬 animated constructions after the lessons */
   const ks = Object.keys(g).map(Number).sort((a, b) => a - b);
   let open = null; try { open = sessionStorage.getItem("fahmSeq"); } catch (e) {}
   const name = k => k === 0 ? "خريطة الدروس" : k >= 98 ? "دروس أخرى" : "المقطع " + (SEQ_NAME[k] || k);

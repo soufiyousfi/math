@@ -69,6 +69,39 @@ def inject_og(path, item):
         f.write(page)
 
 
+# ---------- 🎬 «إنشاء متحرك» (2026-11-30 his choice «ربطها بافهم دروسي أفضل»): each «افهم دروسي» lesson gets, in its
+# DEPLOYED copy only, a card linking the animated constructions of the same lesson (the fahm-*.html files stay unchanged).
+HARAKA_OF = {
+    "1m/t1/fahm/fahm-m2-1-tawazi.html": ["haraka-m2-amudi.html", "haraka-m2-muwazi.html"],
+    "1m/t1/fahm/fahm-m2-2-muntasaf-mathil.html": ["haraka-m2-mathil-muthallath.html"],
+    "3m/t1/fahm/fahm-m2-4-mustaqimat.html": ["haraka-m2-mihwarat.html", "haraka-m2-irtifaat.html", "haraka-m2-mutawassitat.html", "haraka-m2-munassifat.html"],
+    "4m/t1/fahm/fahm-m2-1-thales.html": ["haraka-m2-taqsim.html", "haraka-m2-nisba.html", "haraka-m2-qita3-tul.html"],
+    "4m/t1/fahm/fahm-m2-3-nisab.html": ["haraka-m2-zawiya-cos.html", "haraka-m2-zawiya-sin.html", "haraka-m2-zawiya-tan.html"],
+}
+
+
+def inject_haraka(path):
+    names = [n for n in HARAKA_OF.get(path, []) if os.path.isfile(os.path.join(os.path.dirname(path), n))]
+    if not names:
+        return
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        page = f.read()
+    if "hk-links" in page or "</main>" not in page:
+        return
+    links = ""
+    for n in names:
+        with open(os.path.join(os.path.dirname(path), n), encoding="utf-8", errors="ignore") as f:
+            m = re.search(r"<h1>(.*?)</h1>", f.read(), re.S)
+        links += (f'<a href="{n}" style="display:block;margin:6px 0;padding:8px 12px;border:1px solid #d7dee8;border-radius:12px;'
+                  f'background:#f6f9fc;color:#0b4f8a;font-weight:600;text-decoration:none">🎬 {m.group(1).strip() if m else n}</a>')
+    card = ('<section class="card hk-links" style="border-top:4px solid #f5c518">'
+            '<h2 style="margin:0 0 6px">🎬 شاهد الإنشاء متحرّكا</h2>'
+            '<p style="margin:0 0 4px;color:#5b6474">خطوة بخطوة بالمسطرة والمدور والكوس وقلم الرصاص.</p>' + links + '</section>\n')
+    i = page.rfind("</main>")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(page[:i] + card + page[i:])
+
+
 EX_RE = re.compile(r"const exercises = (\[.*?\n\]);", re.S)
 TAG_RE = re.compile(r"<[^>]+>")
 
@@ -483,6 +516,7 @@ def main():
             if it["type"] == "html":
                 page = it["url"] + "index.html" if it["url"].endswith("/") else it["url"]
                 inject_og(page, it)
+                inject_haraka(page)
                 if it["url"] in maps:
                     inject_resmap(page, maps[it["url"]])
                 inject_site_js(page)
