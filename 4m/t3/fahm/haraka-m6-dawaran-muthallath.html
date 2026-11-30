@@ -401,7 +401,7 @@ var HARAKA = (function () {
     right: function (a) {
       var v = pt(a.v), p = unit(sub(pt(a.a), v)), q = unit(sub(pt(a.b), v)), s = a.s || 9, path;
       return { dur: 350, start: function () { var A = add(v, mul(p, s)), C = add(v, mul(q, s)), B = add(A, mul(q, s));
-          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk" }, gBase); },
+          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk " + (a.st || "") }, gBase); },
         frame: function (t) { path.style.opacity = t; }, end: function () {} };
     },
     /* equal-length codes on segments: segs [[A,B],…], n strokes */
@@ -587,10 +587,10 @@ function rot(p) { return pol(O, dist(O, p), angOf(O, p) + 90); }
 var A2 = rot(A), B2 = rot(B), C2 = rot(C);
 function ray(p) { return pol(O, dist(O, p) + 22, angOf(O, p) + 90); }
 var P = { O: O, A: A, B: B, C: C, A2: A2, B2: B2, C2: C2, RA: ray(A), RB: ray(B), RC: ray(C) };
-function img(n, d) { return [{ k: "seg", a: "O", b: n, st: "dash", tool: "none", dur: 500 }, { k: "seg", a: "O", b: "R" + n, tool: "set", on: ["O", n], foot: "O", st: "dash" }, { k: "open", a: "O", b: n }, { k: "arc", c: "O", r: dist(O, P[n]), around: n + "2", w: 8, dur: 800 }, { k: "pt", p: n + "2", lab: n + "'", d: d }]; }
+function img(n, d) { return [{ k: "seg", a: "O", b: n, st: "dash", tool: "none", dur: 500 }, { k: "seg", a: "O", b: "R" + n, tool: "set", on: ["O", n], foot: "O", st: "dash" }, { k: "open", a: "O", b: n }, { k: "arc", c: "O", r: dist(O, P[n]), around: n + "2", w: 8, dur: 800 }, { k: "pt", p: n + "2", lab: n + "'", d: d }, ]; }
 var STEPS = [
  { t: "نريد إنشاء صورة المثلث " + m("ABC") + " بالدوران الذي مركزه " + m("O") + " وزاويته " + m("90°") + " في الاتجاه المعاكس لاتجاه حركة عقارب الساعة.", a: [{ k: "pt", p: "O", d: [-14, 14] }, { k: "pt", p: "A", d: [-4, 18] }, { k: "pt", p: "B", d: [8, 10] }, { k: "pt", p: "C", d: [6, -8] }, { k: "seg", a: "A", b: "B", dur: 700 }, { k: "seg", a: "B", b: "C", dur: 700 }, { k: "seg", a: "C", b: "A", dur: 700 }] },
- { t: "صورة " + m("A") + ": بالكوس نعلّم نقطتين، ثم بالمسطرة نرسم العمودي على " + m("[OA]") + " في " + m("O") + "، ثم بالمدور ننقل الطول " + m("OA") + ".", a: img("A", [-18, 4]) },
+ { t: "صورة " + m("A") + ": بالكوس نعلّم نقطتين، ثم بالمسطرة نرسم العمودي على " + m("[OA]") + " في " + m("O") + "، ثم بالمدور ننقل الطول " + m("OA") + ".", a: img("A", [-18, 4]).concat([{ k: "right", v: "O", a: "A", b: "A2", s: 9 }, { k: "ticks", segs: [["O", "A"], ["O", "A2"]], n: 1 }]) },
  { t: "بنفس الطريقة نعيّن " + m("B'") + " صورة " + m("B") + ".", a: img("B", [8, -4]) },
  { t: "ونعيّن " + m("C'") + " صورة " + m("C") + ".", a: img("C", [6, -8]) },
  { t: "نرسم المثلث " + m("A'B'C'") + ": الدوران يحافظ على الأطوال والزوايا، فالمثلثان متقايسان.", a: [{ k: "seg", a: "A2", b: "B2", st: "res" }, { k: "seg", a: "B2", b: "C2", st: "res" }, { k: "seg", a: "C2", b: "A2", st: "res" }] }

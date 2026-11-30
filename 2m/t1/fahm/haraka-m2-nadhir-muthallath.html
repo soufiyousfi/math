@@ -401,7 +401,7 @@ var HARAKA = (function () {
     right: function (a) {
       var v = pt(a.v), p = unit(sub(pt(a.a), v)), q = unit(sub(pt(a.b), v)), s = a.s || 9, path;
       return { dur: 350, start: function () { var A = add(v, mul(p, s)), C = add(v, mul(q, s)), B = add(A, mul(q, s));
-          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk" }, gBase); },
+          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk " + (a.st || "") }, gBase); },
         frame: function (t) { path.style.opacity = t; }, end: function () {} };
     },
     /* equal-length codes on segments: segs [[A,B],…], n strokes */
@@ -587,7 +587,7 @@ function s(p) { return add(O, sub(O, p)); }
 var A2 = s(A), B2 = s(B), C2 = s(C);
 function ex(p) { return add(s(p), mul(unit(sub(s(p), p)), 16)); }
 var P = { O: O, A: A, B: B, C: C, A2: A2, B2: B2, C2: C2, EA: ex(A), EB: ex(B), EC: ex(C) };
-function img(n, d) { return [{ k: "seg", a: n, b: "E" + n, st: "dash", dur: 900 }, { k: "open", a: "O", b: n }, { k: "arc", c: "O", r: dist(O, P[n]), around: n + "2", w: 9, dur: 900 }, { k: "pt", p: n + "2", lab: n + "'", d: d }]; }
+function img(n, d) { return [{ k: "seg", a: n, b: "E" + n, st: "dash", dur: 900 }, { k: "open", a: "O", b: n }, { k: "arc", c: "O", r: dist(O, P[n]), around: n + "2", w: 9, dur: 900 }, { k: "pt", p: n + "2", lab: n + "'", d: d }, { k: "ticks", segs: [[n, "O"], ["O", n + "2"]], n: { A: 1, B: 2, C: 3 }[n] }]; }
 var STEPS = [
  { t: "لدينا المثلث " + m("ABC") + " والنقطة " + m("O") + ". نريد إنشاء نظيره بالنسبة إلى " + m("O") + ".", a: [{ k: "pt", p: "A", d: [-14, -2] }, { k: "pt", p: "B", d: [6, -8] }, { k: "pt", p: "C", d: [-16, 12] }, { k: "seg", a: "A", b: "B", dur: 700 }, { k: "seg", a: "B", b: "C", dur: 700 }, { k: "seg", a: "C", b: "A", dur: 700 }, { k: "pt", p: "O", d: [8, -8] }] },
  { t: "ننشئ " + m("A'") + " نظيرة " + m("A") + ": نصف المستقيم " + m("[AO)") + " ثم قوس مركزه " + m("O") + " بفتحة " + m("OA") + ".", a: img("A", [8, 14]) },
