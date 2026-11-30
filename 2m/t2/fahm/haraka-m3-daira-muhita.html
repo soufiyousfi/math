@@ -299,12 +299,18 @@ var HARAKA = (function () {
         var F = a.foot ? pt(a.foot) : s, far = dist(F, f) >= dist(F, s) ? f : s, v = unit(sub(far, F)), Lv = dist(F, far);
         M1 = add(F, mul(v, Math.min(10, Lv * .1))); M2 = add(F, mul(v, Math.max(Lv - 12, Lv * .7)));
       }
+      var base, LU = a.lu || 95, extA, extB;
+      if (isSet) {     /* the leg lies on the DRAWN part of the line; if the line is too short there, it is extended (visible, dashed) under the whole leg */
+        var o0 = pt(a.on[0]), o1 = pt(a.on[1]), tgt = dist(F, o0) > dist(F, o1) ? o0 : o1;
+        base = unit(sub(tgt, F)); if (dist(F, tgt) < 1) base = unit(sub(o1, o0));
+        if (dist(F, tgt) < LU + 4) { extA = dist(F, tgt) < 1 ? F : tgt; extB = add(F, mul(base, LU + 8)); }
+      }
       return { dur: a.dur || (isSet ? 3200 : 1700), start: function (anim) {
+          if (extA) E("line", { x1: extA.x, y1: extA.y, x2: extB.x, y2: extB.y, "class": "ln dash" }, gBase);
           line = E("line", { x1: s.x, y1: s.y, x2: s.x, y2: s.y, "class": cls(a) }, gBase);
           if (!anim) return;
           if (isSet) {
-            var base = unit(sub(pt(a.on[1]), pt(a.on[0]))); if (a.flip) base = mul(base, -1);
-            tool = setSquare(gTool, F, base, v, a.lu || 95, Lv + 22);   /* one leg of the right angle ON the line, right angle at the foot */
+            tool = setSquare(gTool, F, base, v, LU, Lv + 22);   /* one leg of the right angle ON the line, right angle at the foot */
             dots = E("g", {}, gTool);
             rul = ruler(gTool, s, f, a.side || 1, {}); rul.style.opacity = 0;
           } else if (a.tool !== "none") rul = ruler(gTool, s, f, a.side || 1, {});
