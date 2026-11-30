@@ -348,6 +348,10 @@ nav.terms{flex-wrap:nowrap;gap:4px;background:var(--surface);border:1px solid va
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub h2,:root:not([data-theme="light"]) .recent h2{color:#7dd3fc}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .tile.s-fahm{grid-column:1/-1}
+.seqbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
+.seqb{font:inherit;font-weight:700;font-size:16px;padding:14px 10px;border-radius:14px;border:2px solid var(--fahm);background:var(--fahm-bg);color:var(--fahm);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.seqb b{font-size:13px;font-weight:400;opacity:.85}
+.seqb[aria-expanded="true"]{background:var(--fahm);color:#fff}
 .seqh{margin:14px 2px 8px;font-size:17px;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:3px}
 @media (min-width:641px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{position:relative;font:inherit;text-align:start;cursor:pointer;background:var(--surface);color:var(--text);border:1px solid var(--border);border-top:5px solid var(--c);
@@ -749,7 +753,7 @@ function renderContent() {
   const secs = present.filter(([id]) => state.filter === "all" || state.filter === id);
   const html = secs.map(([id, name, , icon]) => {
     const list = here.filter(i => i.section === id).sort(byOrder);
-    const body = id === "chahada" ? chahadaBody(list) : (id === "fahm" || id === "dars") ? seqGroups(list) : `<div class="grid">${list.map(it => card(it)).join("")}</div>`;
+    const body = id === "chahada" ? chahadaBody(list) : id === "fahm" ? seqButtons(list) : id === "dars" ? seqGroups(list) : `<div class="grid">${list.map(it => card(it)).join("")}</div>`;
     return `<section class="sec s-${id}">${state.filter === "all" ? `<h2>${icon} ${name}<span class="cnt">${list.length}</span></h2>` : ""}${body}</section>`;
   }).join("");
   const lv = LEVELS.find(l => l[0] === state.level)[1] + "م · " + TERM_NAME[state.term];
@@ -766,6 +770,24 @@ function seqGroups(list) {
   return Object.keys(g).map(Number).sort((a, b) => a - b).map(k =>
     `<h3 class="seqh">${k === 0 ? "خريطة الدروس" : k >= 98 ? "دروس أخرى" : "المقطع " + (SEQ_NAME[k] || k)}</h3><div class="grid">${g[k].map(it => card(it)).join("")}</div>`).join("");
 }
+// «افهم دروسي»: one button per sequence; a click opens that sequence's lessons only (his ask 2026-11-30 17:00)
+function seqButtons(list) {
+  const g = {};
+  for (const it of list) (g[seqNum(it)] = g[seqNum(it)] || []).push(it);
+  const ks = Object.keys(g).map(Number).sort((a, b) => a - b);
+  let open = null; try { open = sessionStorage.getItem("fahmSeq"); } catch (e) {}
+  const name = k => k === 0 ? "خريطة الدروس" : k >= 98 ? "دروس أخرى" : "المقطع " + (SEQ_NAME[k] || k);
+  return `<div class="seqbtns">` + ks.map(k => `<button type="button" class="seqb" data-seq="${k}" aria-expanded="${String(k) === open}">📖 ${name(k)}<b>${g[k].length} ${g[k].length > 10 ? "درسا" : g[k].length > 2 ? "دروس" : "درس"}</b></button>`).join("") + `</div>` +
+    ks.map(k => `<div class="seqp" data-seqp="${k}"${String(k) === open ? "" : " hidden"}><h3 class="seqh">${name(k)}</h3><div class="grid">${g[k].map(it => card(it)).join("")}</div></div>`).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-seq]"); if (!b) return;
+  const k = b.dataset.seq, on = b.getAttribute("aria-expanded") !== "true", sec = b.closest("section") || document;
+  sec.querySelectorAll("[data-seq]").forEach(x => x.setAttribute("aria-expanded", String(on && x === b)));
+  sec.querySelectorAll("[data-seqp]").forEach(p => { p.hidden = !(on && p.dataset.seqp === k); });
+  try { on ? sessionStorage.setItem("fahmSeq", k) : sessionStorage.removeItem("fahmSeq"); } catch (e) {}
+  if (on) { const p = sec.querySelector(`[data-seqp="${k}"]`); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
 function renderStats() {
   const P = progress(), urls = new Set(state.items.map(i => i.url));
   let stars = 0, done = 0;
