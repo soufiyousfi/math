@@ -68,7 +68,7 @@
   --primary:#0f4c81; --primary-dark:#0a355c; --secondary:#0d9488; --accent:#f59e0b; --accent-light:#fef3c7;
   --bg:#f1f5f9; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --soft:#f8fafc;
   --ok:#16a34a; --ok-bg:#dcfce7;
-  --dars:#0e7490; --dars-bg:#e0f4f7; --al3ab:#be185d; --al3ab-bg:#fce7f3; --series:#2563a6; --series-bg:#e6eef8;
+  --fahm:#b45309; --fahm-bg:#fdf1e3; --dars:#0e7490; --dars-bg:#e0f4f7; --al3ab:#be185d; --al3ab-bg:#fce7f3; --series:#2563a6; --series-bg:#e6eef8;
   --fard:#b4690e; --fard-bg:#fbf0e0; --wadjib:#2f7d4a; --wadjib-bg:#e5f3ea; --ikhtibar:#b23a3a; --ikhtibar-bg:#f8e6e6;
   --chahada:#6d28d9; --chahada-bg:#efe9fb; --tahaddi:#a16207; --tahaddi-bg:#fdf6d8; --idmaj:#4338ca; --idmaj-bg:#e9e9fc;
   --l1:#0d9488; --l2:#2563eb; --l3:#7c3aed; --l4:#c2410c;
@@ -78,9 +78,9 @@
   :root:not([data-theme="light"]){
     --bg:#0f172a; --surface:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --border:#334155; --soft:#172033;
     --accent-light:#3a2e12; --ok-bg:#13301f;
-    --dars-bg:#16303a; --al3ab-bg:#381a2b; --series-bg:#1c2a3a; --fard-bg:#33281a; --wadjib-bg:#1b2f23;
+    --fahm-bg:#3a2a16; --dars-bg:#16303a; --al3ab-bg:#381a2b; --series-bg:#1c2a3a; --fard-bg:#33281a; --wadjib-bg:#1b2f23;
     --ikhtibar-bg:#352022; --chahada-bg:#2a2238; --tahaddi-bg:#332b12; --idmaj-bg:#24253f;
-    --dars:#5fc4d6; --al3ab:#f472b6; --series:#7fb0e8; --fard:#e3a24f; --wadjib:#74c493; --ikhtibar:#e98282; --chahada:#b79cf2; --tahaddi:#facc15; --idmaj:#a5b4fc;
+    --fahm:#f0b25a; --dars:#5fc4d6; --al3ab:#f472b6; --series:#7fb0e8; --fard:#e3a24f; --wadjib:#74c493; --ikhtibar:#e98282; --chahada:#b79cf2; --tahaddi:#facc15; --idmaj:#a5b4fc;
     --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 6px 18px rgba(0,0,0,.4);
   }
 }
@@ -222,7 +222,7 @@ body.prof .share{display:inline-block}
 .pack{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-weight:800;color:var(--c);font-size:.92rem}
 .pack .share{padding:3px 10px}
 .empty,.status{color:var(--muted);text-align:center;padding:26px 10px;background:var(--surface);border:1px dashed var(--border);border-radius:16px}
-.s-dars{--c:var(--dars);--bgc:var(--dars-bg)} .s-al3ab{--c:var(--al3ab);--bgc:var(--al3ab-bg)} .s-series{--c:var(--series);--bgc:var(--series-bg)}
+.s-fahm{--c:var(--fahm);--bgc:var(--fahm-bg)} .s-dars{--c:var(--dars);--bgc:var(--dars-bg)} .s-al3ab{--c:var(--al3ab);--bgc:var(--al3ab-bg)} .s-series{--c:var(--series);--bgc:var(--series-bg)}
 .s-fard{--c:var(--fard);--bgc:var(--fard-bg)} .s-wadjib{--c:var(--wadjib);--bgc:var(--wadjib-bg)} .s-ikhtibar{--c:var(--ikhtibar);--bgc:var(--ikhtibar-bg)}
 .s-chahada{--c:var(--chahada);--bgc:var(--chahada-bg)} .s-tahaddi{--c:var(--tahaddi);--bgc:var(--tahaddi-bg)} .s-idmaj{--c:var(--idmaj);--bgc:var(--idmaj-bg)}
 .qinfo{flex:1 1 100%;margin:0;font-size:.85rem;font-weight:700;color:var(--muted)}
@@ -279,9 +279,9 @@ dialog::backdrop{background:rgba(10,20,25,.5)}
 :root[data-theme="dark"]{
     --bg:#0f172a; --surface:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --border:#334155; --soft:#172033;
     --accent-light:#3a2e12; --ok-bg:#13301f;
-    --dars-bg:#16303a; --al3ab-bg:#381a2b; --series-bg:#1c2a3a; --fard-bg:#33281a; --wadjib-bg:#1b2f23;
+    --fahm-bg:#3a2a16; --dars-bg:#16303a; --al3ab-bg:#381a2b; --series-bg:#1c2a3a; --fard-bg:#33281a; --wadjib-bg:#1b2f23;
     --ikhtibar-bg:#352022; --chahada-bg:#2a2238; --tahaddi-bg:#332b12; --idmaj-bg:#24253f;
-    --dars:#5fc4d6; --al3ab:#f472b6; --series:#7fb0e8; --fard:#e3a24f; --wadjib:#74c493; --ikhtibar:#e98282; --chahada:#b79cf2; --tahaddi:#facc15; --idmaj:#a5b4fc;
+    --fahm:#f0b25a; --dars:#5fc4d6; --al3ab:#f472b6; --series:#7fb0e8; --fard:#e3a24f; --wadjib:#74c493; --ikhtibar:#e98282; --chahada:#b79cf2; --tahaddi:#facc15; --idmaj:#a5b4fc;
     --shadow-sm:0 1px 2px rgba(0,0,0,.4); --shadow-md:0 6px 18px rgba(0,0,0,.4);
   }
 :root[data-theme="dark"] .recent{background:var(--surface);border-color:#5b4a1a}
@@ -347,6 +347,8 @@ nav.terms{flex-wrap:nowrap;gap:4px;background:var(--surface);border:1px solid va
 :root[data-theme="dark"] .hub h2,:root[data-theme="dark"] .recent h2{color:#7dd3fc}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hub h2,:root:not([data-theme="light"]) .recent h2{color:#7dd3fc}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile.s-fahm{grid-column:1/-1}
+.seqh{margin:14px 2px 8px;font-size:17px;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:3px}
 @media (min-width:641px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{position:relative;font:inherit;text-align:start;cursor:pointer;background:var(--surface);color:var(--text);border:1px solid var(--border);border-top:5px solid var(--c);
   border-radius:14px;padding:9px 11px 8px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:0;min-width:0}
@@ -508,6 +510,7 @@ const LEVELS = [
 const TERMS = [["t1", "الفصل الأول"], ["t2", "الفصل الثاني"], ["t3", "الفصل الثالث"]];
 // [id, section title, card label, icon]
 const SECTIONS = [
+  ["fahm", "افهم دروسي", "افهم دروسي", "📖"],
   ["dars", "الدروس التفاعلية", "درس تفاعلي", "📘"],
   ["al3ab", "الألعاب", "ألعاب", "🎮"],
   ["series", "سلاسل التمارين", "سلسلة تفاعلية", "✍️"],
@@ -529,7 +532,7 @@ function currentTerm() { const m = new Date().getMonth() + 1; return m >= 9 ? "t
 // filter: "home" = the tiles hub, a section id = that list only, "all" = every list one after the other
 const state = { level: "1m", term: currentTerm(), items: [], filter: "home", q: "" };
 // short line under each tile
-const SUB = { dars: "افهم خطوة بخطوة", al3ab: "تعلّم واستمتع", series: "تدرّب مع التصحيح", fard: "حضّر فرضك",
+const SUB = { fahm: "افهم وأبرّر: الدرس من الكتاب", dars: "افهم خطوة بخطوة", al3ab: "تعلّم واستمتع", series: "تدرّب مع التصحيح", fard: "حضّر فرضك",
   wadjib: "أنجز واجبك", ikhtibar: "حضّر اختبارك", chahada: "طريقك إلى الشهادة", tahaddi: "نافس زملاءك", idmaj: "وظّف ما تعلّمت" };
 function readHash() {
   const m = location.hash.match(/^#([1-4]m)(?:-(t[1-3]))?(?:-([a-z0-9]+))?$/);
@@ -613,12 +616,12 @@ function card(it, where) {
       `<span class="sc">${fmt(P.d ? P.s : P.s)} / ${P.m || 20}${P.st ? " · ⭐ " + P.st : ""}</span></div>` +
       `<div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
   }
-  const go = !isHtml ? "افتح الملف" : done ? "أعد المحاولة" : P ? "أكمل الحل" : it.section === "dars" ? "ابدأ الدرس" : it.section === "al3ab" ? "ابدأ اللعب" : "ابدأ الحل";
+  const go = !isHtml ? "افتح الملف" : done ? "أعد المحاولة" : P ? "أكمل الحل" : it.section === "fahm" ? "افتح الدرس" : it.section === "dars" ? "ابدأ الدرس" : it.section === "al3ab" ? "ابدأ اللعب" : "ابدأ الحل";
   const sheet = isHtml && it.nEx && ["fard", "wadjib", "series", "tahaddi", "chahada", "ikhtibar", "idmaj"].includes(it.section)
     ? `<a class="alt" href="${esc(it.url)}#sheet" title="قراءة الموضوع كاملا دون حل">📄 الموضوع</a>` : "";
   const pupil = /mu2allif/.test(it.url || ""), itqan = /itqan-/.test(it.url || ""), lab = /mukhtabar-/.test(it.url || "");
   return `<article class="card s-${it.section}${done ? " done" : ""}${pupil ? " pupil" : ""}${itqan ? " itqan" : ""}">
-    <div class="top">${where === true ? badge(it) : ""}${pupil ? `<span class="pupil-b">🌟 إبداع التلاميذ</span>` : ""}${itqan ? `<span class="itqan-b">🎯 أُتقِن · درس علاجي</span>` : ""}${lab ? `<span class="itqan-b">✋ مختبر بالسحب</span>` : ""}<span class="type">${s[3]} ${s[2]}</span>${ct.seq ? `<span class="seq">${esc(ct.seq)}</span>` : ""}${isNew(it.date) ? `<span class="new" title="جديد"><span class="dot"></span></span>` : ""}</div>
+    <div class="top">${where === true ? badge(it) : ""}${pupil ? `<span class="pupil-b">🌟 إبداع التلاميذ</span>` : ""}${itqan ? `<span class="itqan-b">🎯 أُتقِن خطوة بخطوة</span>` : ""}${lab ? `<span class="itqan-b">✋ مختبر بالسحب</span>` : ""}<span class="type">${s[3]} ${s[2]}</span>${ct.seq ? `<span class="seq">${esc(ct.seq)}</span>` : ""}${isNew(it.date) ? `<span class="new" title="جديد"><span class="dot"></span></span>` : ""}</div>
     <h3>${esc(ct.t)}</h3>
     ${meta.length ? `<div class="meta">${meta.map(m => `<span>${m}</span>`).join("")}</div>` : ""}
     ${tps.length ? `<p class="topics">${tps.map(esc).join(" · ")}</p>` : ""}
@@ -716,7 +719,7 @@ function renderSearch() {
 function hereItems() { return state.items.filter(i => i.level === state.level && i.term === state.term); }
 function presentSecs(here) { return SECTIONS.filter(([id]) => (!ONLY[id] || ONLY[id].includes(state.level))); }
 function renderHub(here) {
-  const ORDER = ["dars", "series", "fard", "wadjib", "al3ab", "tahaddi", "idmaj", "ikhtibar", "chahada"];
+  const ORDER = ["fahm", "dars", "series", "fard", "wadjib", "al3ab", "tahaddi", "idmaj", "ikhtibar", "chahada"];
   const secs = presentSecs().slice().sort((a, b) => (!here.some(i => i.section === a[0])) - (!here.some(i => i.section === b[0])) || ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
   const tiles = secs.map(([id, name, , icon]) => {
     const list = here.filter(i => i.section === id), fresh = list.some(i => isNew(i.date));
@@ -746,7 +749,7 @@ function renderContent() {
   const secs = present.filter(([id]) => state.filter === "all" || state.filter === id);
   const html = secs.map(([id, name, , icon]) => {
     const list = here.filter(i => i.section === id).sort(byOrder);
-    const body = id === "chahada" ? chahadaBody(list) : `<div class="grid">${list.map(it => card(it)).join("")}</div>`;
+    const body = id === "chahada" ? chahadaBody(list) : (id === "fahm" || id === "dars") ? seqGroups(list) : `<div class="grid">${list.map(it => card(it)).join("")}</div>`;
     return `<section class="sec s-${id}">${state.filter === "all" ? `<h2>${icon} ${name}<span class="cnt">${list.length}</span></h2>` : ""}${body}</section>`;
   }).join("");
   const lv = LEVELS.find(l => l[0] === state.level)[1] + "م · " + TERM_NAME[state.term];
@@ -755,6 +758,13 @@ function renderContent() {
   if (on) { const r = on.parentNode, x = on.getBoundingClientRect(), y = r.getBoundingClientRect();
     if (x.left < y.left || x.right > y.right) r.scrollLeft += x.left < y.left ? x.left - y.left - 8 : x.right - y.right + 8; }
   renderStats();
+}
+// lessons («افهم دروسي» and the interactive lessons) are grouped by sequence (his ask 2026-11-30)
+function seqGroups(list) {
+  const g = {};
+  for (const it of list) (g[seqNum(it)] = g[seqNum(it)] || []).push(it);
+  return Object.keys(g).map(Number).sort((a, b) => a - b).map(k =>
+    `<h3 class="seqh">${k === 0 ? "خريطة الدروس" : k >= 98 ? "دروس أخرى" : "المقطع " + (SEQ_NAME[k] || k)}</h3><div class="grid">${g[k].map(it => card(it)).join("")}</div>`).join("");
 }
 function renderStats() {
   const P = progress(), urls = new Set(state.items.map(i => i.url));
@@ -815,11 +825,11 @@ function dayRows(list, withSec) {
 function dayList(box, q) {
   const all = state.items.filter(i => i.level === state.level && i.type === "html" && !/kharitat-/.test(i.url));
   if (norm(q)) {
-    const save = state.q; state.q = q; const found = all.filter(match).sort((a, b) => (a.section !== "dars") - (b.section !== "dars") || byOrder(a, b));   // lessons first state.q = save;
+    const save = state.q; state.q = q; const found = all.filter(match).sort((a, b) => (a.section !== "dars" && a.section !== "fahm") - (b.section !== "dars" && b.section !== "fahm") || byOrder(a, b));   // lessons first state.q = save;
     box.innerHTML = found.length ? dayRows(found.slice(0, 40), true) : `<p class="none">📭 لا توجد نتيجة. جرّب كلمة أخرى، مثل: الكسور، طالس، الجذور.</p>`;
     return;
   }
-  const lessons = all.filter(i => i.section === "dars").sort(byOrder), groups = {};
+  const lessons = all.filter(i => i.section === "dars" || i.section === "fahm").sort(byOrder), groups = {};
   for (const it of lessons) (groups[seqNum(it)] = groups[seqNum(it)] || []).push(it);
   box.innerHTML = Object.keys(groups).map(Number).sort((a, b) => a - b).map(k =>
     `<h3>${k >= 98 ? "دروس أخرى" : "المقطع " + (SEQ_NAME[k] || k)}</h3>` + dayRows(groups[k])).join("") ||
@@ -953,7 +963,7 @@ async function loadItems() {
   if (!r.ok) throw new Error("api " + r.status);
   const tree = (await r.json()).tree || [];
   const items = [];
-  const re = /^([1-4]m)\/(t[1-3])\/(dars|al3ab|series|fard|wadjib|ikhtibar|chahada|tahaddi|idmaj)\/([^/]+?)(\/index\.html)?$/;
+  const re = /^([1-4]m)\/(t[1-3])\/(fahm|dars|al3ab|series|fard|wadjib|ikhtibar|chahada|tahaddi|idmaj)\/([^/]+?)(\/index\.html)?$/;
   for (const n of tree) {
     const m = n.path.match(re);
     if (!m || n.type !== "blob" || m[4].startsWith(".")) continue;
@@ -1024,6 +1034,9 @@ document.getElementById("offline").onclick = async function () {
   try { if (localStorage.getItem("math-prof") === "1") document.body.classList.add("prof"); } catch (e) {}
 })();
 const MSGS = {
+  fahm: [
+    "📖 أعزائي تلاميذ {level}\n\nدرس جديد في «افهم دروسي»:\n«{title}»\n\n📘 الخاصية من الكتاب المدرسي.\n🤔 لماذا هي صحيحة؟\n✍️ أمثلة محلولة: لدينا … وبما أن … فإن …\n\n🖨️ يمكنكم طباعته.\n{link}",
+  ],
   dars: [
     "📘 أعزائي تلاميذ {level}\n\nدرس تفاعلي جديد على الموقع:\n«{title}»\n\n📖 اقرأ الشرح خطوة بخطوة.\n🧪 جرّب المحاكاة وحرّك الأشكال بنفسك.\n✏️ أجب عن الأسئلة واجمع النجوم، وفي النهاية شهادة إنجاز باسمك 🎓\n\nالخطأ جزء من التعلّم، فلا تستعجلوا 💪\n{link}",
     "🎮 تعلّم وأنت تلعب! تلاميذ {level}\n\n«{title}»\n\n✅ شرح مبسط ومحاكاة وألعاب.\n⭐ اجمعوا النجوم والأوسمة.\n🎓 من يحصل على الشهادة الذهبية؟\n\nبالتوفيق للجميع 🌟\n{link}",
