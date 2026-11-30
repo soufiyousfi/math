@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افهم دروسي: خواص التناظر المركزي (الثانية متوسط)</title>
+<meta name="description" content="افهم وأبرّر: الخاصية من الكتاب، لماذا هي صحيحة، مثالان محلولان بالتبرير، خطأ شائع، وخلاصة «لأثبت أن… أستعمل…».">
+<meta property="og:type" content="website">
+<meta property="og:title" content="افهم دروسي (الثانية متوسط): خواص التناظر المركزي — كيف أحسب ولماذا، وكيف أبرهن">
+<meta property="og:description" content="الخاصية من الكتاب، لماذا هي صحيحة، مثالان محلولان بالتبرير، خطأ شائع، وخلاصة.">
+<meta property="og:image" content="https://soufiyousfi.github.io/math/2m/t1/fahm/img/fahm-m2-khawass-fb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://soufiyousfi.github.io/math/2m/t1/fahm/fahm-m2-khawass.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--b1:#123a63;--b2:#1d6fa5;--y:#f5c518;--ink:#1d2433;--mut:#5b6474;--bg:#f7f4ec;--card:#fff;--line:#e3ddd0;
+--c1:#1f5fd1;--c2:#d62839;--c3:#7a3fe0;--c4:#0f9960;--c5:#e07a10;--give:#e8f0ff;--prop:#e6f6ee;--conc:#fff4c2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.8;
+background-image:linear-gradient(#ece6d8 1px,transparent 1px),linear-gradient(90deg,#ece6d8 1px,transparent 1px);background-size:28px 28px}
+header.top{background:var(--b1);color:#fff;padding:14px 16px 12px;border-bottom:5px solid var(--y)}
+header .school{font-size:13px;opacity:.9}
+header .badge{display:inline-block;background:var(--y);color:#3a2c00;border-radius:16px;padding:1px 12px;font-size:15px;font-weight:700;margin:6px 0 2px}
+header h1{margin:4px 0 2px;font-size:26px;line-height:1.4}
+header .sub{font-size:14px;opacity:.95}
+nav.toc{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:18px;padding:2px 12px;background:#fbfaf6}
+main{max-width:760px;margin:0 auto;padding:14px 16px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 18px;border-right:6px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h2{margin:0 0 8px;font-size:22px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.card h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;font-size:18px;flex:0 0 auto}
+.k1{--c:var(--c1)}.k2{--c:var(--c2)}.k3{--c:var(--c3)}.k4{--c:var(--c4)}.k5{--c:var(--c5)}.k6{--c:var(--b1)}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Times New Roman",Georgia,serif;font-size:1.07em;font-weight:700;white-space:nowrap}
+.book{background:#fbfaf6;border:1px dashed #c9bfa8;border-radius:12px;padding:8px 12px;margin:8px 0}
+.book .src{font-size:14px;color:var(--mut)}
+.ifthen{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+.ifthen div{padding:6px 12px}
+.ifthen .if{background:var(--give)}
+.ifthen .then{background:var(--conc)}
+.lbl{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:0 8px;margin-left:6px;color:#fff}
+.lbl.lg{background:var(--c1)}.lbl.lp{background:var(--c4)}.lbl.lc{background:#9a7400}
+figure{margin:10px 0;text-align:center}
+figure svg text{direction:ltr;unicode-bidi:bidi-override}
+#lab0{transition:opacity .8s}#lab0.dim{opacity:.25}
+figure svg{width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:14px;color:var(--mut)}
+.btn{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--b2);color:#fff;min-height:48px}
+.btn.alt{background:#fff;color:var(--b1);border:2px solid var(--b2)}
+.think{background:#fff8e1;border:1px solid #f0d27a;border-radius:12px;padding:8px 12px;margin:10px 0}
+.think b{color:#8a6100}
+.sol{display:none;margin-top:10px}
+.sol.on{display:block}
+table.why{width:100%;border-collapse:collapse;margin:6px 0;font-size:17px}
+table.why th{background:var(--b1);color:#fff;padding:6px 8px;font-size:16px}
+table.why td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.why td:first-child{width:38%;text-align:center;background:#fbfaf6}
+.proof p{margin:6px 0;padding:6px 10px;border-radius:10px}
+.proof .g{background:var(--give)}
+.proof .p{background:var(--prop)}
+.proof .c{background:var(--conc);font-weight:700}
+.wrong{background:#fdecee;border:1px solid #f2b8bf;border-radius:12px;padding:8px 12px}
+.wrong .x{color:var(--c2);font-weight:700}
+.tool{width:100%;border-collapse:collapse;font-size:17px}
+.tool td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+.tool td:first-child{font-weight:700;width:42%;background:#f2f6fb}
+.tmpl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tmpl span{border-radius:10px;padding:2px 12px;font-weight:700}
+.tmpl .a{background:var(--give)}.tmpl .b{background:var(--prop)}.tmpl .c{background:var(--conc)}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.next a{text-decoration:none}
+.note{font-size:15px;color:var(--mut)}
+#rot{transition:transform 1.6s ease-in-out;transform-box:view-box;transform-origin:180px 120px}
+#rot.turn{transform:rotate(180deg)}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:10px 16px 24px}
+footer a{color:var(--b2)}
+@media (max-width:420px){body{font-size:18px}header h1{font-size:23px}.card{padding:12px 12px 14px}table.why,.tool{font-size:16px}}
+@media print{body{background:#fff}nav.toc,.btn,.think,footer .noprint{display:none!important}.sol{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="school">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div>
+  <div class="badge">📖 افهم دروسي (افهم وأبرّر)</div>
+  <h1>خواص التناظر المركزي</h1>
+  <div class="sub">الثانية متوسط · المقطع 2: إنشاء أشكال هندسية بسيطة — التناظر المركزي · الكتاب المدرسي ص 122 و124 و125</div>
+</header>
+<nav class="toc">
+  <a href="#q">① السؤال</a><a href="#tool">② الأداة</a><a href="#why">③ لماذا؟</a><a href="#ex1">④ أحسب وأبرّر</a><a href="#ex2">⑤ أبرهن</a><a href="#err">⑥ خطأ شائع</a><a href="#sum">⑦ الخلاصة</a>
+</nav>
+<main>
+
+<section class="card k1" id="q">
+  <h2><span class="n">1</span>السؤال الذي يجيب عنه الدرس</h2>
+  <p>كيف أجد <b>طولا</b> أو <b>قيس زاوية</b> أو <b>مساحة</b> دون أن أقيس؟ وكيف <b>أثبت</b> أن مستقيمين متوازيان؟</p>
+  <p class="note">الجواب: بالتناظر المركزي. في هذا الدرس تتعلم <b>ماذا</b> تكتب، و<b>لماذا</b> تكتبه.</p>
+</section>
+
+<section class="card k2" id="tool">
+  <h2><span class="n">2</span>الأداة: الخاصية كما في الكتاب</h2>
+  <div class="book">
+    «التناظر المركزي يحفظ استقامية النقط والأطوال وأقياس الزوايا والمساحات.»
+    <div class="src">الكتاب المدرسي، ص 124 (خواص)</div>
+  </div>
+  <div class="book">
+    «نظير مستقيم بالنسبة إلى نقطة <span class="m">O</span> هو مستقيم يوازيه.»
+    <div class="src">الكتاب المدرسي، ص 122 (نظير مستقيم)</div>
+  </div>
+  <div class="book">
+    «نظيرة نقطة <span class="m">M</span> بالنسبة إلى <span class="m">O</span> هي نقطة <span class="m">M′</span> بحيث تكون النقطة <span class="m">O</span> منتصف القطعة المستقيمة <span class="m">[MM′]</span>.»
+    <div class="src">الكتاب المدرسي، ص 122 (نظيرة نقطة)</div>
+  </div>
+  <p><b>نفس الخواص بصيغة «إذا … فإن …»</b> (المعطى بالأزرق، والنتيجة بالأصفر):</p>
+  <div class="ifthen">
+    <div class="if"><span class="lbl lg">إذا</span>كانت القطعة <span class="m">[A′B′]</span> نظيرة القطعة <span class="m">[AB]</span> بالنسبة إلى نقطة</div>
+    <div class="then"><span class="lbl lc">فإن</span><span class="m">A′B′ = AB</span></div>
+  </div>
+  <div class="ifthen">
+    <div class="if"><span class="lbl lg">إذا</span>كانت زاويتان متناظرتين بالنسبة إلى نقطة</div>
+    <div class="then"><span class="lbl lc">فإن</span>لهما نفس القيس</div>
+  </div>
+  <div class="ifthen">
+    <div class="if"><span class="lbl lg">إذا</span>كان شكلان متناظرين بالنسبة إلى نقطة</div>
+    <div class="then"><span class="lbl lc">فإن</span>لهما نفس المساحة</div>
+  </div>
+  <div class="ifthen">
+    <div class="if"><span class="lbl lg">إذا</span>كانت ثلاث نقط في استقامية</div>
+    <div class="then"><span class="lbl lc">فإن</span>نظائرها بالنسبة إلى نقطة في استقامية أيضا</div>
+  </div>
+  <div class="ifthen">
+    <div class="if"><span class="lbl lg">إذا</span>كان المستقيم <span class="m">(D′)</span> نظير المستقيم <span class="m">(D)</span> بالنسبة إلى نقطة</div>
+    <div class="then"><span class="lbl lc">فإن</span><span class="m">(D′) // (D)</span></div>
+  </div>
+  <p class="note">انتبه: «إذا» هي ما تعرفه (المعطيات)، و«فإن» هي ما تستنتجه. لا تقلب الجملة.</p>
+</section>
+
+<section class="card k3" id="why">
+  <h2><span class="n">3</span>لماذا هذه الخاصية صحيحة؟</h2>
+  <div class="book">
+    «القول إنّ الشّكلين <span class="m">(F)</span> و <span class="m">(F′)</span> متناظران بالنسبة إلى نقطة <span class="m">O</span> يعني أنّهما يتطابقان بتدوير أحدهما نصف دورة حول النقطة <span class="m">O</span>.»
+    <div class="src">الكتاب المدرسي، ص 122</div>
+  </div>
+  <p>التدوير <b>يحرّك</b> الشكل ولا <b>يغيّره</b>: لا يمدّه ولا يطويه. لذلك يبقى كل طول كما هو، وكل زاوية كما هي، والمساحة كما هي. اضغط الزر وشاهد.</p>
+  <figure>
+    <svg viewBox="0 0 360 240" role="img" aria-label="مثلث يدور نصف دورة حول O فينطبق على نظيره">
+      <g fill="none" stroke-linejoin="round">
+        <polygon points="280,190 280,100 220,100" fill="#ffe9c7" stroke="#e07a10" stroke-width="2.5"/>
+        <path d="M280,112 h-12 v-12" stroke="#e07a10" stroke-width="1.6"/>
+      </g>
+      <g font-family="Times New Roman,serif" font-style="italic" font-size="17" fill="#1d2433">
+        <text x="286" y="198">R′</text><text x="286" y="98">S′</text><text x="200" y="96">T′</text>
+      </g>
+      <g id="rot">
+        <polygon points="80,50 80,140 140,140" fill="rgba(31,95,209,.18)" stroke="#1f5fd1" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M80,128 h12 v12" fill="none" stroke="#1f5fd1" stroke-width="1.6"/>
+      </g>
+      <g id="lab0" font-family="Times New Roman,serif" font-style="italic" font-size="17" fill="#1d2433">
+        <text x="60" y="50">R</text><text x="60" y="152">S</text><text x="144" y="158">T</text>
+      </g>
+      <circle cx="180" cy="120" r="4" fill="#d62839"/>
+      <text x="186" y="116" font-family="Times New Roman,serif" font-style="italic" font-size="17" fill="#d62839">O</text>
+    </svg>
+    <figcaption>المثلث <span class="m">R′S′T′</span> نظير المثلث <span class="m">RST</span> بالنسبة إلى <span class="m">O</span></figcaption>
+  </figure>
+  <p style="text-align:center"><button class="btn" id="turn" type="button">↻ أدِر المثلث RST نصف دورة حول O</button></p>
+  <p class="note" id="turnMsg" aria-live="polite"></p>
+</section>
+
+<section class="card k4" id="ex1">
+  <h2><span class="n">4</span>مثال محلول: أحسب وأبرّر</h2>
+  <p>المثلث <span class="m">R′S′T′</span> هو نظير المثلث <span class="m">RST</span> بالنسبة إلى النقطة <span class="m">O</span> (الشكل في البطاقة 3)، حيث:
+  <span class="m">RS = 4 cm</span> و <span class="m">ST = 3 cm</span> و <span class="m">RŜT = 90°</span>.</p>
+  <p>أوجد دون قياس: <span class="m">R′S′</span> و <span class="m">S′T′</span> وقيس الزاوية <span class="m">R′Ŝ′T′</span> ومساحة المثلث <span class="m">R′S′T′</span>.</p>
+  <div class="think"><b>فكّر قبل أن ترى الحل:</b> ما الخاصية التي ستستعملها في كل سؤال؟</div>
+  <button class="btn alt" type="button" data-show="s1">أظهر الحل</button>
+  <div class="sol" id="s1">
+    <table class="why">
+      <tr><th>الحساب</th><th>لماذا؟</th></tr>
+      <tr><td><span class="m">R′S′ = RS = 4 cm</span></td><td>لأن <span class="m">[R′S′]</span> نظيرة <span class="m">[RS]</span> بالنسبة إلى <span class="m">O</span>، والتناظر المركزي يحفظ الأطوال.</td></tr>
+      <tr><td><span class="m">S′T′ = ST = 3 cm</span></td><td>لنفس السبب: <span class="m">[S′T′]</span> نظيرة <span class="m">[ST]</span>.</td></tr>
+      <tr><td><span class="m">R′Ŝ′T′ = RŜT = 90°</span></td><td>لأن الزاويتين متناظرتان بالنسبة إلى <span class="m">O</span>، والتناظر المركزي يحفظ أقياس الزوايا.</td></tr>
+      <tr><td><span class="m">(4 × 3) ÷ 2 = 6</span><br>مساحة <span class="m">RST</span> هي <span class="m">6 cm²</span></td><td>المثلث <span class="m">RST</span> قائم في <span class="m">S</span>، ومساحة المثلث القائم = (جداء طولي ضلعي الزاوية القائمة) ÷ 2.</td></tr>
+      <tr><td>مساحة <span class="m">R′S′T′</span> هي <span class="m">6 cm²</span></td><td>لأن المثلثين متناظران بالنسبة إلى <span class="m">O</span>، والتناظر المركزي يحفظ المساحات.</td></tr>
+    </table>
+    <p><b>الاستنتاج:</b> <span class="m">R′S′ = 4 cm</span> ، <span class="m">S′T′ = 3 cm</span> ، <span class="m">R′Ŝ′T′ = 90°</span> ، ومساحة المثلث <span class="m">R′S′T′</span> هي <span class="m">6 cm²</span>.</p>
+    <p class="note">كل نتيجة لها «لأن». النتيجة بدون تبرير لا تكفي، حتى لو كانت صحيحة.</p>
+  </div>
+</section>
+
+<section class="card k5" id="ex2">
+  <h2><span class="n">5</span>مثال محلول: أبرهن</h2>
+  <p><span class="m">[AB]</span> و <span class="m">[CD]</span> قطعتان لهما نفس المنتصف <span class="m">O</span> (النقط <span class="m">A</span> و <span class="m">B</span> و <span class="m">C</span> و <span class="m">D</span> ليست في استقامية).</p>
+  <p>بيّن أن: <span class="m">(AC) // (BD)</span> و <span class="m">AC = BD</span>.</p>
+  <figure>
+    <svg viewBox="0 0 360 240" role="img" aria-label="قطعتان AB و CD لهما نفس المنتصف O">
+      <line x1="40" y1="36" x2="130" y2="234" stroke="#0f9960" stroke-width="2"/>
+      <line x1="230" y1="6" x2="320" y2="204" stroke="#0f9960" stroke-width="2"/>
+      <line x1="60" y1="80" x2="300" y2="160" stroke="#1d2433" stroke-width="2"/>
+      <line x1="110" y1="190" x2="250" y2="50" stroke="#1d2433" stroke-width="2"/>
+      <g stroke="#d62839" stroke-width="2">
+        <line x1="117" y1="108" x2="123" y2="92"/><line x1="237" y1="148" x2="243" y2="132"/>
+        <line x1="138" y1="148" x2="150" y2="160"/><line x1="143" y1="143" x2="155" y2="155"/>
+        <line x1="205" y1="80" x2="217" y2="92"/><line x1="210" y1="75" x2="222" y2="87"/>
+      </g>
+      <g fill="#1d2433"><circle cx="60" cy="80" r="3.5"/><circle cx="300" cy="160" r="3.5"/><circle cx="110" cy="190" r="3.5"/><circle cx="250" cy="50" r="3.5"/><circle cx="180" cy="120" r="3.5" fill="#d62839"/></g>
+      <g font-family="Times New Roman,serif" font-style="italic" font-size="18" fill="#1d2433">
+        <text x="38" y="80">A</text><text x="306" y="166">B</text><text x="90" y="200">C</text><text x="256" y="48">D</text>
+        <text x="176" y="142" fill="#d62839">O</text>
+      </g>
+    </svg>
+    <figcaption>الرموز على الشكل: <span class="m">OA = OB</span> (علامة واحدة) و <span class="m">OC = OD</span> (علامتان)</figcaption>
+  </figure>
+  <div class="think"><b>فكّر قبل أن ترى الحل:</b> المطلوب «متوازيان». ما الطريقة التي يعطيها الكتاب لإثبات أن مستقيمين متوازيان؟</div>
+  <button class="btn alt" type="button" data-show="s2">أظهر الحل</button>
+  <div class="sol" id="s2">
+    <div class="proof">
+      <p class="g"><span class="lbl lg">لدينا</span><span class="m">O</span> منتصف <span class="m">[AB]</span>، إذن <span class="m">B</span> نظيرة <span class="m">A</span> بالنسبة إلى <span class="m">O</span> (تعريف نظيرة نقطة).</p>
+      <p class="g"><span class="lbl lg">ولدينا</span><span class="m">O</span> منتصف <span class="m">[CD]</span>، إذن <span class="m">D</span> نظيرة <span class="m">C</span> بالنسبة إلى <span class="m">O</span>.</p>
+      <p class="g">إذن المستقيم <span class="m">(BD)</span> نظير المستقيم <span class="m">(AC)</span>، والقطعة <span class="m">[BD]</span> نظيرة القطعة <span class="m">[AC]</span> بالنسبة إلى <span class="m">O</span>.</p>
+      <p class="p"><span class="lbl lp">وبما أن</span>نظير مستقيم بالنسبة إلى نقطة هو مستقيم يوازيه،</p>
+      <p class="c"><span class="lbl lc">فإن</span><span class="m">(AC) // (BD)</span>.</p>
+      <p class="p"><span class="lbl lp">وبما أن</span>التناظر المركزي يحفظ الأطوال،</p>
+      <p class="c"><span class="lbl lc">فإن</span><span class="m">AC = BD</span>.</p>
+    </div>
+    <div class="book" style="margin-top:10px">
+      «لإثبات أنّ مستقيمين متوازيان يمكن إثبات أنهما متناظران بالنسبة إلى نقطة.»
+      <div class="src">الكتاب المدرسي، ص 125 (طريقة)</div>
+    </div>
+  </div>
+</section>
+
+<section class="card k2" id="err">
+  <h2><span class="n">6</span>خطأ شائع: أين الخطأ؟</h2>
+  <p>كتب تلميذ هذا البرهان:</p>
+  <div class="wrong">
+    «النقطة <span class="m">O</span> تنتمي إلى القطعة <span class="m">[AB]</span> وإلى القطعة <span class="m">[CD]</span>، إذن <span class="m">D</span> نظيرة <span class="m">C</span> بالنسبة إلى <span class="m">O</span>، ومنه <span class="m">(AC) // (BD)</span>.»
+  </div>
+  <div class="think"><b>فكّر:</b> هل تكفي المعطيات التي استعملها؟</div>
+  <button class="btn alt" type="button" data-show="s3">أظهر الخطأ</button>
+  <div class="sol" id="s3">
+    <p><span class="x">✗ الخطأ:</span> لا يكفي أن تنتمي <span class="m">O</span> إلى القطعة. حتى تكون <span class="m">D</span> نظيرة <span class="m">C</span>، يجب أن تكون <span class="m">O</span> <b>منتصف</b> <span class="m">[CD]</span>. في الشكل أسفله <span class="m">O</span> منتصف <span class="m">[AB]</span> لكنها ليست منتصف <span class="m">[CD]</span>، والمستقيمان <span class="m">(AC)</span> و <span class="m">(BD)</span> غير متوازيين.</p>
+    <figure>
+      <svg viewBox="0 0 360 240" role="img" aria-label="O ليست منتصف CD فالمستقيمان غير متوازيين">
+        <line x1="44" y1="60" x2="156" y2="200" stroke="#d62839" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="312" y1="186" x2="228" y2="4" stroke="#d62839" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="60" y1="80" x2="300" y2="160" stroke="#1d2433" stroke-width="2"/>
+        <line x1="140" y1="180" x2="240" y2="30" stroke="#1d2433" stroke-width="2"/>
+        <g stroke="#d62839" stroke-width="2"><line x1="117" y1="108" x2="123" y2="92"/><line x1="237" y1="148" x2="243" y2="132"/></g>
+        <g fill="#1d2433"><circle cx="60" cy="80" r="3.5"/><circle cx="300" cy="160" r="3.5"/><circle cx="140" cy="180" r="3.5"/><circle cx="240" cy="30" r="3.5"/><circle cx="180" cy="120" r="3.5" fill="#d62839"/></g>
+        <g font-family="Times New Roman,serif" font-style="italic" font-size="18" fill="#1d2433">
+          <text x="38" y="80">A</text><text x="306" y="166">B</text><text x="120" y="194">C</text><text x="246" y="30">D</text>
+          <text x="186" y="140" fill="#d62839">O</text>
+        </g>
+        <text x="350" y="230" text-anchor="end" font-size="14" fill="#5b6474">OC ≠ OD</text>
+      </svg>
+    </figure>
+    <p><b>تذكّر أيضا:</b> «من الرسم يبدو أنهما متوازيان» ليس برهانا. البرهان يستعمل المعطيات والخواص فقط.</p>
+  </div>
+</section>
+
+<section class="card k6" id="sum">
+  <h2><span class="n">7</span>الخلاصة: لأثبت أن … أستعمل …</h2>
+  <table class="tool">
+    <tr><td>لأجد طول قطعة</td><td>أبيّن أنها نظيرة قطعة طولها معلوم بالنسبة إلى نقطة، فلهما نفس الطول.</td></tr>
+    <tr><td>لأجد قيس زاوية</td><td>أبيّن أنها نظيرة زاوية قيسها معلوم، فلهما نفس القيس.</td></tr>
+    <tr><td>لأجد مساحة شكل</td><td>أبيّن أنه نظير شكل مساحته معلومة، فلهما نفس المساحة.</td></tr>
+    <tr><td>لأثبت أن نقطتين متناظرتان بالنسبة إلى <span class="m">O</span></td><td>أبيّن أن <span class="m">O</span> منتصف القطعة التي طرفاها هاتان النقطتان.</td></tr>
+    <tr><td>لأثبت أن مستقيمين متوازيان</td><td>أبيّن أنهما متناظران بالنسبة إلى نقطة (الكتاب ص 125).</td></tr>
+    <tr><td>لأثبت أن ثلاث نقط في استقامية</td><td>أبيّن أنها نظائر ثلاث نقط في استقامية.</td></tr>
+  </table>
+  <p><b>طريقة كتابة التبرير:</b></p>
+  <div class="tmpl"><span class="a">لدينا … (المعطيات)</span><span class="b">وبما أن … (الخاصية)</span><span class="c">فإن … (النتيجة)</span></div>
+  <div class="next">
+    <a class="btn" href="../dars/itqan-m2-markaz.html">✍️ جرّب نفسك: أُتقِن مركز التناظر</a>
+    <a class="btn alt" href="../dars/itqan-m2-insha.html">✍️ أُتقِن إنشاء النظير</a>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div>📖 افهم دروسي (افهم وأبرّر) — رياضيات المتوسط</div>
+  <div class="noprint"><a href="../../../index.html">الصفحة الرئيسية</a> · <a href="#" onclick="window.print();return false">🖨️ اطبع الدرس</a></div>
+</footer>
+<script>
+(function(){
+  document.querySelectorAll('[data-show]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=document.getElementById(b.dataset.show),on=!s.classList.contains('on');
+      s.classList.toggle('on',on);
+      b.textContent=on?'أخفِ':(b.dataset.show==='s3'?'أظهر الخطأ':'أظهر الحل');
+    });
+  });
+  var g=document.getElementById('rot'),t=document.getElementById('turn'),msg=document.getElementById('turnMsg'),done=false;
+  t.addEventListener('click',function(){
+    done=!done;g.classList.toggle('turn',done);document.getElementById('lab0').classList.toggle('dim',done);
+    t.textContent=done?'↺ أرجِع المثلث إلى مكانه':'↻ أدِر المثلث RST نصف دورة حول O';
+    msg.textContent=done?'انطبق المثلث RST على المثلث R′S′T′ تماما: نفس الأطوال، نفس الزوايا، نفس المساحة.':'';
+  });
+})();
+</script>
+</body>
+</html>
