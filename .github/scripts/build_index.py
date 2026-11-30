@@ -72,8 +72,8 @@ def inject_og(path, item):
 # ---------- 🎬 «إنشاء متحرك» (2026-11-30 his choice «ربطها بافهم دروسي أفضل»): each «افهم دروسي» lesson gets, in its
 # DEPLOYED copy only, a card linking the animated constructions of the same lesson (the fahm-*.html files stay unchanged).
 HARAKA_OF = {
-    "1m/t1/fahm/fahm-m2-1-tawazi.html": ["haraka-m2-amudi.html", "haraka-m2-muwazi.html"],
-    "1m/t1/fahm/fahm-m2-2-muntasaf-mathil.html": ["haraka-m2-mathil-muthallath.html"],
+    "1m/t1/fahm/fahm-m2-1-tawazi.html": ["haraka-m2-amudi.html", "haraka-m2-muwazi.html", "haraka-m2-amudi-midwar.html", "haraka-m2-muwazi-midwar.html"],
+    "1m/t1/fahm/fahm-m2-2-muntasaf-mathil.html": ["haraka-m2-mathil-muthallath.html", "haraka-m2-mathil-mustatil.html", "haraka-m2-mathil-murabba3.html", "haraka-m2-mathil-mu3ayyan.html"],
     "3m/t1/fahm/fahm-m2-4-mustaqimat.html": ["haraka-m2-mihwarat.html", "haraka-m2-irtifaat.html", "haraka-m2-mutawassitat.html", "haraka-m2-munassifat.html"],
     "4m/t1/fahm/fahm-m2-1-thales.html": ["haraka-m2-taqsim.html", "haraka-m2-nisba.html", "haraka-m2-qita3-tul.html"],
     "4m/t1/fahm/fahm-m2-3-nisab.html": ["haraka-m2-zawiya-cos.html", "haraka-m2-zawiya-sin.html", "haraka-m2-zawiya-tan.html"],

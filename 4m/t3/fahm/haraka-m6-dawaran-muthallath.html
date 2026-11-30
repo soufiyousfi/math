@@ -110,7 +110,7 @@ main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
 </section>
 <section class="card" id="hk-end" hidden>
   <h2>💡 ما يجب أن أتذكّره</h2>
-  <div class="rule">لإنشاء صورة مضلّع بدوران ننشئ صور رؤوسه ثم نصلها.</div><div class="rule">الدوران يحافظ على الأطوال والزوايا والمساحات.</div>
+  <div class="rule">لإنشاء صورة مضلّع بدوران ننشئ صور رؤوسه ثم نصلها.</div><div class="rule">الدوران يحافظ على الأطوال والزوايا والمساحات.</div><div class="rule">📐 الكوس نضع ضلع زاويته القائمة على المستقيم ونعلّم به نقطتين فقط؛ المستقيم يُرسم بالمسطرة غير المدرّجة.</div>
 </section>
 <section class="card">
   <h2>🧠 هل فهمت؟</h2>
@@ -189,7 +189,7 @@ var HARAKA = (function () {
     var inner = E("g", { transform: "translate(" + a.x + "," + a.y + ") rotate(" + ang + ") scale(1," + (side || 1) + ")" }, g);
     E("rect", { x: x0 - 12, y: 0, width: L + pad - x0 + 24, height: w, rx: 3, fill: "rgba(250,226,140,.55)", stroke: "#b08b1a", "stroke-width": "1" }, inner);
     var start = opt.zero ? 0 : -pad;
-    for (var x = 0, i = 0; !(opt.plain || PLAIN) && x <= L + pad + 6; x += UNIT / 10, i++) {
+    for (var x = 0, i = 0; opt.nums && x <= L + pad + 6; x += UNIT / 10, i++) {
       var h = i % 10 === 0 ? 11 : i % 5 === 0 ? 7 : 4;
       if (x - 0 < start && !opt.zero) continue;
       E("line", { x1: x, y1: 0, x2: x, y2: h, stroke: "#6b5300", "stroke-width": i % 10 === 0 ? ".9" : ".5" }, inner);
@@ -294,24 +294,38 @@ var HARAKA = (function () {
     /* segment / line / ray drawn with the ruler (or the set square) and the pencil */
     seg: function (a) {
       var p = pt(a.a), q = pt(a.b), u = unit(sub(q, p)), e = a.ext || [0, 0];
-      var s = add(p, mul(u, -e[0])), f = add(q, mul(u, e[1])), line, tool, pen;
-      return { dur: a.dur || 1700, start: function (anim) {
+      var s = add(p, mul(u, -e[0])), f = add(q, mul(u, e[1])), line, tool, rul, pen, dots = null, M1, M2, isSet = a.tool === "set";
+      if (isSet) {     /* the set square only places two points; the line is then drawn with the unmarked ruler (his rule 2026-11-30) */
+        var F = a.foot ? pt(a.foot) : s, far = dist(F, f) >= dist(F, s) ? f : s, v = unit(sub(far, F)), Lv = dist(F, far);
+        M1 = add(F, mul(v, Math.min(10, Lv * .1))); M2 = add(F, mul(v, Math.max(Lv - 12, Lv * .7)));
+      }
+      return { dur: a.dur || (isSet ? 3200 : 1700), start: function (anim) {
           line = E("line", { x1: s.x, y1: s.y, x2: s.x, y2: s.y, "class": cls(a) }, gBase);
           if (!anim) return;
-          if (a.tool === "set") {
-            var base = unit(sub(pt(a.on[1]), pt(a.on[0]))), F = a.foot ? pt(a.foot) : s;
-            var far = dist(F, f) >= dist(F, s) ? f : s, v = unit(sub(far, F));
-            var bu = base; if (a.flip) bu = mul(bu, -1);
-            /* the set square sits on the other side of the drawn line, its right angle at the foot */
-            tool = setSquare(gTool, F, bu, v, a.lu || 95, Math.max(dist(F, f), dist(F, s)) + 22);
-          } else if (a.tool !== "none") tool = ruler(gTool, s, f, a.side || 1, {});
+          if (isSet) {
+            var base = unit(sub(pt(a.on[1]), pt(a.on[0]))); if (a.flip) base = mul(base, -1);
+            tool = setSquare(gTool, F, base, v, a.lu || 95, Lv + 22);   /* one leg of the right angle ON the line, right angle at the foot */
+            dots = E("g", {}, gTool);
+            rul = ruler(gTool, s, f, a.side || 1, {}); rul.style.opacity = 0;
+          } else if (a.tool !== "none") rul = ruler(gTool, s, f, a.side || 1, {});
           pen = pencil(gTool);
         },
         frame: function (t) {
-          var tt = tool ? ease(clamp((t - .22) / .6)) : ease(t), c = lerp(s, f, tt);
-          line.setAttribute("x2", c.x.toFixed(2)); line.setAttribute("y2", c.y.toFixed(2));
-          fade(tool, t, .18, .88); if (pen) { placePencil(pen, c); fade(pen, t, .2, .86); }
-        }, end: function () { if (tool) tool.remove(); if (pen) pen.remove(); } };
+          if (isSet && tool) {
+            fade(tool, t, .06, .44);
+            if (t > .16 && !dots.a) { dots.a = 1; E("circle", { cx: M1.x, cy: M1.y, r: 2.2, fill: "#1d2433" }, dots); }
+            if (t > .32 && !dots.b) { dots.b = 1; E("circle", { cx: M2.x, cy: M2.y, r: 2.2, fill: "#1d2433" }, dots); }
+            if (t < .4) { placePencil(pen, t < .24 ? M1 : M2); pen.style.opacity = t > .1 ? 1 : 0; }
+            rul.style.opacity = t < .46 ? 0 : t > .94 ? (1 - t) / .06 : Math.min(1, (t - .46) / .06);
+            var k = ease(clamp((t - .54) / .36)), c = lerp(s, f, k);
+            line.setAttribute("x2", c.x.toFixed(2)); line.setAttribute("y2", c.y.toFixed(2));
+            if (t >= .4) { placePencil(pen, c); pen.style.opacity = t > .5 && t < .93 ? 1 : 0; }
+            return;
+          }
+          var tt = rul ? ease(clamp((t - .22) / .6)) : ease(t), c2 = lerp(s, f, tt);
+          line.setAttribute("x2", c2.x.toFixed(2)); line.setAttribute("y2", c2.y.toFixed(2));
+          fade(rul, t, .18, .88); if (pen) { placePencil(pen, c2); fade(pen, t, .2, .86); }
+        }, end: function () { [tool, rul, pen, dots].forEach(function (x) { if (x) x.remove(); }); } };
     },
     /* opening the compass to a length: needle on a, pencil on b */
     open: function (a) {
@@ -474,6 +488,23 @@ var HARAKA = (function () {
 
   function run(cfg) {
     P = cfg.P; steps = cfg.STEPS; UNIT = cfg.UNIT || 30; PLAIN = !!cfg.PLAIN;
+    /* «الموازي» = perpendicular to the line through the point, then perpendicular to that one (rule of perpendicular and parallel lines) */
+    var nH = 0;
+    steps.forEach(function (st) {
+      var out = [];
+      st.a.forEach(function (x) {
+        if (x.k !== "par") { out.push(x); return; }
+        var r0 = pt(x.ref[0]), r1 = pt(x.ref[1]), T = pt(x.thru), H = foot(T, r0, r1), h = "_H" + (nH++);
+        P[h] = H; var other = dist(H, r1) > dist(H, r0) ? x.ref[1] : x.ref[0];
+        var tpar = ((H.x - r0.x) * (r1.x - r0.x) + (H.y - r0.y) * (r1.y - r0.y)) / Math.pow(dist(r0, r1), 2);
+        if (tpar < 0 || tpar > 1) out.push({ k: "seg", a: tpar < 0 ? x.ref[0] : x.ref[1], b: h, st: "dash", ext: [0, 14], dur: 900 });   /* the line is extended to meet the perpendicular */
+        out.push({ k: "seg", a: x.thru, b: h, tool: "set", on: x.ref, foot: h, st: "dash", ext: [10, 12] });
+        out.push({ k: "right", v: h, a: x.thru, b: other, s: 7 });
+        out.push({ k: "seg", a: x.thru, b: x.to, tool: "set", on: [h, x.thru], foot: x.thru, st: x.st, ext: x.ext || [12, 14] });
+        out.push({ k: "right", v: x.thru, a: h, b: x.to, s: 7 });
+      });
+      st.a = out;
+    });
     svg = $("#hk-svg"); svg.setAttribute("viewBox", cfg.view || "0 0 360 300");
     gBase = E("g", {}, svg); gTool = E("g", {}, svg);
     var ol = $("#hk-list");
@@ -505,7 +536,7 @@ var P = { O: O, A: A, B: B, C: C, A2: A2, B2: B2, C2: C2, RA: ray(A), RB: ray(B)
 function img(n, d) { return [{ k: "seg", a: "O", b: n, st: "dash", tool: "none", dur: 500 }, { k: "seg", a: "O", b: "R" + n, tool: "set", on: ["O", n], foot: "O", st: "dash" }, { k: "open", a: "O", b: n }, { k: "arc", c: "O", r: dist(O, P[n]), around: n + "2", w: 8, dur: 800 }, { k: "pt", p: n + "2", lab: n + "'", d: d }]; }
 var STEPS = [
  { t: "نريد إنشاء صورة المثلث " + m("ABC") + " بالدوران الذي مركزه " + m("O") + " وزاويته " + m("90°") + " في الاتجاه المعاكس لاتجاه حركة عقارب الساعة.", a: [{ k: "pt", p: "O", d: [-14, 14] }, { k: "pt", p: "A", d: [-4, 18] }, { k: "pt", p: "B", d: [8, 10] }, { k: "pt", p: "C", d: [6, -8] }, { k: "seg", a: "A", b: "B", dur: 700 }, { k: "seg", a: "B", b: "C", dur: 700 }, { k: "seg", a: "C", b: "A", dur: 700 }] },
- { t: "صورة " + m("A") + ": بالكوس نرسم العمودي على " + m("[OA]") + " في " + m("O") + "، ثم بالمدور ننقل الطول " + m("OA") + ".", a: img("A", [-18, 4]) },
+ { t: "صورة " + m("A") + ": بالكوس نعلّم نقطتين، ثم بالمسطرة نرسم العمودي على " + m("[OA]") + " في " + m("O") + "، ثم بالمدور ننقل الطول " + m("OA") + ".", a: img("A", [-18, 4]) },
  { t: "بنفس الطريقة نعيّن " + m("B'") + " صورة " + m("B") + ".", a: img("B", [8, -4]) },
  { t: "ونعيّن " + m("C'") + " صورة " + m("C") + ".", a: img("C", [6, -8]) },
  { t: "نرسم المثلث " + m("A'B'C'") + ": الدوران يحافظ على الأطوال والزوايا، فالمثلثان متقايسان.", a: [{ k: "seg", a: "A2", b: "B2", st: "res" }, { k: "seg", a: "B2", b: "C2", st: "res" }, { k: "seg", a: "C2", b: "A2", st: "res" }] }
