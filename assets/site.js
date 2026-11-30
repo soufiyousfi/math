@@ -1332,6 +1332,63 @@ body.sx-exam .sx-calc-fab{bottom:74px}
     setTimeout(show, 500);
   });
 
+  /* 3d. 2026-11-30 his ask «عند خطأ التلميذ تطلع قليلا لتظهر له التلميح أو التصحيح في جميع الأنشطة»:
+     after any «تحقق» press, when a hint / correction / model answer appears under the floating bar, the page rises
+     just enough to show it above the bar (the first changed line never goes under the top bar). */
+  onReady(function () {
+    var WRONG_TXT = /💡|تلميح|خطأ|خاطئ|حاول|صحّح|صحح|الإجابة النموذجية|التصحيح|الحل|✗|❌|✘|ليس|لا بأس/;
+    var WRONG_CLS = /(^|[\s_-])(ko|wrong|err|error|hint|bad|incorrect|fail|model|sol|tip)([\s_-]|$)/i;
+    function fixedish(e) { for (var k = 0; e && k < 3; k++, e = e.parentElement) { if (getComputedStyle(e).position === "fixed") return true; } return false; }
+    function barTop() {
+      var t = window.innerHeight;
+      $$(".sx-1bar,.fahm-bar,.fahm-syms,.px-1bar").forEach(function (b) { if (!b.getClientRects().length || getComputedStyle(b).display === "none") return; var r = b.getBoundingClientRect(); if (r.height && r.top < t) t = r.top; });
+      return t;
+    }
+    function topBar() {
+      var h = 0;
+      $$(".sticky-bar,.top,.sx-bar,header,nav.toc").forEach(function (e) { var p = getComputedStyle(e).position; if (p !== "sticky" && p !== "fixed") return; var r = e.getBoundingClientRect(); if (r.top <= 2 && r.bottom > h && r.height < window.innerHeight / 3) h = r.bottom; });
+      return h;
+    }
+    function cls(x) { var c = x.className; return typeof c === "string" ? c : ""; }
+    function watch() {
+      var hit = [], wrong = false;
+      var mo = new MutationObserver(function (L) {
+        L.forEach(function (m) {
+          var e = m.type === "characterData" ? m.target.parentElement : m.target;
+          var list = m.type === "childList" ? [].slice.call(m.addedNodes).map(function (n) { return n.nodeType === 1 ? n : n.parentElement; }) : [e];
+          list.forEach(function (x) {
+            if (!x || x.nodeType !== 1 || !x.closest || x.closest(".sx-1bar,.fahm-bar,.fahm-syms,.sx-toast,.sx-mark,script,style")) return;
+            hit.push(x);
+            if (WRONG_CLS.test(cls(x)) || WRONG_TXT.test((x.textContent || "").slice(0, 200))) wrong = true;
+          });
+        });
+      });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["class", "style", "hidden"] });
+      function go() {
+        if (!wrong) return;
+        var bt = barTop() - 10, ht = topBar() + 6, maxB = -1, minT = 1e9;
+        hit.forEach(function (x) {
+          if (!document.body.contains(x) || !x.getClientRects().length || fixedish(x)) return;
+          var r = x.getBoundingClientRect();
+          if (!r.height || r.height > window.innerHeight * 0.8 || r.bottom < 0 || r.top > window.innerHeight + 400) return;
+          if (r.bottom > maxB) maxB = r.bottom;
+          if (r.top < minT) minT = r.top;
+        });
+        if (maxB < 0 || maxB <= bt) return;
+        var dy = maxB - bt;
+        if (minT - dy < ht) dy = Math.max(0, minT - ht);
+        if (dy > 4) window.scrollTo({ top: window.scrollY + dy, behavior: "smooth" });
+      }
+      setTimeout(go, 450); setTimeout(function () { go(); mo.disconnect(); }, 950);
+    }
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest("button,[role=button],input[type=button],input[type=submit]");
+      if (!b) return;
+      var t = (b.textContent || b.value || "").replace(/\s+/g, " ").trim();
+      if (/تحق/.test(t) && t.length < 40) watch();
+    }, true);
+  });
+
   /* 3c. every other activity page gets the GENERIC bar (games, labs, game lessons, old engines) */
   onReady(function () { setTimeout(genericBar, 900); setTimeout(markChip, 1000); });   /* + the floating mark on every activity */
 
