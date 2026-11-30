@@ -51,6 +51,8 @@ main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
 .ctl2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:8px;font-size:15px;color:var(--mut)}
 #hk-speed button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:1px 10px;cursor:pointer;direction:ltr}
 #hk-speed button.on{background:var(--b2);color:#fff;border-color:var(--b2)}
+.vbtn{font:inherit;font-size:15px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:12px;padding:3px 14px;cursor:pointer;color:var(--b1)}
+.vbtn.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .ctl2 .lnk{font:inherit;font-size:14px;background:none;border:0;color:var(--b1);text-decoration:underline;cursor:pointer}
 #hk-list{margin:0;padding-inline-start:26px}
 #hk-list li{padding:3px 6px;border-radius:8px;cursor:pointer;margin:2px 0}
@@ -102,6 +104,8 @@ main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
     <span>السرعة:</span><span id="hk-speed"><button type="button" data-s="0.5">0.5×</button> <button type="button" data-s="1" class="on">1×</button> <button type="button" data-s="2">2×</button></span>
     <button type="button" class="lnk" id="hk-all">الرسم كاملا</button>
   </div>
+  <div class="ctl2"><button type="button" id="hk-voice" class="vbtn">🔇 الشرح الصوتي</button></div>
+  <div class="note" id="hk-vnote" hidden>لا يوجد صوت عربي مثبّت في هذا الجهاز، لذلك قد يُقرأ الشرح بصوت غير عربي. يمكن تثبيت «العربية» في إعدادات تحويل النص إلى كلام في الهاتف.</div>
 </section>
 <section class="card">
   <h2>📝 خطوات الإنشاء</h2>
@@ -421,6 +425,48 @@ var HARAKA = (function () {
 
   /* ---------- player ---------- */
   var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- الشرح الصوتي (Web Speech API, صوت الجهاز) ---------- */
+  var SY = window.speechSynthesis, voiceOn = false, arVoice = null, AUD = [], player = null;
+  var LN = { A: "آ", B: "بِي", C: "سِي", D: "دِي", E: "إِهْ", F: "إِفْ", G: "جِي", H: "آشْ", I: "إِي", J: "جِي", K: "كَا", L: "إِلْ", M: "إِمْ", N: "إِنْ", O: "أُو", P: "پِي", Q: "كِي", R: "إِرْ", S: "إِسْ", T: "تِي", U: "يُو", V: "فِي", W: "دُوبْلْ فِي", X: "إِكْسْ", Y: "إِيغْرِكْ", Z: "زِدْ", d: "دِي", x: "إِكْسْ", y: "إِيغْرِكْ", z: "زِدْ", u: "يُو" };
+  function sayMath(s) {
+    s = s.replace(/\bcos\b/g, " كوسينوس ").replace(/\bsin\b/g, " سينوس ").replace(/\btan\b/g, " طانجونت ").replace(/\bcm\b/g, " سنتيمتر ")
+      .replace(/\/\//g, " يوازي ").replace(/⊥/g, " عمودي على ").replace(/=/g, " يساوي ").replace(/×/g, " ضرب ").replace(/÷/g, " تقسيم ")
+      .replace(/−/g, " ناقص ").replace(/\+/g, " زائد ").replace(/\//g, " على ").replace(/°/g, " درجة ").replace(/…/g, " ")
+      .replace(/(\d),(\d)/g, "$1 فاصلة $2").replace(/(\d)u\b/g, "$1 u")
+      .replace(/α/g, " ألفا ").replace(/β/g, " بيتا ").replace(/γ/g, " غاما ").replace(/Δ/g, " دلتا ").replace(/[\[\]()]/g, " ");
+    s = s.replace(/([A-Za-z])('?)/g, function (q, c, p) { return LN[c] ? " " + LN[c] + (p ? " بْرِيمْ" : "") + " " : q; });
+    return s.replace(/\s+/g, " ");
+  }
+  function sayText(html) {
+    var d = document.createElement("div"); d.innerHTML = html;
+    var ms = d.querySelectorAll(".m"); for (var i = 0; i < ms.length; i++) ms[i].textContent = " " + sayMath(ms[i].textContent) + " ";
+    return d.textContent.replace(/\s+/g, " ").trim();
+  }
+  function pickVoice() {
+    if (!SY) return; var vs = SY.getVoices().filter(function (v) { return /^ar/i.test(v.lang); });
+    arVoice = vs.filter(function (v) { return /google/i.test(v.name); })[0] || vs[0] || null;
+  }
+  function speak() {
+    if (!voiceOn) return; hush();
+    if (AUD[cur]) { player = new Audio(AUD[cur]); player.playbackRate = speed; var pl = player;   /* تسجيل الأستاذ أولا، وإلا صوت الجهاز */
+      player.onerror = function () { if (player === pl) { player = null; tts(); } }; var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); return; }
+    tts();
+  }
+  function talking() { return (player && !player.paused && !player.ended) || (SY && (SY.speaking || SY.pending)); }
+  function tts() {
+    if (!SY) return;
+    var u = new SpeechSynthesisUtterance(sayText(steps[cur].t)); u.lang = arVoice ? arVoice.lang : "ar-SA"; if (arVoice) u.voice = arVoice;
+    u.rate = speed < 1 ? .8 : speed > 1 ? 1.2 : .95; SY.speak(u);
+  }
+  function hush() { if (player) { player.pause(); player = null; } if (SY) SY.cancel(); }
+  function setVoice(on) {
+    voiceOn = on; var b = $("#hk-voice"); if (!b) return;
+    b.textContent = on ? "🔊 الشرح الصوتي: يعمل" : "🔇 الشرح الصوتي"; b.classList.toggle("on", on);
+    try { localStorage.setItem("hk-voice", on ? "1" : "0"); } catch (e) {}
+    var n = $("#hk-vnote"); if (n) n.hidden = !(on && !arVoice && !AUD[cur]);
+    if (on) speak(); else hush();
+  }
   function clearSvg() { gBase.innerHTML = ""; gTool.innerHTML = ""; }
   function runInstant(k) { for (var i = 0; i < k; i++) steps[i].a.forEach(function (a) { var x = ACT[a.k](a); x.start(false); x.frame(1); x.end(); }); }
   function stopAnim() { if (busy) { busy.cancel = true; busy = null; } gTool.innerHTML = ""; }
@@ -428,7 +474,7 @@ var HARAKA = (function () {
     stopAnim(); clearTimeout(autoTimer);
     cur = Math.max(0, Math.min(steps.length - 1, k));
     clearSvg(); runInstant(cur);
-    ui();
+    ui(); if (voiceOn) speak();
     var acts = steps[cur].a.map(function (a) { return ACT[a.k](a); }), job = { cancel: false }; busy = job;
     if (!animate) { acts.forEach(function (x) { x.start(false); x.frame(1); x.end(); }); busy = null; done(); return; }
     var i = 0;
@@ -448,7 +494,7 @@ var HARAKA = (function () {
   function done() {
     $("#hk-replay").disabled = false;
     if (cur === steps.length - 1) { $("#hk-end").hidden = false; if (auto) toggleAuto(false); }
-    else if (auto) autoTimer = setTimeout(function () { show(cur + 1, true); }, 1500 / speed);
+    else if (auto) (function wait() { if (voiceOn && talking()) { autoTimer = setTimeout(wait, 250); return; } autoTimer = setTimeout(function () { show(cur + 1, true); }, (voiceOn ? 700 : 1500) / speed); })();
   }
   function ui() {
     $("#hk-n").textContent = (cur + 1) + " / " + steps.length;
@@ -515,11 +561,19 @@ var HARAKA = (function () {
     $("#hk-auto").onclick = function () { toggleAuto(); };
     var sp = document.querySelectorAll("#hk-speed button");
     for (var i = 0; i < sp.length; i++) sp[i].onclick = function () { speed = +this.dataset.s; for (var j = 0; j < sp.length; j++) sp[j].classList.toggle("on", sp[j] === this); };
-    $("#hk-all").onclick = function () { toggleAuto(false); stopAnim(); clearSvg(); runInstant(steps.length); cur = steps.length - 1; ui(); $("#hk-end").hidden = false; };
+    $("#hk-all").onclick = function () { toggleAuto(false); hush(); stopAnim(); clearSvg(); runInstant(steps.length); cur = steps.length - 1; ui(); $("#hk-end").hidden = false; };
+    var vb = $("#hk-voice");
+    AUD = cfg.AUDIO || [];
+    if (!vb || (!SY && !AUD.length)) { if (vb) vb.hidden = true; }
+    else { pickVoice(); if (SY && SY.onvoiceschanged !== undefined) SY.onvoiceschanged = function () { pickVoice(); var n = $("#hk-vnote"); if (n) n.hidden = !(voiceOn && !arVoice); };
+      vb.onclick = function () { setVoice(!voiceOn); };
+      var saved = null; try { saved = localStorage.getItem("hk-voice"); } catch (e) {}
+      if (saved === "1") { voiceOn = true; vb.textContent = "🔊 الشرح الصوتي: يعمل"; vb.classList.add("on"); }
+      window.addEventListener("pagehide", hush); }
     quiz(cfg.QUIZ);
     show(0, true);
   }
-  return { run: run, G: G };
+  return { run: run, G: G, sayText: sayText };
 })();
 
 </script>
@@ -552,7 +606,7 @@ var QUIZ = [
  { q: "هل نحتاج الكوس لإنجاز مثيل مربع بهذه الطريقة؟", o: ["لا", "نعم"], c: 0, why: "الزوايا القائمة تُنقل تلقائيا عندما ننقل الأضلاع والقطر." }
 ];
 
-HARAKA.run({P:P,STEPS:STEPS,QUIZ:QUIZ,UNIT:typeof UNIT!=='undefined'?UNIT:30,PLAIN:typeof PLAIN!=='undefined'?PLAIN:false,view:typeof VIEW!=='undefined'?VIEW:'0 0 360 300'});
+HARAKA.run({AUDIO:[],P:P,STEPS:STEPS,QUIZ:QUIZ,UNIT:typeof UNIT!=='undefined'?UNIT:30,PLAIN:typeof PLAIN!=='undefined'?PLAIN:false,view:typeof VIEW!=='undefined'?VIEW:'0 0 360 300'});
 })();
 </script>
 </body>
