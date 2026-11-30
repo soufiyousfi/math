@@ -401,7 +401,7 @@ var HARAKA = (function () {
     right: function (a) {
       var v = pt(a.v), p = unit(sub(pt(a.a), v)), q = unit(sub(pt(a.b), v)), s = a.s || 9, path;
       return { dur: 350, start: function () { var A = add(v, mul(p, s)), C = add(v, mul(q, s)), B = add(A, mul(q, s));
-          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk" }, gBase); },
+          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk " + (a.st || "") }, gBase); },
         frame: function (t) { path.style.opacity = t; }, end: function () {} };
     },
     /* equal-length codes on segments: segs [[A,B],…], n strokes */
@@ -588,7 +588,7 @@ var STEPS = [
  { t: "نرسم دائرة مركزها " + m("O") + " وقطرا " + m("[AC]") + ".", a: [{ k: "pt", p: "O", d: [8, -6] }, { k: "open", a: "O", b: "C" }, { k: "arc", c: "O", r: r, from: 0, to: 360 }, { k: "seg", a: "A", b: "C", st: "thin" }, { k: "pt", p: "A", d: [-16, 4] }, { k: "pt", p: "C", d: [8, 4] }] },
  { t: "بالكوس نعلّم نقطتين، ثم بالمسطرة نرسم القطر " + m("[BD]") + " العمودي على " + m("[AC]") + " في " + m("O") + ".", a: [{ k: "seg", a: "O", b: "D1", tool: "set", on: ["A", "C"], foot: "O", st: "thin" }, { k: "seg", a: "O", b: "B1", st: "thin" }, { k: "pt", p: "B", d: [6, 18] }, { k: "pt", p: "D", d: [6, -8] }, { k: "right", v: "O", a: "C", b: "D" }] },
  { t: "نصل " + m("A") + " و" + m("B") + " و" + m("C") + " و" + m("D") + ": " + m("ABCD") + " مربع.", a: [{ k: "seg", a: "A", b: "B", st: "res", dur: 600 }, { k: "seg", a: "B", b: "C", st: "res", dur: 600 }, { k: "seg", a: "C", b: "D", st: "res", dur: 600 }, { k: "seg", a: "D", b: "A", st: "res", dur: 600 }] },
- { t: "الدوران الذي مركزه " + m("O") + " وزاويته " + m("90°") + " يحوّل " + m("A") + " إلى " + m("B") + " و" + m("B") + " إلى " + m("C") + "...، فالأضلاع متقايسة والزوايا قائمة.", a: [{ k: "ticks", segs: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"]], n: 1, st: "res" }] }
+ { t: "الدوران الذي مركزه " + m("O") + " وزاويته " + m("90°") + " يحوّل " + m("A") + " إلى " + m("B") + " و" + m("B") + " إلى " + m("C") + "...، فالأضلاع متقايسة والزوايا قائمة.", a: [{ k: "ticks", segs: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"]], n: 1, st: "res" }, { k: "right", v: "A", a: "B", b: "D", s: 8, st: "res" }, { k: "right", v: "B", a: "C", b: "A", s: 8, st: "res" }, { k: "right", v: "C", a: "D", b: "B", s: 8, st: "res" }, { k: "right", v: "D", a: "A", b: "C", s: 8, st: "res" }] }
 ];
 var QUIZ = [
  { q: "قطرا المربع:", o: ["متقايسان ومتعامدان ومتناصفان", "متقايسان فقط", "متعامدان فقط"], c: 0, why: "لذلك رسمنا قطرين متعامدين في دائرة (فهما متقايسان ومتناصفان)." },

@@ -401,7 +401,7 @@ var HARAKA = (function () {
     right: function (a) {
       var v = pt(a.v), p = unit(sub(pt(a.a), v)), q = unit(sub(pt(a.b), v)), s = a.s || 9, path;
       return { dur: 350, start: function () { var A = add(v, mul(p, s)), C = add(v, mul(q, s)), B = add(A, mul(q, s));
-          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk" }, gBase); },
+          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk " + (a.st || "") }, gBase); },
         frame: function (t) { path.style.opacity = t; }, end: function () {} };
     },
     /* equal-length codes on segments: segs [[A,B],…], n strokes */
@@ -587,11 +587,11 @@ var A2 = V(176, 278), rot = function (v, d) { var c = Math.cos(d * Math.PI / 180
 var B2 = add(A2, rot(sub(B, A), 12)), C2 = upper(interCC(A2, dist(A, C), B2, dist(B, C)));
 var P = { A: A, B: B, C: C, A2: A2, B2: B2, C2: C2 };
 var STEPS = [
- { t: "لدينا المثلث " + m("ABC") + " ونريد إنجاز مثيل له.", a: [{ k: "pt", p: "A", d: [-14, 6] }, { k: "pt", p: "B", d: [8, 8] }, { k: "pt", p: "C", d: [-5, -9] }, { k: "seg", a: "A", b: "B", dur: 800 }, { k: "seg", a: "B", b: "C", dur: 800 }, { k: "seg", a: "C", b: "A", dur: 800 }] },
+ { t: "لدينا المثلث " + m("ABC") + " ونريد إنجاز مثيل له.", a: [{ k: "pt", p: "A", d: [-14, 6] }, { k: "pt", p: "B", d: [8, 8] }, { k: "pt", p: "C", d: [-5, -9] }, { k: "seg", a: "A", b: "B", dur: 800 }, { k: "seg", a: "B", b: "C", dur: 800 }, { k: "seg", a: "C", b: "A", dur: 800 }, { k: "ticks", segs: [["A", "B"]], n: 1 }, { k: "ticks", segs: [["B", "C"]], n: 2 }, { k: "ticks", segs: [["C", "A"]], n: 3 }] },
  { t: "نأخذ بالمدور الطول " + m("AB") + " وننقله: نرسم القطعة " + m("[A'B']") + " بنفس الطول.", a: [{ k: "open", a: "A", b: "B" }, { k: "pt", p: "A2", lab: "A'", d: [-18, 6] }, { k: "arc", c: "A2", r: dist(A, B), around: "B2", w: 9 }, { k: "pt", p: "B2", lab: "B'", d: [8, 10] }, { k: "seg", a: "A2", b: "B2", st: "res" }] },
  { t: "نأخذ بالمدور الطول " + m("AC") + " ونرسم قوسا مركزه " + m("A'") + ".", a: [{ k: "open", a: "A", b: "C" }, { k: "arc", c: "A2", r: dist(A, C), around: "C2", w: 16 }] },
  { t: "نأخذ بالمدور الطول " + m("BC") + " ونرسم قوسا مركزه " + m("B'") + " يقطع القوس السابق في " + m("C'") + ".", a: [{ k: "open", a: "B", b: "C" }, { k: "arc", c: "B2", r: dist(B, C), around: "C2", w: 16 }, { k: "pt", p: "C2", lab: "C'", d: [-4, -11] }] },
- { t: "نرسم " + m("[A'C']") + " و" + m("[B'C']") + ": المثلث " + m("A'B'C'") + " مثيل للمثلث " + m("ABC") + ".", a: [{ k: "seg", a: "A2", b: "C2", st: "res" }, { k: "seg", a: "B2", b: "C2", st: "res" }] }
+ { t: "نرسم " + m("[A'C']") + " و" + m("[B'C']") + ": المثلث " + m("A'B'C'") + " مثيل للمثلث " + m("ABC") + ".", a: [{ k: "seg", a: "A2", b: "C2", st: "res" }, { k: "seg", a: "B2", b: "C2", st: "res" }, { k: "ticks", segs: [["A2", "B2"]], n: 1, st: "res" }, { k: "ticks", segs: [["B2", "C2"]], n: 2, st: "res" }, { k: "ticks", segs: [["C2", "A2"]], n: 3, st: "res" }] }
 ];
 var QUIZ = [
  { q: "لإنجاز مثيل مثلث بالمدور ننقل:", o: ["أطوال أضلاعه الثلاثة", "طول ضلع واحد فقط", "زواياه بالمنقلة فقط"], c: 0, why: "مثلثان لهما نفس أطوال الأضلاع الثلاثة متطابقان (أحدهما مثيل للآخر)." },

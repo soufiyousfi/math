@@ -401,7 +401,7 @@ var HARAKA = (function () {
     right: function (a) {
       var v = pt(a.v), p = unit(sub(pt(a.a), v)), q = unit(sub(pt(a.b), v)), s = a.s || 9, path;
       return { dur: 350, start: function () { var A = add(v, mul(p, s)), C = add(v, mul(q, s)), B = add(A, mul(q, s));
-          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk" }, gBase); },
+          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk " + (a.st || "") }, gBase); },
         frame: function (t) { path.style.opacity = t; }, end: function () {} };
     },
     /* equal-length codes on segments: segs [[A,B],…], n strokes */
@@ -589,10 +589,10 @@ var HA = foot(A, D1, D2), HB = foot(B, D1, D2), HO = foot(O, D1, D2), T = pol(O,
 var P = { D1: D1, D2: D2, A: A, B: B, O: O, A2: A2, B2: B2, O2: O2, HA: HA, HB: HB, HO: HO, T: T };
 var STEPS = [
  { t: "لدينا المستقيم " + m("(d)") + " والقطعة " + m("[AB]") + " والدائرة " + m("(C)") + " التي مركزها " + m("O") + ".", a: [{ k: "seg", a: "D1", b: "D2", dur: 900 }, { k: "txt", at: [D1.x + 18, D1.y + 12], s: "(d)" }, { k: "pt", p: "A", d: [-14, -4] }, { k: "pt", p: "B", d: [-6, 18] }, { k: "seg", a: "A", b: "B", dur: 900 }, { k: "pt", p: "O", d: [-16, 4] }, { k: "arc", c: "O", r: R, from: 0, to: 360, dur: 1200 }, { k: "txt", at: [O.x - 40, O.y - 30], s: "(C)" }] },
- { t: "ننشئ " + m("A'") + " نظيرة " + m("A") + ": بالكوس نعلّم نقطتين، ثم بالمسطرة نرسم العمودي على " + m("(d)") + " المارّ بـ " + m("A") + "، وبالمدور ننقل الطول إلى الجهة الأخرى.", a: [{ k: "seg", a: "A", b: "HA", tool: "set", on: ["D1", "D2"], foot: "HA", st: "dash" }, { k: "seg", a: "HA", b: "A2", st: "dash", dur: 900 }, { k: "arc", c: "HA", r: dist(A, HA), around: "A2", w: 12 }, { k: "pt", p: "A2", lab: "A'", d: [6, -6] }] },
- { t: "بنفس الطريقة ننشئ " + m("B'") + " نظيرة " + m("B") + ".", a: [{ k: "seg", a: "B", b: "HB", tool: "set", on: ["D1", "D2"], foot: "HB", st: "dash" }, { k: "seg", a: "HB", b: "B2", st: "dash", dur: 900 }, { k: "arc", c: "HB", r: dist(B, HB), around: "B2", w: 12 }, { k: "pt", p: "B2", lab: "B'", d: [0, 18] }] },
+ { t: "ننشئ " + m("A'") + " نظيرة " + m("A") + ": بالكوس نعلّم نقطتين، ثم بالمسطرة نرسم العمودي على " + m("(d)") + " المارّ بـ " + m("A") + "، وبالمدور ننقل الطول إلى الجهة الأخرى.", a: [{ k: "seg", a: "A", b: "HA", tool: "set", on: ["D1", "D2"], foot: "HA", st: "dash" }, { k: "seg", a: "HA", b: "A2", st: "dash", dur: 900 }, { k: "arc", c: "HA", r: dist(A, HA), around: "A2", w: 12 }, { k: "pt", p: "A2", lab: "A'", d: [6, -6] }, { k: "right", v: "HA", a: "A", b: "D1", s: 7 }, { k: "ticks", segs: [["A", "HA"], ["HA", "A2"]], n: 1 }] },
+ { t: "بنفس الطريقة ننشئ " + m("B'") + " نظيرة " + m("B") + ".", a: [{ k: "seg", a: "B", b: "HB", tool: "set", on: ["D1", "D2"], foot: "HB", st: "dash" }, { k: "seg", a: "HB", b: "B2", st: "dash", dur: 900 }, { k: "arc", c: "HB", r: dist(B, HB), around: "B2", w: 12 }, { k: "pt", p: "B2", lab: "B'", d: [0, 18] }, { k: "right", v: "HB", a: "B", b: "D1", s: 7 }, { k: "ticks", segs: [["B", "HB"], ["HB", "B2"]], n: 2 }] },
  { t: "نظيرة القطعة " + m("[AB]") + " هي القطعة " + m("[A'B']") + "، ولهما نفس الطول.", a: [{ k: "seg", a: "A2", b: "B2", st: "res" }] },
- { t: "ننشئ " + m("O'") + " نظيرة المركز " + m("O") + " بنفس الطريقة.", a: [{ k: "seg", a: "O", b: "HO", tool: "set", on: ["D1", "D2"], foot: "HO", st: "dash" }, { k: "seg", a: "HO", b: "O2", st: "dash", dur: 900 }, { k: "arc", c: "HO", r: dist(O, HO), around: "O2", w: 12 }, { k: "pt", p: "O2", lab: "O'", d: [8, 4] }] },
+ { t: "ننشئ " + m("O'") + " نظيرة المركز " + m("O") + " بنفس الطريقة.", a: [{ k: "seg", a: "O", b: "HO", tool: "set", on: ["D1", "D2"], foot: "HO", st: "dash" }, { k: "seg", a: "HO", b: "O2", st: "dash", dur: 900 }, { k: "arc", c: "HO", r: dist(O, HO), around: "O2", w: 12 }, { k: "pt", p: "O2", lab: "O'", d: [8, 4] }, { k: "right", v: "HO", a: "O", b: "D1", s: 7 }, { k: "ticks", segs: [["O", "HO"], ["HO", "O2"]], n: 3 }] },
  { t: "نأخذ بالمدور نصف قطر " + m("(C)") + " ونرسم الدائرة " + m("(C')") + " التي مركزها " + m("O'") + ": هي نظيرة " + m("(C)") + " ولها نفس نصف القطر.", a: [{ k: "open", a: "O", b: "T" }, { k: "arc", c: "O2", r: R, from: 0, to: 360, st: "res" }, { k: "txt", at: [O2.x + 42, O2.y - 30], s: "(C')", c: "lb r" }] }
 ];
 var QUIZ = [

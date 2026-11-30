@@ -401,7 +401,7 @@ var HARAKA = (function () {
     right: function (a) {
       var v = pt(a.v), p = unit(sub(pt(a.a), v)), q = unit(sub(pt(a.b), v)), s = a.s || 9, path;
       return { dur: 350, start: function () { var A = add(v, mul(p, s)), C = add(v, mul(q, s)), B = add(A, mul(q, s));
-          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk" }, gBase); },
+          path = E("path", { d: "M" + A.x + "," + A.y + " L" + B.x + "," + B.y + " L" + C.x + "," + C.y, "class": "ln mk " + (a.st || "") }, gBase); },
         frame: function (t) { path.style.opacity = t; }, end: function () {} };
     },
     /* equal-length codes on segments: segs [[A,B],…], n strokes */
@@ -590,7 +590,7 @@ for (var k = 1; k < 6; k++) { steps.push({ k: "arc", c: N[k - 1], r: r, around: 
 var STEPS = [
  { t: "نرسم دائرة مركزها " + m("O") + " ونعيّن عليها نقطة " + m("A") + ".", a: [{ k: "pt", p: "O", d: [6, -6] }, { k: "open", a: "O", b: "A" }, { k: "arc", c: "O", r: r, from: 180, to: 540 }, { k: "pt", p: "A", d: DD[0] }] },
  { t: "<b>بنفس الفتحة</b> (نصف القطر)، نضع المدور على " + m("A") + " ونعلّم " + m("B") + " على الدائرة، ثم من " + m("B") + " نعلّم " + m("C") + "، وهكذا حتى " + m("F") + ".", a: steps },
- { t: "نصل النقط بالترتيب: " + m("ABCDEF") + " سداسي منتظم.", a: [0, 1, 2, 3, 4, 5].map(function (k) { return { k: "seg", a: N[k], b: N[(k + 1) % 6], st: "res", dur: 500 }; }) },
+ { t: "نصل النقط بالترتيب: " + m("ABCDEF") + " سداسي منتظم.", a: [0, 1, 2, 3, 4, 5].map(function (k) { return { k: "seg", a: N[k], b: N[(k + 1) % 6], st: "res", dur: 500 }; }).concat([{ k: "ticks", segs: [0, 1, 2, 3, 4, 5].map(function (k) { return [N[k], N[(k + 1) % 6]]; }), n: 1, st: "res" }]) },
  { t: "كل مثلث مثل " + m("OAB") + " متقايس الأضلاع، والسداسي يحافظ على شكله بالدوران الذي مركزه " + m("O") + " وزاويته " + m("60°") + ".", a: [{ k: "seg", a: "O", b: "A", st: "dash", tool: "none", dur: 400 }, { k: "seg", a: "O", b: "B", st: "dash", tool: "none", dur: 400 }, { k: "angm", angs: [["A", "O", "B"]], r: 20, st: "res" }] }
 ];
 var QUIZ = [
