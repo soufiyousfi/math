@@ -85,8 +85,8 @@ main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
 <main>
 <section class="card">
   <h2>🎯 المطلوب</h2>
-  <div>أنشئ زاوية حادّة <bdi class="m">α</bdi> حيث <bdi class="m">cos α = 2/3</bdi>.</div>
-  <div class="tools"><b>الأدوات:</b> <span>📏 مسطرة</span><span>📐 كوس</span><span>🧭 مدور</span><span>✏️ قلم رصاص</span></div>
+  <div>أنشئ بالمدور والمسطرة غير المدرّجة زاوية حادّة <bdi class="m">α</bdi> حيث <bdi class="m">cos α = 2/3</bdi>.</div>
+  <div class="tools"><b>الأدوات:</b> <span>🧭 مدور</span><span>📏 مسطرة غير مدرّجة</span><span>✏️ قلم رصاص</span></div>
 </section>
 <section class="card" id="hk-stage">
   <div class="svgbox"><svg id="hk-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم الإنشاء خطوة بخطوة"></svg></div>
@@ -110,7 +110,7 @@ main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
 </section>
 <section class="card" id="hk-end" hidden>
   <h2>💡 ما يجب أن أتذكّره</h2>
-  <div class="rule">مع جيب التمام: نرسم الضلع المجاور، ثم العمودي عليه، ثم الوتر بالمدور.</div><div class="rule warn">⚠️ خطأ شائع: وضع الوتر على الضلع العمودي بدل رسمه بالمدور من رأس الزاوية.</div>
+  <div class="rule">حسب المنهاج: الإنشاء بالمدور والمسطرة غير المدرّجة، والأطوال تُنقل بالمدور انطلاقا من وحدة الطول.</div><div class="rule">مع جيب التمام: الضلع المجاور، ثم العمودي عليه بالمدور، ثم الوتر بالمدور.</div><div class="rule warn">⚠️ خطأ شائع: وضع الوتر على الضلع العمودي بدل رسمه بالمدور من رأس الزاوية.</div>
 </section>
 <section class="card">
   <h2>🧠 هل فهمت؟</h2>
@@ -165,7 +165,7 @@ var HARAKA = (function () {
   var G = { V: V, add: add, sub: sub, mul: mul, len: len, dist: dist, unit: unit, lerp: lerp, perp: perp, pol: pol, angOf: angOf,
     interCC: interCC, interLL: interLL, foot: foot, mid: mid, upper: upper, lower: lower, farFrom: farFrom, nearTo: nearTo };
 
-  var P = {}, svg, gBase, gTool, speed = 1, cur = 0, steps = [], busy = null, auto = false, autoTimer = null, UNIT = 30;
+  var P = {}, svg, gBase, gTool, speed = 1, cur = 0, steps = [], busy = null, auto = false, autoTimer = null, UNIT = 30, PLAIN = false;
   function pt(n) { return typeof n === "string" ? P[n] : V(n[0], n[1]); }
 
   /* ---------- tools ---------- */
@@ -189,7 +189,7 @@ var HARAKA = (function () {
     var inner = E("g", { transform: "translate(" + a.x + "," + a.y + ") rotate(" + ang + ") scale(1," + (side || 1) + ")" }, g);
     E("rect", { x: x0 - 12, y: 0, width: L + pad - x0 + 24, height: w, rx: 3, fill: "rgba(250,226,140,.55)", stroke: "#b08b1a", "stroke-width": "1" }, inner);
     var start = opt.zero ? 0 : -pad;
-    for (var x = 0, i = 0; x <= L + pad + 6; x += UNIT / 10, i++) {
+    for (var x = 0, i = 0; !(opt.plain || PLAIN) && x <= L + pad + 6; x += UNIT / 10, i++) {
       var h = i % 10 === 0 ? 11 : i % 5 === 0 ? 7 : 4;
       if (x - 0 < start && !opt.zero) continue;
       E("line", { x1: x, y1: 0, x2: x, y2: h, stroke: "#6b5300", "stroke-width": i % 10 === 0 ? ".9" : ".5" }, inner);
@@ -473,7 +473,7 @@ var HARAKA = (function () {
   }
 
   function run(cfg) {
-    P = cfg.P; steps = cfg.STEPS; UNIT = cfg.UNIT || 30;
+    P = cfg.P; steps = cfg.STEPS; UNIT = cfg.UNIT || 30; PLAIN = !!cfg.PLAIN;
     svg = $("#hk-svg"); svg.setAttribute("viewBox", cfg.view || "0 0 360 300");
     gBase = E("g", {}, svg); gTool = E("g", {}, svg);
     var ol = $("#hk-list");
@@ -497,21 +497,36 @@ var HARAKA = (function () {
 var G=HARAKA.G,V=G.V,add=G.add,sub=G.sub,mul=G.mul,dist=G.dist,unit=G.unit,lerp=G.lerp,perp=G.perp,pol=G.pol,angOf=G.angOf,interCC=G.interCC,interLL=G.interLL,foot=G.foot,mid=G.mid,upper=G.upper,lower=G.lower,farFrom=G.farFrom,nearTo=G.nearTo;
 function m(s){return '<bdi class="m">'+s+'</bdi>';}
 function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
-var UNIT = 30, A = V(40, 252), B = pol(A, 4 * UNIT, 0), T = V(B.x, 52), C = V(B.x, B.y - Math.sqrt(36 - 16) * UNIT), Xe = pol(A, 6 * UNIT, 0);
-var P = { A: A, B: B, T: T, C: C, Xe: Xe };
-var STEPS = [
- { t: "نريد إنشاء زاوية حادّة " + m("α") + " حيث " + m("cos α = 2/3") + ". بما أنّ " + m("cos = المجاور / الوتر") + " نختار: الضلع المجاور " + m("4 cm") + " والوتر " + m("6 cm") + " (" + m("4/6 = 2/3") + ").", a: [{ k: "pt", p: "A", d: [-14, 8] }] },
- { t: "نرسم القطعة " + m("[AB]") + " حيث " + m("AB = 4 cm") + ".", a: [{ k: "measure", o: "A", dir: "Xe", marks: [4], len: 6.5, side: 1 }, { k: "pt", p: "B", d: [8, 16] }, { k: "seg", a: "A", b: "B" }] },
- { t: "بالكوس نرسم المستقيم " + m("(Δ)") + " العمودي على " + m("(AB)") + " في " + m("B") + ".", a: [{ k: "seg", a: "B", b: "T", tool: "set", on: ["A", "B"], foot: "B", st: "thin", flip: true }, { k: "right", v: "B", a: "A", b: "T" }, { k: "txt", at: [T.x + 18, T.y + 8], s: "(Δ)" }] },
- { t: "نفتح المدور " + m("6 cm") + " (على المسطرة المدرّجة)، ونرسم قوسا مركزه " + m("A") + " يقطع " + m("(Δ)") + " في " + m("C") + ".", a: [{ k: "measure", o: "A", dir: "Xe", marks: [6], len: 6.5, side: 1 }, { k: "open", a: "A", b: "Xe" }, { k: "arc", c: "A", r: 6 * UNIT, around: "C", w: 12 }, { k: "pt", p: "C", d: [8, -6] }] },
- { t: "نرسم " + m("[AC]") + ". الزاوية " + m("BAC") + " هي الزاوية المطلوبة: " + m("cos BAC = AB/AC = 4/6 = 2/3") + ".", a: [{ k: "seg", a: "A", b: "C", st: "res" }, { k: "angm", angs: [["B", "A", "C"]], r: 28, st: "res" }, { k: "txt", at: [A.x + 40, A.y - 8], s: "α", c: "lb r" }] }
-];
+/* auxiliary scale: [IJ] = unit u, then the unit is carried 4 more times with the compass on [Ix) */
+var PLAIN = true, VIEW = "0 0 360 320", u = 40, S = [0, 1, 2, 3, 4, 5].map(function (k) { return V(30 + k * u, 32); }), SX = V(30 + 5 * u + 40, 32);
+function scaleSteps(n) {
+  var acts = [{ k: "seg", a: "S0", b: "SX", st: "thin", dur: 900 }, { k: "open", a: "S0", b: "S1" }];
+  for (var k = 2; k <= n; k++) { acts.push({ k: "arc", c: "S" + (k - 1), r: u, around: "S" + k, w: 9, dur: 500 }); acts.push({ k: "pt", p: "S" + k, lab: String(k), d: [0, 18] }); }
+  return [
+    { t: "لتكن " + m("[IJ]") + " قطعة طولها وحدة الطول " + m("u") + ".", a: [{ k: "pt", p: "S0", lab: "I", d: [-4, 18] }, { k: "pt", p: "S1", lab: "J", d: [0, 18] }, { k: "seg", a: "S0", b: "S1", st: "res2", dur: 800 }, { k: "txt", at: [(S[0].x + S[1].x) / 2, 22], s: "u", c: "lb b" }] },
+    { t: "على نصف مستقيم مساعد نعلّم بالمدور " + m(n + "u") + " (ننقل الوحدة عدّة مرّات بنفس الفتحة).", a: acts }
+  ];
+}
+function addS(P) { S.forEach(function (p, k) { P["S" + k] = p; }); P.SX = SX; return P; }
+
+//INCLUDE _scale.js
+var A = V(40, 290), B = V(120, 290), P2 = V(200, 290), Xe = V(330, 290), rr = 150;
+var K = upper(interCC(A, rr, P2, rr)), C = upper(interCC(A, 3 * u, B, 1000)), T = V(120, 70);
+C = V(120, 290 - Math.sqrt(9 * u * u - 4 * u * u));
+var P = addS({ A: A, B: B, P2: P2, Xe: Xe, K: K, C: C, T: T });
+var STEPS = scaleSteps(3).concat([
+ { t: "نريد زاوية حادّة " + m("α") + " حيث " + m("cos α = 2/3") + ": الضلع المجاور " + m("2u") + " والوتر " + m("3u") + ". نرسم نصف مستقيم " + m("[Ax)") + " وننقل عليه " + m("AB = 2u") + ".", a: [{ k: "pt", p: "A", d: [-12, 16] }, { k: "seg", a: "A", b: "Xe", st: "thin" }, { k: "open", a: "S0", b: "S2" }, { k: "arc", c: "A", r: 2 * u, around: "B", w: 9 }, { k: "pt", p: "B", d: [4, 18] }] },
+ { t: "<b>العمودي في " + m("B") + " بالمدور:</b> نعلّم " + m("P") + " على " + m("[Ax)") + " بحيث " + m("BP = BA") + "، فتكون " + m("B") + " منتصف " + m("[AP]") + ".", a: [{ k: "arc", c: "B", r: 2 * u, around: "P2", w: 9 }, { k: "pt", p: "P2", lab: "P", d: [0, 18] }] },
+ { t: "نرسم قوسين بنفس الفتحة مركزاهما " + m("A") + " و" + m("P") + " يتقاطعان في " + m("K") + "، ثم المستقيم " + m("(BK)") + ": إنه محور " + m("[AP]") + "، فهو عمودي على " + m("(AB)") + " في " + m("B") + ".", a: [{ k: "open", a: "A", b: [A.x + rr, A.y] }, { k: "arc", c: "A", r: rr, around: "K", w: 9 }, { k: "arc", c: "P2", r: rr, around: "K", w: 9 }, { k: "pt", p: "K", d: [8, -4] }, { k: "seg", a: "B", b: "T", st: "thin" }, { k: "right", v: "B", a: "P2", b: "T" }] },
+ { t: "نأخذ بالمدور " + m("3u") + " ونرسم قوسا مركزه " + m("A") + " يقطع " + m("(BK)") + " في " + m("C") + ".", a: [{ k: "open", a: "S0", b: "S3" }, { k: "arc", c: "A", r: 3 * u, around: "C", w: 10 }, { k: "pt", p: "C", d: [8, 4] }] },
+ { t: "نرسم " + m("[AC]") + ". في المثلث " + m("ABC") + " القائم في " + m("B") + ": " + m("cos BAC = AB/AC = 2u/3u = 2/3") + ".", a: [{ k: "seg", a: "A", b: "C", st: "res" }, { k: "angm", angs: [["B", "A", "C"]], r: 26, st: "res" }, { k: "txt", at: [A.x + 36, A.y - 8], s: "α", c: "lb r" }] }
+]);
 var QUIZ = [
- { q: "في المثلث " + m("ABC") + " القائم في " + m("B") + "، " + m("cos BAC") + " يساوي:", o: [m("AB/AC"), m("BC/AC"), m("AB/BC")], c: 0, why: "جيب التمام = الضلع المجاور / الوتر، والوتر هو " + m("[AC]") + "." },
- { q: "لماذا الوتر " + m("6 cm") + " وليس " + m("3 cm") + "؟", o: ["لأنّ الوتر أطول ضلع، و" + m("4/6 = 2/3"), "لأنّ " + m("6") + " عدد زوجي"], c: 0, why: "لو أخذنا " + m("2 cm") + " و" + m("3 cm") + " لكان الرسم صغيرا؛ كل طولين نسبتهما " + m("2/3") + " يعطيان نفس الزاوية." }
+ { q: "في المثلث " + m("ABC") + " القائم في " + m("B") + "، " + m("cos BAC") + " يساوي:", o: [m("AB/AC"), m("BC/AC"), m("AB/BC")], c: 0, why: "جيب التمام = الضلع المجاور / الوتر، والوتر " + m("[AC]") + " يقابل الزاوية القائمة." },
+ { q: "لماذا " + m("(BK)") + " عمودي على " + m("(AB)") + "؟", o: [m("B") + " و" + m("K") + " متساويتا البعد عن " + m("A") + " و" + m("P") + "، إذن " + m("(BK)") + " محور " + m("[AP]"), "لأننا رسمناه بالنظر", "لأنّ " + m("BK = BA")], c: 0, why: "محور قطعة يعامدها في منتصفها، و" + m("B") + " منتصف " + m("[AP]") + "." }
 ];
 
-HARAKA.run({P:P,STEPS:STEPS,QUIZ:QUIZ,UNIT:typeof UNIT!=='undefined'?UNIT:30,view:typeof VIEW!=='undefined'?VIEW:'0 0 360 300'});
+HARAKA.run({P:P,STEPS:STEPS,QUIZ:QUIZ,UNIT:typeof UNIT!=='undefined'?UNIT:30,PLAIN:typeof PLAIN!=='undefined'?PLAIN:false,view:typeof VIEW!=='undefined'?VIEW:'0 0 360 300'});
 })();
 </script>
 </body>

@@ -165,7 +165,7 @@ var HARAKA = (function () {
   var G = { V: V, add: add, sub: sub, mul: mul, len: len, dist: dist, unit: unit, lerp: lerp, perp: perp, pol: pol, angOf: angOf,
     interCC: interCC, interLL: interLL, foot: foot, mid: mid, upper: upper, lower: lower, farFrom: farFrom, nearTo: nearTo };
 
-  var P = {}, svg, gBase, gTool, speed = 1, cur = 0, steps = [], busy = null, auto = false, autoTimer = null, UNIT = 30;
+  var P = {}, svg, gBase, gTool, speed = 1, cur = 0, steps = [], busy = null, auto = false, autoTimer = null, UNIT = 30, PLAIN = false;
   function pt(n) { return typeof n === "string" ? P[n] : V(n[0], n[1]); }
 
   /* ---------- tools ---------- */
@@ -189,7 +189,7 @@ var HARAKA = (function () {
     var inner = E("g", { transform: "translate(" + a.x + "," + a.y + ") rotate(" + ang + ") scale(1," + (side || 1) + ")" }, g);
     E("rect", { x: x0 - 12, y: 0, width: L + pad - x0 + 24, height: w, rx: 3, fill: "rgba(250,226,140,.55)", stroke: "#b08b1a", "stroke-width": "1" }, inner);
     var start = opt.zero ? 0 : -pad;
-    for (var x = 0, i = 0; x <= L + pad + 6; x += UNIT / 10, i++) {
+    for (var x = 0, i = 0; !(opt.plain || PLAIN) && x <= L + pad + 6; x += UNIT / 10, i++) {
       var h = i % 10 === 0 ? 11 : i % 5 === 0 ? 7 : 4;
       if (x - 0 < start && !opt.zero) continue;
       E("line", { x1: x, y1: 0, x2: x, y2: h, stroke: "#6b5300", "stroke-width": i % 10 === 0 ? ".9" : ".5" }, inner);
@@ -473,7 +473,7 @@ var HARAKA = (function () {
   }
 
   function run(cfg) {
-    P = cfg.P; steps = cfg.STEPS; UNIT = cfg.UNIT || 30;
+    P = cfg.P; steps = cfg.STEPS; UNIT = cfg.UNIT || 30; PLAIN = !!cfg.PLAIN;
     svg = $("#hk-svg"); svg.setAttribute("viewBox", cfg.view || "0 0 360 300");
     gBase = E("g", {}, svg); gTool = E("g", {}, svg);
     var ol = $("#hk-list");
@@ -513,7 +513,7 @@ var QUIZ = [
  { q: "القوسان من " + m("A'") + " ومن " + m("B'") + " يتقاطعان في نقطتين. ماذا نفعل؟", o: ["نختار إحداهما، فكلتاهما تعطي مثيلا", "نعيد الرسم لأنّ هناك خطأ"], c: 0, why: "النقطتان متناظرتان بالنسبة إلى " + m("(A'B')") + "، وكل واحدة تعطي مثلثا مثيلا." }
 ];
 
-HARAKA.run({P:P,STEPS:STEPS,QUIZ:QUIZ,UNIT:typeof UNIT!=='undefined'?UNIT:30,view:typeof VIEW!=='undefined'?VIEW:'0 0 360 300'});
+HARAKA.run({P:P,STEPS:STEPS,QUIZ:QUIZ,UNIT:typeof UNIT!=='undefined'?UNIT:30,PLAIN:typeof PLAIN!=='undefined'?PLAIN:false,view:typeof VIEW!=='undefined'?VIEW:'0 0 360 300'});
 })();
 </script>
 </body>
