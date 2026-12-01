@@ -81,6 +81,7 @@ HARAKA_OF = {
     "2m/t1/fahm/fahm-m2-1-nadhir.html": ["haraka-m2-nadhir-nuqta.html"],
     "2m/t1/fahm/fahm-m2-2-nadhir-shakl.html": ["haraka-m2-nadhir-muthallath.html"],
     "2m/t1/fahm/fahm-m2-0-a-mihwar.html": ["../../t2/fahm/haraka-m3-daira-muhita.html"],
+    "2m/t2/fahm/fahm-m5-1-khassa.html": ["haraka-m5-mutawazi.html"],
     "2m/t2/fahm/fahm-m3-1-zawaya.html": ["haraka-m3-muthallath-zawiyatan.html", "haraka-m3-muthallath-dil3an.html"],
 }
 
