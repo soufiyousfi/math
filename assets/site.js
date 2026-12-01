@@ -64,6 +64,12 @@
     if (!STATS_URL || !window.fetch) return;
     var prof = false, page = rel.replace(/index\.html$/, "") || "/";
     try { prof = localStorage.getItem("math-prof") === "1"; } catch (e) {}
+    /* 🎓 cert.js tells when a pupil saves / shares a certificate (its title only), on any page incl. «إنجازاتي» */
+    if (!prof) window.__sxStat = function (title) {
+      var u = ""; try { u = localStorage.getItem("math-uid") || ""; } catch (e) {}
+      if (!/^[a-z0-9]{12}$/.test(u) || navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent || "")) return;
+      fetch(STATS_URL + "?a=c&p=" + encodeURIComponent(page) + "&u=" + u + "&k=" + encodeURIComponent(String(title || "").slice(0, 120)), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+    };
     if (!prof && /^(?:[1-4]m\/|$|\/$|index\.html$)/.test(page)) {
       var key = "math-hit:" + page, seen = false;
       try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
@@ -101,7 +107,7 @@
            Works on every activity engine without touching it: counts presses on any «تحقق» button, and reads the page's own
            mark («7 / 20»): if the mark went up after a check the answer was right, else wrong. Sent (numbers only) when the page
            is hidden: checks, right answers, mark, max, active seconds. Left before any check = unclear; many wrong = hard. */
-        var qc = 0, qr = 0, qa = 0, qtot = 0, qlast = "";
+        var qc = 0, qr = 0, qa = 0, qf = 0, qtot = 0, qlast = "";
         setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 120000) qtot += 15; }, 15000);
         var MSEL = ["#scoreVal", "#globalScore", "#score", ".score-badge", ".score-pill", ".scorebar .score", ".bar .pill", ".top .pill", ".score", ".sx-mark"];
         var qmark = function () {
@@ -116,6 +122,7 @@
         };
         document.addEventListener("click", function (e) {
           var b = e.target && e.target.closest && e.target.closest("button,[role=button],input[type=button],input[type=submit]");
+          if (b && /🏁|النتيجة النهائية/.test(b.textContent || "")) { qf = 1; qc = qc || 1; return; }   /* finished the activity */
           if (!b || !/تحق/.test(b.textContent || b.value || "")) return;
           if (Date.now() - (qsend.t || 0) < 400) return;     /* the floating bar presses the page's own button: one check */
           qsend.t = Date.now(); qc++;
@@ -126,10 +133,10 @@
           var m = qmark();
           if (!qc && !m) return;                              /* not an activity page */
           if (qtot < 15 && !qc) return;                        /* opened and closed at once: already in the visits */
-          var key = qc + "|" + qr + "|" + (m ? m.join("/") : "") + "|" + qtot;
+          var key = qc + "|" + qr + "|" + qf + "|" + (m ? m.join("/") : "") + "|" + qtot;
           if (key === qlast) return; qlast = key;
           fetch(STATS_URL + "?a=q&p=" + encodeURIComponent(page) + "&u=" + uid + "&c=" + qc + "&r=" + (qa ? qr : -1) +
-            "&m=" + (m ? m[0] : -1) + "&n=" + (m ? m[1] : -1) + "&s=" + Math.min(qtot, 7200), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+            "&m=" + (m ? m[0] : -1) + "&n=" + (m ? m[1] : -1) + "&s=" + Math.min(qtot, 7200) + "&f=" + qf, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
         };
       }
     }
@@ -184,10 +191,17 @@
             '<div class="n"><div><b>' + u.today + '</b><span>اليوم</span></div><div><b>' + u.week + '</b><span>7 أيام</span></div><div><b>' + u.month + '</b><span>30 يوما</span></div></div>' +
             '<div style="margin-bottom:6px">🔁 عادوا في يومين مختلفين أو أكثر: <b>' + u.returning + '</b> من ' + u.total + '<br>حسب المستوى (7 أيام): ' + lv +
             (u.minutes != null ? '<br>⏱️ الوقت الفعلي (7 أيام): <b>' + u.minutes + '</b> دقيقة في المجموع · بمعدّل <b>' + u.perUserDay + '</b> دقيقة للمستعمل في اليوم' : "") +
+            (u.over10 != null ? '<br>⏳ بقوا أكثر من 10 دقائق في يوم واحد: <b>' + u.over10 + '</b> (7 أيام) · <b>' + u.over10Today + '</b> اليوم' : "") +
             (u.since ? '<br><small style="color:#94a3b8">العدّ بالأجهزة بدأ يوم ' + esc(u.since) + '</small>' : "") + '</div>' +
             '<div style="margin-bottom:4px;color:#94a3b8">📄 فتح الصفحات:</div>' : "") +
           '<div class="n"><div><b>' + d.today + '</b><span>اليوم</span></div><div><b>' + d.week + '</b><span>7 أيام</span></div><div><b>' + d.total + '</b><span>المجموع</span></div></div>' +
           (home ? '<div style="margin-bottom:6px">🏠 الصفحة الرئيسية: <b>' + home[1] + '</b> هذا الأسبوع · ' + home[0] + ' في المجموع</div>' : "") +
+          (d.eng ? '<div style="margin:2px 0 6px">📈 التفاعل (7 أيام): أنهوا النشاط حتى النتيجة <b>' + d.eng.done + '%</b> من النشاطات المبدوءة' +
+            ' · <b>' + String(d.eng.perDay).replace(".", ",") + '</b> نشاط للتلميذ في اليوم · <b>' + String(d.eng.days).replace(".", ",") + '</b> يوم نشاط للتلميذ في الأسبوع</div>' : "") +
+          (d.marks && d.marks.n ? '<div style="margin:2px 0 6px">📝 العلامات المتحصّل عليها (7 أيام، ' + d.marks.n + ' نشاطا): المعدّل <b>' + String(d.marks.avg).replace(".", ",") + '</b> من 20' +
+            '<br><small style="color:#94a3b8">أقل من 5: ' + d.marks.lt5 + ' · من 5 إلى 10: ' + d.marks.b5 + ' · من 10 إلى 15: ' + d.marks.b10 + ' · 15 فأكثر: ' + d.marks.ge15 + '</small></div>' : "") +
+          (d.certs && d.certs.n ? '<div style="margin:2px 0 6px">🎓 الشهادات (7 أيام): <b>' + d.certs.n + '</b> شهادة لـ <b>' + d.certs.dev + '</b> تلميذ<br><small style="color:#94a3b8">' +
+            Object.keys(d.certs.types).sort(function (a, b) { return d.certs.types[b] - d.certs.types[a]; }).slice(0, 6).map(function (t) { return esc(t) + " " + d.certs.types[t]; }).join(" · ") + '</small></div>' : "") +
           (d.diag && d.diag.length ? '<div style="margin:2px 0 4px;color:#94a3b8">🔎 تشخيص الصفحات (7 أيام، 3 زيارات أو أكثر):</div><ol>' + d.diag.map(function (g) {
             var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
             return "<li>" + esc(titles[g.p] || g.p) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";

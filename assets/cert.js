@@ -289,6 +289,7 @@
 
   /* save / share the image */
   function share(canvas, title, toast) {
+    try { if (window.__sxStat) window.__sxStat(title); } catch (e) {}   /* anonymous count for the teacher (site.js 0a) */
     canvas.toBlob(function (blob) {
       if (!blob) return;
       var file = new File([blob], "shahada.png", { type: "image/png" });

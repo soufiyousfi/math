@@ -10,6 +10,7 @@ var TZ = "Africa/Algiers";
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.a === "hit") return json_(hit_(p.p, p.u));
+  if (p.a === "c") return json_(c_(p));
   if (p.a === "q") return json_(q_(p));
   if (p.a === "on") return json_(online_(p.p, p.u));
   if (p.a === "t") return json_(time_(p.p, p.u, p.s));
@@ -36,16 +37,71 @@ function hit_(page, uid) {
   return { ok: true };
 }
 
+/* 🎓 a certificate saved or shared by a pupil → sheet «الشهادات» */
+function c_(p) {
+  var page = String(p.p || "").slice(0, 150), uid = String(p.u || ""), k = String(p.k || "").replace(/[<>=]/g, "").slice(0, 120);
+  if (!/^[A-Za-z0-9_\-\/\.]*$/.test(page) || !/^[a-z0-9]{12}$/.test(uid) || !k) return { ok: false };
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("الشهادات"), lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false };
+  try {
+    if (!sh) { sh = ss.insertSheet("الشهادات"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "الشهادة"]); }
+    sh.appendRow([new Date(), page || "/", uid, k]);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function certs_(now) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("الشهادات");
+  if (!sh) return null;
+  var res = { n: 0, dev: 0, types: {} }, dv = {};
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    if (now - new Date(r[0]) > 7 * 864e5) return;
+    res.n++; dv[r[2]] = 1;
+    var t = String(r[3]).split(" — ")[0]; res.types[t] = (res.types[t] || 0) + 1;
+  });
+  res.dev = Object.keys(dv).length;
+  return res;
+}
+
+/* marks obtained (7 days): the last row of each (device, page, day) with a mark out of n and ≥1 check, brought to /20 */
+function marks_(now) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("الأسئلة");
+  if (!sh) return null;
+  var last = {};
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    var d = new Date(r[0]); if (now - d > 7 * 864e5) return;
+    last[r[2] + "|" + r[1] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd")] = r;
+  });
+  var res = { n: 0, avg: 0, lt5: 0, b5: 0, b10: 0, ge15: 0 }, sum = 0;
+  Object.keys(last).forEach(function (k) {
+    var r = last[k], m = Number(r[5]), n = Number(r[6]), c = Number(r[3]) || 0;
+    if (!(n > 0) || m < 0 || !c) return;
+    var v = Math.min(20, 20 * m / n); res.n++; sum += v;
+    if (v < 5) res.lt5++; else if (v < 10) res.b5++; else if (v < 15) res.b10++; else res.ge15++;
+  });
+  res.avg = res.n ? Math.round(sum / res.n * 10) / 10 : 0;
+  /* 📈 engagement: share of started activities finished (🏁), activities per pupil-day */
+  var st = 0, fin = 0, dd = {};
+  Object.keys(last).forEach(function (k) {
+    var r = last[k]; if (!(Number(r[3]) > 0)) return;
+    st++; if (Number(r[8]) === 1) fin++;
+    var p = k.split("|"); dd[p[0] + "|" + p[2]] = 1;
+  });
+  var nd = Object.keys(dd).length;
+  res.eng = st ? { done: Math.round(100 * fin / st), perDay: Math.round(st / nd * 10) / 10 } : null;
+  return res;
+}
+
 /* 🔎 one visit of an activity page: checks, right answers, mark / max, active seconds → sheet «الأسئلة» */
 function q_(p) {
   var page = String(p.p || "").slice(0, 150), uid = String(p.u || "");
   if (!/^[A-Za-z0-9_\-\/\.]+$/.test(page) || !/^[a-z0-9]{12}$/.test(uid)) return { ok: false };
   var num = function (v, lo, hi) { v = Number(v); return isFinite(v) && v >= lo && v <= hi ? Math.round(v * 100) / 100 : -1; };
-  var row = [new Date(), page, uid, num(p.c, 0, 500), num(p.r, -1, 500), num(p.m, -1, 1000), num(p.n, -1, 1000), num(p.s, 0, 7200)];
+  var row = [new Date(), page, uid, num(p.c, 0, 500), num(p.r, -1, 500), num(p.m, -1, 1000), num(p.n, -1, 1000), num(p.s, 0, 7200), p.f === "1" ? 1 : 0];
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("الأسئلة"), lock = LockService.getScriptLock();
   if (!lock.tryLock(8000)) return { ok: false };
   try {
-    if (!sh) { sh = ss.insertSheet("الأسئلة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "مرات التحقق", "إجابات صحيحة", "العلامة", "من", "الثواني"]); }
+    if (!sh) { sh = ss.insertSheet("الأسئلة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "مرات التحقق", "إجابات صحيحة", "العلامة", "من", "الثواني", "أنهى"]); }
     sh.appendRow(row);
   } finally { lock.releaseLock(); }
   return { ok: true };
@@ -163,7 +219,23 @@ function stats_() {
     var nd = Object.keys(ud).length;
     res.users.minutes = Math.round(tot / 60);
     res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
+    /* devices that stayed MORE than 10 active minutes in one day (7 days, and today) */
+    var long7 = {}, longT = 0;
+    Object.keys(ud).forEach(function (k) {
+      if (ud[k] < 600) return;
+      long7[k.split("|")[0]] = 1;
+      if (k.split("|")[1] === today) longT++;
+    });
+    res.users.over10 = Object.keys(long7).length; res.users.over10Today = longT;
   }
+  res.marks = marks_(now);
+  if (res.marks && res.marks.eng) {
+    res.eng = res.marks.eng;
+    /* active days per pupil over the last 7 days (from the visits with a device) */
+    var dw = {}; ids.forEach(function (k) { Object.keys(dev[k]).forEach(function (day) { if (now - new Date(day + "T12:00:00") <= 7 * 864e5) dw[k] = (dw[k] || 0) + 1; }); });
+    var dk = Object.keys(dw); res.eng.days = dk.length ? Math.round(dk.reduce(function (a, k) { return a + dw[k]; }, 0) / dk.length * 10) / 10 : 0;
+  }
+  res.certs = certs_(now);
   res.diag = diag_(now);
   cache.put("stats2", JSON.stringify(res), 120);
   return res;
