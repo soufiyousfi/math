@@ -140,10 +140,10 @@ function diag_(now) {
   Object.keys(pg).forEach(function (p) {
     var o = pg[p]; if (o.n < 3) return;
     var no = Math.round(100 * o.no / o.n), ok = o.c ? Math.round(100 * o.ok / o.c) : 0;
-    var k = no >= 60 ? "u" : (o.c && ok < 35 ? "h" : "g");
+    var k = no >= 60 ? "u" : !o.c ? "x" : ok < 35 ? "h" : "g";   /* x = answers not measurable (no «7 / 20» mark on the page) */
     out.push({ p: p, n: o.n, no: no, ok: ok, min: Math.round(o.s / 60 / o.n * 10) / 10, k: k });
   });
-  var rank = { u: 0, h: 1, g: 2 };
+  var rank = { u: 0, h: 1, g: 2, x: 3 };
   out.sort(function (a, b) { return rank[a.k] - rank[b.k] || b.n - a.n; });
   return out.slice(0, 10);
 }

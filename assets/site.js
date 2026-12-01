@@ -206,8 +206,8 @@
           (d.certs && d.certs.n ? '<div style="margin:2px 0 6px">🎓 الشهادات (7 أيام): <b>' + d.certs.n + '</b> شهادة لـ <b>' + d.certs.dev + '</b> تلميذ<br><small style="color:#94a3b8">' +
             Object.keys(d.certs.types).sort(function (a, b) { return d.certs.types[b] - d.certs.types[a]; }).slice(0, 6).map(function (t) { return esc(t) + " " + d.certs.types[t]; }).join(" · ") + '</small></div>' : "") +
           (d.diag && d.diag.length ? '<div style="margin:2px 0 4px;color:#94a3b8">🔎 تشخيص الصفحات (7 أيام، 3 زيارات أو أكثر):</div><ol>' + d.diag.map(function (g) {
-            var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
-            return "<li>" + esc(titles[g.p] || g.p) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";
+            var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : g.k === "x" ? "ℹ️ يعملون فيها، والصحة لا تُقاس في هذه الصفحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
+            return "<li>" + esc(titles[g.p] || (g.p === "/" ? "☀️ سؤال اليوم (الصفحة الرئيسية)" : g.p)) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";
           }).join("") + "</ol>" : "") +
           (pages.length ? '<div style="margin-bottom:4px;color:#94a3b8">الأكثر زيارة هذا الأسبوع:</div><ol>' + pages.map(function (p) {
             return "<li>" + esc(titles[p[0]] || p[0]) + " <small>(" + p[2] + " · " + p[1] + ")</small></li>";
