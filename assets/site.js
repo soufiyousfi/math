@@ -67,7 +67,15 @@
     if (!prof && /^(?:[1-4]m\/|$|\/$|index\.html$)/.test(page)) {
       var key = "math-hit:" + page, seen = false;
       try { seen = sessionStorage.getItem(key) === "1"; sessionStorage.setItem(key, "1"); } catch (e) {}
-      if (!seen) fetch(STATS_URL + "?a=hit&p=" + encodeURIComponent(page), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+      /* «real users»: a random anonymous number kept on this device only (no name, nothing personal),
+         so the sheet can count DEVICES and not only page opens. Robots and automated browsers send nothing. */
+      var bot = navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit|google-inspectiontool/i.test(navigator.userAgent || "");
+      var uid = "";
+      try {
+        uid = localStorage.getItem("math-uid") || "";
+        if (!/^[a-z0-9]{12}$/.test(uid)) { uid = ""; for (var i = 0; i < 12; i++) uid += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random() * 36)); localStorage.setItem("math-uid", uid); }
+      } catch (e) { uid = ""; }
+      if (!seen && !bot) fetch(STATS_URL + "?a=hit&p=" + encodeURIComponent(page) + (uid ? "&u=" + uid : ""), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
     }
     var itemsEl = document.getElementById("items");
     if (!prof || !itemsEl) return;
@@ -108,8 +116,14 @@
         var pages = Object.keys(d.pages || {}).map(function (k) { return [k, d.pages[k][0], d.pages[k][1]]; })
           .filter(function (p) { return p[0] !== "/"; }).sort(function (a, b) { return b[2] - a[2] || b[1] - a[1]; }).slice(0, 10);
         var home = (d.pages || {})["/"];
-        pill.textContent = "👁️ " + d.total;
+        pill.textContent = d.users ? "👤 " + d.users.week : "👁️ " + d.total;
+        var u = d.users, lv = u && u.levels ? ["1m", "2m", "3m", "4m"].map(function (k, i) { return (i + 1) + "م: <b>" + (u.levels[k] || 0) + "</b>"; }).join(" · ") : "";
         box.querySelector(".b").innerHTML =
+          (u ? '<div style="margin-bottom:4px;color:#94a3b8">👤 المستعملون الحقيقيون (أجهزة مختلفة، دونك ودون الروبوتات):</div>' +
+            '<div class="n"><div><b>' + u.today + '</b><span>اليوم</span></div><div><b>' + u.week + '</b><span>7 أيام</span></div><div><b>' + u.month + '</b><span>30 يوما</span></div></div>' +
+            '<div style="margin-bottom:6px">🔁 عادوا في يومين مختلفين أو أكثر: <b>' + u.returning + '</b> من ' + u.total + '<br>حسب المستوى (7 أيام): ' + lv +
+            (u.since ? '<br><small style="color:#94a3b8">العدّ بالأجهزة بدأ يوم ' + esc(u.since) + '</small>' : "") + '</div>' +
+            '<div style="margin-bottom:4px;color:#94a3b8">📄 فتح الصفحات:</div>' : "") +
           '<div class="n"><div><b>' + d.today + '</b><span>اليوم</span></div><div><b>' + d.week + '</b><span>7 أيام</span></div><div><b>' + d.total + '</b><span>المجموع</span></div></div>' +
           (home ? '<div style="margin-bottom:6px">🏠 الصفحة الرئيسية: <b>' + home[1] + '</b> هذا الأسبوع · ' + home[0] + ' في المجموع</div>' : "") +
           (pages.length ? '<div style="margin-bottom:4px;color:#94a3b8">الأكثر زيارة هذا الأسبوع:</div><ol>' + pages.map(function (p) {
