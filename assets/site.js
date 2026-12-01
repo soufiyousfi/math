@@ -95,8 +95,42 @@
           var t = Math.min(secs, 3600); secs = 0;
           fetch(STATS_URL + "?a=t&p=" + encodeURIComponent(page) + "&u=" + uid + "&s=" + t, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
         };
-        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
-        window.addEventListener("pagehide", flush);
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { flush(); qsend(); } });
+        window.addEventListener("pagehide", function () { flush(); qsend(); });
+        /* 🔎 questions: is a page HARD or UNCLEAR? (2026-12-01 his «كيف نجعلهم يبقون فيها هل هي صعبة هل غير واضحة؟» + «ابن»)
+           Works on every activity engine without touching it: counts presses on any «تحقق» button, and reads the page's own
+           mark («7 / 20»): if the mark went up after a check the answer was right, else wrong. Sent (numbers only) when the page
+           is hidden: checks, right answers, mark, max, active seconds. Left before any check = unclear; many wrong = hard. */
+        var qc = 0, qr = 0, qa = 0, qtot = 0, qlast = "";
+        setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 120000) qtot += 15; }, 15000);
+        var MSEL = ["#scoreVal", "#globalScore", "#score", ".score-badge", ".score-pill", ".scorebar .score", ".bar .pill", ".top .pill", ".score", ".sx-mark"];
+        var qmark = function () {
+          for (var i = 0; i < MSEL.length; i++) {
+            var L = document.querySelectorAll(MSEL[i]);
+            for (var k = 0; k < L.length; k++) {
+              var e = L[k], t = (e.textContent || "").replace(/\s+/g, " ").trim(), m = t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+)/);
+              if (t.length < 40 && m && !e.closest(".solution,#finalModal,.modal,.final,.result")) return [parseFloat(m[1].replace(",", ".")), +m[2]];
+            }
+          }
+          return null;
+        };
+        document.addEventListener("click", function (e) {
+          var b = e.target && e.target.closest && e.target.closest("button,[role=button],input[type=button],input[type=submit]");
+          if (!b || !/تحق/.test(b.textContent || b.value || "")) return;
+          if (Date.now() - (qsend.t || 0) < 400) return;     /* the floating bar presses the page's own button: one check */
+          qsend.t = Date.now(); qc++;
+          var before = qmark();
+          setTimeout(function () { var m = qmark(); if (m && before && m[0] > before[0]) qr++; if (m) qa = 1; }, 600);
+        }, true);
+        var qsend = function () {
+          var m = qmark();
+          if (!qc && !m) return;                              /* not an activity page */
+          if (qtot < 15 && !qc) return;                        /* opened and closed at once: already in the visits */
+          var key = qc + "|" + qr + "|" + (m ? m.join("/") : "") + "|" + qtot;
+          if (key === qlast) return; qlast = key;
+          fetch(STATS_URL + "?a=q&p=" + encodeURIComponent(page) + "&u=" + uid + "&c=" + qc + "&r=" + (qa ? qr : -1) +
+            "&m=" + (m ? m[0] : -1) + "&n=" + (m ? m[1] : -1) + "&s=" + Math.min(qtot, 7200), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+        };
       }
     }
     var itemsEl = document.getElementById("items");
@@ -154,6 +188,10 @@
             '<div style="margin-bottom:4px;color:#94a3b8">📄 فتح الصفحات:</div>' : "") +
           '<div class="n"><div><b>' + d.today + '</b><span>اليوم</span></div><div><b>' + d.week + '</b><span>7 أيام</span></div><div><b>' + d.total + '</b><span>المجموع</span></div></div>' +
           (home ? '<div style="margin-bottom:6px">🏠 الصفحة الرئيسية: <b>' + home[1] + '</b> هذا الأسبوع · ' + home[0] + ' في المجموع</div>' : "") +
+          (d.diag && d.diag.length ? '<div style="margin:2px 0 4px;color:#94a3b8">🔎 تشخيص الصفحات (7 أيام، 3 زيارات أو أكثر):</div><ol>' + d.diag.map(function (g) {
+            var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
+            return "<li>" + esc(titles[g.p] || g.p) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";
+          }).join("") + "</ol>" : "") +
           (pages.length ? '<div style="margin-bottom:4px;color:#94a3b8">الأكثر زيارة هذا الأسبوع:</div><ol>' + pages.map(function (p) {
             return "<li>" + esc(titles[p[0]] || p[0]) + " <small>(" + p[2] + " · " + p[1] + ")</small></li>";
           }).join("") + "</ol>" : "");
