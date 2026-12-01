@@ -110,7 +110,7 @@ main{max-width:820px;margin:0 auto;padding:12px 16px 60px}
 </section>
 <section class="card" id="hk-end" hidden>
   <h2>💡 ما يجب أن أتذكّره</h2>
-  <div class="rule">ننقل <bdi class="m">BC</bdi> انطلاقا من <bdi class="m">A</bdi> و<bdi class="m">BA</bdi> انطلاقا من <bdi class="m">C</bdi>، فنحصل على <bdi class="m">D</bdi> و<bdi class="m">(AD) // (d)</bdi>.</div><div class="rule warn">⚠️ خطأ شائع: تبديل الفتحتين بين القوسين.</div>
+  <div class="rule">نرسم بالمدور العمودي <bdi class="m">(Δ)</bdi> على <bdi class="m">(d)</bdi> المارّ بـ <bdi class="m">A</bdi>، ثم العمودي <bdi class="m">(d')</bdi> على <bdi class="m">(Δ)</bdi> في <bdi class="m">A</bdi>.</div><div class="rule">إذا كان مستقيمان عموديين على مستقيم ثالث، فإنّ هذين المستقيمين متوازيان.</div><div class="rule warn">⚠️ خطأ شائع: تغيير فتحة المدور بين القوسين المتقاطعين.</div>
 </section>
 <section class="card">
   <h2>🧠 هل فهمت؟</h2>
@@ -536,18 +536,25 @@ var HARAKA = (function () {
 var G=HARAKA.G,V=G.V,add=G.add,sub=G.sub,mul=G.mul,dist=G.dist,unit=G.unit,lerp=G.lerp,perp=G.perp,pol=G.pol,angOf=G.angOf,interCC=G.interCC,interLL=G.interLL,foot=G.foot,mid=G.mid,upper=G.upper,lower=G.lower,farFrom=G.farFrom,nearTo=G.nearTo;
 function m(s){return '<bdi class="m">'+s+'</bdi>';}
 function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
-var D1 = V(20, 230), D2 = V(340, 196), A = V(120, 92), w = unit(sub(D2, D1));
-var B = add(D1, mul(w, 70)), C = add(D1, mul(w, 230)), Dp = add(A, sub(C, B)), L1 = add(A, mul(w, -90)), L2 = add(Dp, mul(w, 60));
-var P = { D1: D1, D2: D2, A: A, B: B, C: C, D: Dp, L1: L1, L2: L2 };
+var D1 = V(20, 180), D2 = V(340, 150), A = V(150, 70), r = 130, r2 = 120, g = 46, r3 = 80;
+var w = unit(sub(D2, D1)), H = foot(A, D1, D2), h = dist(A, H), s = Math.sqrt(r * r - h * h);
+var E1 = add(H, mul(w, -s)), F1 = add(H, mul(w, s));
+var K = farFrom(interCC(E1, r2, F1, r2), A), n = unit(sub(K, A));
+var T1 = add(A, mul(n, -60)), T2 = add(K, mul(n, 18));
+var G1 = add(A, mul(n, g)), G2 = add(A, mul(n, -g));
+var J = interCC(G1, r3, G2, r3)[0];
+var L1 = add(A, mul(w, -150)), L2 = add(A, mul(w, 165));
+var P = { D1: D1, D2: D2, A: A, H: H, E: E1, F: F1, K: K, T1: T1, T2: T2, G1: G1, G2: G2, J: J, L1: L1, L2: L2 };
 var STEPS = [
- { t: "لدينا المستقيم " + m("(d)") + " والنقطة " + m("A") + " خارجه. نريد رسم الموازي لـ " + m("(d)") + " المارّ بـ " + m("A") + " بالمدور.", a: [{ k: "seg", a: "D1", b: "D2" }, { k: "txt", at: [D2.x - 10, D2.y + 22], s: "(d)" }, { k: "pt", p: "A", d: [-14, -6] }] },
- { t: "نعيّن نقطتين " + m("B") + " و" + m("C") + " على " + m("(d)") + ".", a: [{ k: "pt", p: "B", d: [-4, 18] }, { k: "pt", p: "C", d: [-4, 18] }] },
- { t: "نأخذ بالمدور الطول " + m("BC") + " ونرسم قوسا مركزه " + m("A") + ".", a: [{ k: "open", a: "B", b: "C" }, { k: "arc", c: "A", r: dist(B, C), around: "D", w: 12 }] },
- { t: "نأخذ بالمدور الطول " + m("BA") + " ونرسم قوسا مركزه " + m("C") + " يقطع القوس السابق في " + m("D") + ".", a: [{ k: "open", a: "B", b: "A" }, { k: "arc", c: "C", r: dist(B, A), around: "D", w: 12 }, { k: "pt", p: "D", d: [8, -6] }] },
- { t: "نرسم بالمسطرة المستقيم " + m("(AD)") + ": إنه الموازي لـ " + m("(d)") + " المارّ بـ " + m("A") + "، ونكتب " + m("(AD) // (d)") + ".", a: [{ k: "seg", a: "L1", b: "L2", st: "res" }, { k: "seg", a: "A", b: "B", st: "dash", tool: "none", dur: 500 }, { k: "seg", a: "C", b: "D", st: "dash", tool: "none", dur: 500 }, { k: "txt", at: [L2.x - 6, L2.y - 10], s: "(d')", c: "lb r" }] }
+ { t: "لدينا المستقيم " + m("(d)") + " والنقطة " + m("A") + " خارجه. نريد رسم الموازي لـ " + m("(d)") + " المارّ بـ " + m("A") + " بالمدور والمسطرة غير المدرّجة: نرسم <b>عموديا ثم عموديا ثانيا</b>.", a: [{ k: "seg", a: "D1", b: "D2" }, { k: "txt", at: [D2.x - 10, D2.y + 22], s: "(d)" }, { k: "pt", p: "A", d: [-16, -4] }] },
+ { t: "<b>العمودي الأوّل:</b> قوس مركزه " + m("A") + " يقطع " + m("(d)") + " في " + m("E") + " و" + m("F") + "، ثم قوسان بنفس الفتحة مركزاهما " + m("E") + " و" + m("F") + " يتقاطعان في " + m("K") + ".", a: [{ k: "open", a: "A", b: "E" }, { k: "arc", c: "A", r: r, around: "E", w: 9 }, { k: "arc", c: "A", r: r, around: "F", w: 9 }, { k: "pt", p: "E", d: [-6, 18] }, { k: "pt", p: "F", d: [4, 18] }, { k: "open", a: "E", b: pol(E1, r2, angOf(E1, K)) }, { k: "arc", c: "E", r: r2, around: "K", w: 10 }, { k: "arc", c: "F", r: r2, around: "K", w: 10 }, { k: "pt", p: "K", d: [10, 6] }] },
+ { t: "نرسم بالمسطرة المستقيم " + m("(AK)") + "، نسمّيه " + m("(Δ)") + ": إنه عمودي على " + m("(d)") + ".", a: [{ k: "seg", a: "T1", b: "T2", st: "thin" }, { k: "right", v: "H", a: "A", b: "D2" }, { k: "txt", at: [T2.x - 30, T2.y - 6], s: "(Δ)", c: "lb r" }] },
+ { t: "<b>العمودي الثاني في " + m("A") + ":</b> قوس مركزه " + m("A") + " يقطع " + m("(Δ)") + " في نقطتين، ثم قوسان بفتحة أكبر وبنفس الفتحة من هاتين النقطتين يتقاطعان في " + m("J") + ".", a: [{ k: "open", a: "A", b: "G1" }, { k: "arc", c: "A", r: g, around: "G1", w: 14 }, { k: "arc", c: "A", r: g, around: "G2", w: 14 }, { k: "open", a: "G1", b: pol(G1, r3, angOf(G1, J)) }, { k: "arc", c: "G1", r: r3, around: "J", w: 12 }, { k: "arc", c: "G2", r: r3, around: "J", w: 12 }, { k: "pt", p: "J", d: [6, -8] }] },
+ { t: "نرسم بالمسطرة المستقيم " + m("(AJ)") + "، نسمّيه " + m("(d')") + ": إنه عمودي على " + m("(Δ)") + " في " + m("A") + ".", a: [{ k: "seg", a: "L1", b: "L2", st: "res" }, { k: "right", v: "A", a: "G1", b: "J" }, { k: "txt", at: [L2.x - 8, L2.y - 10], s: "(d')", c: "lb r" }] },
+ { t: "المستقيمان " + m("(d)") + " و" + m("(d')") + " عموديان على نفس المستقيم " + m("(Δ)") + "، إذن هما متوازيان: " + m("(d') // (d)") + ".", a: [] }
 ];
 var QUIZ = [
- { q: "عند رسم القوس الأوّل مركزه " + m("A") + " نأخذ فتحة تساوي:", o: [m("BC"), m("BA"), m("AC")], c: 0, why: "نريد " + m("AD = BC") + " و" + m("CD = BA") + "، فتكون الأضلاع المتقابلة للرباعي " + m("ABCD") + " متقايسة." },
+ { q: "لماذا " + m("(d') // (d)") + "؟", o: ["لأنهما عموديان على نفس المستقيم " + m("(Δ)"), "لأننا رسمناهما بالنظر", "لأنهما متقاطعان"], c: 0, why: "إذا كان مستقيمان عموديين على مستقيم ثالث، فإنّ هذين المستقيمين متوازيان (الكتاب ص 123)." },
  { q: "كم مستقيما موازيا لـ " + m("(d)") + " يمرّ بـ " + m("A") + "؟", o: ["مستقيم واحد فقط", "مستقيمان"], c: 0, why: "من نقطة يمرّ مستقيم وحيد موازٍ لمستقيم معلوم." }
 ];
 
