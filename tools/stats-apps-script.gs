@@ -10,8 +10,9 @@ var TZ = "Africa/Algiers";
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.a === "hit") return json_(hit_(p.p, p.u));
+  if (p.a === "on") return json_(online_(p.p, p.u));
   if (p.a === "t") return json_(time_(p.p, p.u, p.s));
-  if (p.a === "stats") return json_(stats_());
+  if (p.a === "stats") { var st = stats_(); st.online = onlineNow_(); return json_(st); }
   return json_({ ok: true });
 }
 
@@ -30,7 +31,33 @@ function hit_(page, uid) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(8000)) return { ok: false };
   try { sheet_().appendRow([new Date(), page, uid]); } finally { lock.releaseLock(); }
+  if (uid) online_(page, uid);
   return { ok: true };
+}
+
+/* «online now»: device → [time, level] kept 10 minutes in the script's memory (CacheService), NOT written in the sheet */
+function online_(page, uid) {
+  if (!/^[a-z0-9]{12}$/.test(String(uid || ""))) return { ok: false };
+  var m = /^([1-4]m)\//.exec(String(page || "")), lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false };
+  try {
+    var cache = CacheService.getScriptCache(), o = JSON.parse(cache.get("online") || "{}"), now = Date.now();
+    var old = o[uid];
+    o[uid] = [now, m ? m[1] : (old ? old[1] : "")];
+    Object.keys(o).forEach(function (k) { if (now - o[k][0] > 5 * 6e4) delete o[k]; });
+    cache.put("online", JSON.stringify(o), 600);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+function onlineNow_() {
+  var o = JSON.parse(CacheService.getScriptCache().get("online") || "{}"), now = Date.now();
+  var res = { now: 0, levels: { "1m": 0, "2m": 0, "3m": 0, "4m": 0 } };
+  Object.keys(o).forEach(function (k) {
+    if (now - o[k][0] > 5 * 6e4) return;
+    res.now++; if (res.levels[o[k][1]] != null) res.levels[o[k][1]]++;
+  });
+  return res;
 }
 
 /* time really spent on a page (seconds, active and visible only), in its own sheet «المدة» */

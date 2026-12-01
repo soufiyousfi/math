@@ -83,7 +83,13 @@
         ["pointerdown", "keydown", "scroll", "touchstart", "input"].forEach(function (ev) {
           window.addEventListener(ev, function () { act = Date.now(); }, { passive: true, capture: true });
         });
-        setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 120000) secs += 15; }, 15000);
+        /* «online now»: while the pupil is active, a tiny signal every 2 minutes (kept in memory by the script, never in the sheet) */
+        var ping = Date.now();
+        setInterval(function () {
+          if (document.visibilityState !== "visible" || Date.now() - act >= 120000) return;
+          secs += 15;
+          if (Date.now() - ping >= 120000) { ping = Date.now(); fetch(STATS_URL + "?a=on&p=" + encodeURIComponent(page) + "&u=" + uid, { mode: "no-cors", cache: "no-store" }).catch(function () {}); }
+        }, 15000);
         var flush = function () {
           if (secs < 15) return;
           var t = Math.min(secs, 3600); secs = 0;
@@ -126,8 +132,11 @@
     wrap.addEventListener("click", function (e) { if (e.target === wrap) wrap.classList.remove("on"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") wrap.classList.remove("on"); });
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    var auto = 0;
     function load() {
-      box.querySelector(".b").textContent = "…";
+      clearTimeout(auto);
+      auto = setTimeout(function () { if (wrap.classList.contains("on")) load(); }, 60000);
+      if (!box.querySelector(".b .n")) box.querySelector(".b").textContent = "…";
       fetch(STATS_URL + "?a=stats", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
         var pages = Object.keys(d.pages || {}).map(function (k) { return [k, d.pages[k][0], d.pages[k][1]]; })
           .filter(function (p) { return p[0] !== "/"; }).sort(function (a, b) { return b[2] - a[2] || b[1] - a[1]; }).slice(0, 10);
@@ -135,6 +144,8 @@
         pill.textContent = d.users ? "👤 " + d.users.week : "👁️ " + d.total;
         var u = d.users, lv = u && u.levels ? ["1m", "2m", "3m", "4m"].map(function (k, i) { return (i + 1) + "م: <b>" + (u.levels[k] || 0) + "</b>"; }).join(" · ") : "";
         box.querySelector(".b").innerHTML =
+          (d.online ? '<div style="margin-bottom:8px;padding:6px 8px;border-radius:10px;background:#052e16;border:1px solid #16a34a">🟢 الآن على المنصة: <b style="font-size:1.15rem">' + d.online.now + '</b>' +
+            ' <small style="color:#94a3b8">(آخر 5 دقائق · ' + ["1m", "2m", "3m", "4m"].map(function (k, i) { return (i + 1) + "م " + ((d.online.levels || {})[k] || 0); }).join(" · ") + ')</small></div>' : "") +
           (u ? '<div style="margin-bottom:4px;color:#94a3b8">👤 المستعملون الحقيقيون (أجهزة مختلفة، دونك ودون الروبوتات):</div>' +
             '<div class="n"><div><b>' + u.today + '</b><span>اليوم</span></div><div><b>' + u.week + '</b><span>7 أيام</span></div><div><b>' + u.month + '</b><span>30 يوما</span></div></div>' +
             '<div style="margin-bottom:6px">🔁 عادوا في يومين مختلفين أو أكثر: <b>' + u.returning + '</b> من ' + u.total + '<br>حسب المستوى (7 أيام): ' + lv +
