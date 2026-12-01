@@ -10,6 +10,7 @@ var TZ = "Africa/Algiers";
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.a === "hit") return json_(hit_(p.p, p.u));
+  if (p.a === "q") return json_(q_(p));
   if (p.a === "on") return json_(online_(p.p, p.u));
   if (p.a === "t") return json_(time_(p.p, p.u, p.s));
   if (p.a === "stats") { var st = stats_(); st.online = onlineNow_(); return json_(st); }
@@ -33,6 +34,51 @@ function hit_(page, uid) {
   try { sheet_().appendRow([new Date(), page, uid]); } finally { lock.releaseLock(); }
   if (uid) online_(page, uid);
   return { ok: true };
+}
+
+/* 🔎 one visit of an activity page: checks, right answers, mark / max, active seconds → sheet «الأسئلة» */
+function q_(p) {
+  var page = String(p.p || "").slice(0, 150), uid = String(p.u || "");
+  if (!/^[A-Za-z0-9_\-\/\.]+$/.test(page) || !/^[a-z0-9]{12}$/.test(uid)) return { ok: false };
+  var num = function (v, lo, hi) { v = Number(v); return isFinite(v) && v >= lo && v <= hi ? Math.round(v * 100) / 100 : -1; };
+  var row = [new Date(), page, uid, num(p.c, 0, 500), num(p.r, -1, 500), num(p.m, -1, 1000), num(p.n, -1, 1000), num(p.s, 0, 7200)];
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("الأسئلة"), lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false };
+  try {
+    if (!sh) { sh = ss.insertSheet("الأسئلة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "مرات التحقق", "إجابات صحيحة", "العلامة", "من", "الثواني"]); }
+    sh.appendRow(row);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+/* diagnosis per page over 7 days: the LAST row of each (device, page, day) is one visit.
+   u = unclear (≥60% of visits left before any check), h = hard (<35% of checks right), g = good */
+function diag_(now) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("الأسئلة");
+  if (!sh) return [];
+  var last = {};
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    var d = new Date(r[0]); if (now - d > 7 * 864e5) return;
+    last[r[2] + "|" + r[1] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd")] = r;
+  });
+  var pg = {};
+  Object.keys(last).forEach(function (k) {
+    var r = last[k], o = pg[r[1]] || (pg[r[1]] = { n: 0, no: 0, c: 0, ok: 0, s: 0 });
+    o.n++; o.s += Number(r[7]) || 0;
+    var c = Number(r[3]) || 0, ok = Number(r[4]);
+    if (!c) o.no++;
+    else if (ok >= 0) { o.c += c; o.ok += Math.min(ok, c); }
+  });
+  var out = [];
+  Object.keys(pg).forEach(function (p) {
+    var o = pg[p]; if (o.n < 3) return;
+    var no = Math.round(100 * o.no / o.n), ok = o.c ? Math.round(100 * o.ok / o.c) : 0;
+    var k = no >= 60 ? "u" : (o.c && ok < 35 ? "h" : "g");
+    out.push({ p: p, n: o.n, no: no, ok: ok, min: Math.round(o.s / 60 / o.n * 10) / 10, k: k });
+  });
+  var rank = { u: 0, h: 1, g: 2 };
+  out.sort(function (a, b) { return rank[a.k] - rank[b.k] || b.n - a.n; });
+  return out.slice(0, 10);
 }
 
 /* «online now»: device → [time, level] kept 10 minutes in the script's memory (CacheService), NOT written in the sheet */
@@ -118,6 +164,7 @@ function stats_() {
     res.users.minutes = Math.round(tot / 60);
     res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
   }
+  res.diag = diag_(now);
   cache.put("stats2", JSON.stringify(res), 120);
   return res;
 }
