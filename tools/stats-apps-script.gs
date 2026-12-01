@@ -10,6 +10,7 @@ var TZ = "Africa/Algiers";
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.a === "hit") return json_(hit_(p.p, p.u));
+  if (p.a === "t") return json_(time_(p.p, p.u, p.s));
   if (p.a === "stats") return json_(stats_());
   return json_({ ok: true });
 }
@@ -29,6 +30,21 @@ function hit_(page, uid) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(8000)) return { ok: false };
   try { sheet_().appendRow([new Date(), page, uid]); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+/* time really spent on a page (seconds, active and visible only), in its own sheet «المدة» */
+function time_(page, uid, secs) {
+  page = String(page || "/").slice(0, 150);
+  secs = Math.round(Number(secs));
+  if (!/^[A-Za-z0-9_\-\/\.]+$/.test(page) || !/^[a-z0-9]{12}$/.test(String(uid || "")) || !(secs >= 15 && secs <= 3600)) return { ok: false };
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("المدة");
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false };
+  try {
+    if (!sh) { sh = ss.insertSheet("المدة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "الثواني"]); }
+    sh.appendRow([new Date(), page, String(uid), secs]);
+  } finally { lock.releaseLock(); }
   return { ok: true };
 }
 
@@ -61,6 +77,20 @@ function stats_() {
     levels: { "1m": n(lv["1m"]), "2m": n(lv["2m"]), "3m": n(lv["3m"]), "4m": n(lv["4m"]) },
     since: since ? Utilities.formatDate(since, TZ, "yyyy-MM-dd") : ""
   };
+  /* time: total minutes over 7 days, and average per (device, day) that has some time */
+  var tsh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("المدة");
+  if (tsh) {
+    var tot = 0, ud = {};
+    tsh.getDataRange().getValues().slice(1).forEach(function (r) {
+      var d = new Date(r[0]);
+      if (now - d > 7 * 864e5) return;
+      var sec = Number(r[3]) || 0; tot += sec;
+      var k = r[2] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd"); ud[k] = (ud[k] || 0) + sec;
+    });
+    var nd = Object.keys(ud).length;
+    res.users.minutes = Math.round(tot / 60);
+    res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
+  }
   cache.put("stats2", JSON.stringify(res), 120);
   return res;
 }

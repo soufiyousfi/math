@@ -76,6 +76,22 @@
         if (!/^[a-z0-9]{12}$/.test(uid)) { uid = ""; for (var i = 0; i < 12; i++) uid += "abcdefghijklmnopqrstuvwxyz0123456789".charAt(Math.floor(Math.random() * 36)); localStorage.setItem("math-uid", uid); }
       } catch (e) { uid = ""; }
       if (!seen && !bot) fetch(STATS_URL + "?a=hit&p=" + encodeURIComponent(page) + (uid ? "&u=" + uid : ""), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+      /* time really spent: counted only while the page is on screen AND the pupil touched/typed/scrolled
+         in the last 2 minutes; sent (seconds only) when the page is hidden or closed */
+      if (!bot && uid) {
+        var act = Date.now(), secs = 0;
+        ["pointerdown", "keydown", "scroll", "touchstart", "input"].forEach(function (ev) {
+          window.addEventListener(ev, function () { act = Date.now(); }, { passive: true, capture: true });
+        });
+        setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 120000) secs += 15; }, 15000);
+        var flush = function () {
+          if (secs < 15) return;
+          var t = Math.min(secs, 3600); secs = 0;
+          fetch(STATS_URL + "?a=t&p=" + encodeURIComponent(page) + "&u=" + uid + "&s=" + t, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+        };
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flush(); });
+        window.addEventListener("pagehide", flush);
+      }
     }
     var itemsEl = document.getElementById("items");
     if (!prof || !itemsEl) return;
@@ -122,6 +138,7 @@
           (u ? '<div style="margin-bottom:4px;color:#94a3b8">👤 المستعملون الحقيقيون (أجهزة مختلفة، دونك ودون الروبوتات):</div>' +
             '<div class="n"><div><b>' + u.today + '</b><span>اليوم</span></div><div><b>' + u.week + '</b><span>7 أيام</span></div><div><b>' + u.month + '</b><span>30 يوما</span></div></div>' +
             '<div style="margin-bottom:6px">🔁 عادوا في يومين مختلفين أو أكثر: <b>' + u.returning + '</b> من ' + u.total + '<br>حسب المستوى (7 أيام): ' + lv +
+            (u.minutes != null ? '<br>⏱️ الوقت الفعلي (7 أيام): <b>' + u.minutes + '</b> دقيقة في المجموع · بمعدّل <b>' + u.perUserDay + '</b> دقيقة للمستعمل في اليوم' : "") +
             (u.since ? '<br><small style="color:#94a3b8">العدّ بالأجهزة بدأ يوم ' + esc(u.since) + '</small>' : "") + '</div>' +
             '<div style="margin-bottom:4px;color:#94a3b8">📄 فتح الصفحات:</div>' : "") +
           '<div class="n"><div><b>' + d.today + '</b><span>اليوم</span></div><div><b>' + d.week + '</b><span>7 أيام</span></div><div><b>' + d.total + '</b><span>المجموع</span></div></div>' +
