@@ -53,9 +53,12 @@ function c_(p) {
 function certs_(now) {
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("الشهادات");
   if (!sh) return null;
-  var res = { n: 0, dev: 0, types: {} }, dv = {};
+  var res = { n: 0, dev: 0, types: {} }, dv = {}, once = {};
   sh.getDataRange().getValues().slice(1).forEach(function (r) {
-    if (now - new Date(r[0]) > 7 * 864e5) return;
+    var d = new Date(r[0]); if (now - d > 7 * 864e5) return;
+    /* the same certificate saved again (repeated taps) by the same device the same day counts once */
+    var key = r[2] + "|" + r[3] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd");
+    if (once[key]) return; once[key] = 1;
     res.n++; dv[r[2]] = 1;
     var t = String(r[3]).split(" — ")[0]; res.types[t] = (res.types[t] || 0) + 1;
   });
@@ -72,10 +75,18 @@ function marks_(now) {
     var d = new Date(r[0]); if (now - d > 7 * 864e5) return;
     last[r[2] + "|" + r[1] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd")] = r;
   });
-  var res = { n: 0, avg: 0, lt5: 0, b5: 0, b10: 0, ge15: 0 }, sum = 0;
+  /* the mark counts only when the activity was FINISHED (🏁): a mark read when the pupil left after one question
+     is not his mark. «quit1» = share of started activities left after ONE check. */
+  var res = { n: 0, avg: 0, lt5: 0, b5: 0, b10: 0, ge15: 0, started: 0, quit1: 0 }, sum = 0, q1 = 0;
+  Object.keys(last).forEach(function (k) {
+    var r = last[k], c = Number(r[3]) || 0;
+    if (!c) return;
+    res.started++; if (c === 1 && Number(r[8]) !== 1) q1++;
+  });
+  res.quit1 = res.started ? Math.round(100 * q1 / res.started) : 0;
   Object.keys(last).forEach(function (k) {
     var r = last[k], m = Number(r[5]), n = Number(r[6]), c = Number(r[3]) || 0;
-    if (!(n > 0) || m < 0 || !c) return;
+    if (!(n > 0) || m < 0 || !c || Number(r[8]) !== 1) return;
     var v = Math.min(20, 20 * m / n); res.n++; sum += v;
     if (v < 5) res.lt5++; else if (v < 10) res.b5++; else if (v < 15) res.b10++; else res.ge15++;
   });
