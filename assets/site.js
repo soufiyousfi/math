@@ -65,7 +65,9 @@
     var prof = false, page = rel.replace(/index\.html$/, "") || "/";
     try { prof = localStorage.getItem("math-prof") === "1"; } catch (e) {}
     /* 🎓 cert.js tells when a pupil saves / shares a certificate (its title only), on any page incl. «إنجازاتي» */
+    var sent = {};
     if (!prof) window.__sxStat = function (title) {
+      if (sent[title]) return; sent[title] = 1;     /* repeated taps on «حفظ» = one certificate */
       var u = ""; try { u = localStorage.getItem("math-uid") || ""; } catch (e) {}
       if (!/^[a-z0-9]{12}$/.test(u) || navigator.webdriver || /bot|crawl|spider|headless/i.test(navigator.userAgent || "")) return;
       fetch(STATS_URL + "?a=c&p=" + encodeURIComponent(page) + "&u=" + u + "&k=" + encodeURIComponent(String(title || "").slice(0, 120)), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
@@ -198,13 +200,14 @@
           (home ? '<div style="margin-bottom:6px">🏠 الصفحة الرئيسية: <b>' + home[1] + '</b> هذا الأسبوع · ' + home[0] + ' في المجموع</div>' : "") +
           (d.eng ? '<div style="margin:2px 0 6px">📈 التفاعل (7 أيام): أنهوا النشاط حتى النتيجة <b>' + d.eng.done + '%</b> من النشاطات المبدوءة' +
             ' · <b>' + String(d.eng.perDay).replace(".", ",") + '</b> نشاط للتلميذ في اليوم · <b>' + String(d.eng.days).replace(".", ",") + '</b> يوم نشاط للتلميذ في الأسبوع</div>' : "") +
-          (d.marks && d.marks.n ? '<div style="margin:2px 0 6px">📝 العلامات المتحصّل عليها (7 أيام، ' + d.marks.n + ' نشاطا): المعدّل <b>' + String(d.marks.avg).replace(".", ",") + '</b> من 20' +
-            '<br><small style="color:#94a3b8">أقل من 5: ' + d.marks.lt5 + ' · من 5 إلى 10: ' + d.marks.b5 + ' · من 10 إلى 15: ' + d.marks.b10 + ' · 15 فأكثر: ' + d.marks.ge15 + '</small></div>' : "") +
+          (d.marks && d.marks.started ? '<div style="margin:2px 0 6px">🚪 خرجوا بعد سؤال واحد فقط: <b>' + d.marks.quit1 + '%</b> من ' + d.marks.started + ' نشاطا مبدوءا</div>' : "") +
+          (d.marks && d.marks.started ? '<div style="margin:2px 0 6px">📝 العلامات (النشاطات المنتهية فقط، 7 أيام): ' + (d.marks.n ? 'المعدّل <b>' + String(d.marks.avg).replace(".", ",") + '</b> من 20 في ' + d.marks.n + ' نشاطا' +
+            '<br><small style="color:#94a3b8">أقل من 5: ' + d.marks.lt5 + ' · من 5 إلى 10: ' + d.marks.b5 + ' · من 10 إلى 15: ' + d.marks.b10 + ' · 15 فأكثر: ' + d.marks.ge15 + '</small>' : 'لم يُنهِ أحد نشاطا حتى «🏁 النتيجة النهائية» بعد.') + '</div>' : "") +
           (d.certs && d.certs.n ? '<div style="margin:2px 0 6px">🎓 الشهادات (7 أيام): <b>' + d.certs.n + '</b> شهادة لـ <b>' + d.certs.dev + '</b> تلميذ<br><small style="color:#94a3b8">' +
             Object.keys(d.certs.types).sort(function (a, b) { return d.certs.types[b] - d.certs.types[a]; }).slice(0, 6).map(function (t) { return esc(t) + " " + d.certs.types[t]; }).join(" · ") + '</small></div>' : "") +
           (d.diag && d.diag.length ? '<div style="margin:2px 0 4px;color:#94a3b8">🔎 تشخيص الصفحات (7 أيام، 3 زيارات أو أكثر):</div><ol>' + d.diag.map(function (g) {
-            var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
-            return "<li>" + esc(titles[g.p] || g.p) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";
+            var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : g.k === "x" ? "ℹ️ يعملون فيها، والصحة لا تُقاس في هذه الصفحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
+            return "<li>" + esc(titles[g.p] || (g.p === "/" ? "☀️ سؤال اليوم (الصفحة الرئيسية)" : g.p)) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";
           }).join("") + "</ol>" : "") +
           (pages.length ? '<div style="margin-bottom:4px;color:#94a3b8">الأكثر زيارة هذا الأسبوع:</div><ol>' + pages.map(function (p) {
             return "<li>" + esc(titles[p[0]] || p[0]) + " <small>(" + p[2] + " · " + p[1] + ")</small></li>";
