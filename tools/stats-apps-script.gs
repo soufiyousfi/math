@@ -1,13 +1,16 @@
 /* عدّاد زيارات منصة الرياضيات — الأستاذ يوسفي السوفي
    يُلصق في: Google Sheets ← الإضافات (Extensions) ← Apps Script، ثم «نشر» كتطبيق ويب (Web app).
-   ما يُحفظ: تاريخ الزيارة + عنوان الصفحة فقط. لا اسم، لا عنوان IP، لا معرّف جهاز.
+   ما يُحفظ: تاريخ الزيارة + عنوان الصفحة + رقم عشوائي مجهول يولّده الجهاز نفسه (لعدّ الأجهزة المختلفة).
+   لا اسم، لا عنوان IP، لا بريد. الرقم لا يدلّ على صاحب الجهاز.
+   بعد اللصق: «نشر» ← «إدارة عمليات النشر» ← ✏️ ← الإصدار: «إصدار جديد» ← نشر (حتى يبقى نفس الرابط).
    الجدول يبقى في حساب الأستاذ على جوجل، ولا يراه غيره. */
 var SHEET_NAME = "زيارات";
 var TZ = "Africa/Algiers";
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.a === "hit") return json_(hit_(p.p));
+  if (p.a === "hit") return json_(hit_(p.p, p.u));
+  if (p.a === "t") return json_(time_(p.p, p.u, p.s));
   if (p.a === "stats") return json_(stats_());
   return json_({ ok: true });
 }
@@ -15,34 +18,80 @@ function doGet(e) {
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) { sh = ss.insertSheet(SHEET_NAME); sh.appendRow(["التاريخ", "الصفحة"]); }
+  if (!sh) { sh = ss.insertSheet(SHEET_NAME); sh.appendRow(["التاريخ", "الصفحة", "الجهاز"]); }
   return sh;
 }
 
 /* one visit: only addresses of the site's own pages are accepted */
-function hit_(page) {
+function hit_(page, uid) {
   page = String(page || "/").slice(0, 150);
   if (!/^[A-Za-z0-9_\-\/\.]+$/.test(page)) return { ok: false };
+  uid = /^[a-z0-9]{12}$/.test(String(uid || "")) ? String(uid) : "";
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(8000)) return { ok: false };
-  try { sheet_().appendRow([new Date(), page]); } finally { lock.releaseLock(); }
+  try { sheet_().appendRow([new Date(), page, uid]); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+
+/* time really spent on a page (seconds, active and visible only), in its own sheet «المدة» */
+function time_(page, uid, secs) {
+  page = String(page || "/").slice(0, 150);
+  secs = Math.round(Number(secs));
+  if (!/^[A-Za-z0-9_\-\/\.]+$/.test(page) || !/^[a-z0-9]{12}$/.test(String(uid || "")) || !(secs >= 15 && secs <= 3600)) return { ok: false };
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("المدة");
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false };
+  try {
+    if (!sh) { sh = ss.insertSheet("المدة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "الثواني"]); }
+    sh.appendRow([new Date(), page, String(uid), secs]);
+  } finally { lock.releaseLock(); }
   return { ok: true };
 }
 
 /* numbers for the teacher's card (kept 2 minutes so the sheet is not read on every request) */
 function stats_() {
-  var cache = CacheService.getScriptCache(), c = cache.get("stats");
+  var cache = CacheService.getScriptCache(), c = cache.get("stats2");
   if (c) return JSON.parse(c);
   var rows = sheet_().getDataRange().getValues().slice(1);
   var now = new Date(), today = Utilities.formatDate(now, TZ, "yyyy-MM-dd");
   var res = { total: rows.length, today: 0, week: 0, pages: {} };
+  /* real users = different devices (column 3); rows before this column existed have no device and are only page opens */
+  var dev = {}, uT = {}, uW = {}, uM = {}, lv = { "1m": {}, "2m": {}, "3m": {}, "4m": {} }, since = null;
   rows.forEach(function (r) {
-    var d = new Date(r[0]), o = res.pages[r[1]] || (res.pages[r[1]] = [0, 0]);
+    var d = new Date(r[0]), o = res.pages[r[1]] || (res.pages[r[1]] = [0, 0]), age = now - d;
+    var day = Utilities.formatDate(d, TZ, "yyyy-MM-dd"), u = String(r[2] || "");
     o[0]++;
-    if (now - d <= 7 * 864e5) { res.week++; o[1]++; }
-    if (Utilities.formatDate(d, TZ, "yyyy-MM-dd") === today) res.today++;
+    if (age <= 7 * 864e5) { res.week++; o[1]++; }
+    if (day === today) res.today++;
+    if (!u) return;
+    if (!since || d < since) since = d;
+    (dev[u] || (dev[u] = {}))[day] = 1;
+    if (day === today) uT[u] = 1;
+    if (age <= 7 * 864e5) { uW[u] = 1; var m = /^([1-4]m)\//.exec(String(r[1])); if (m) lv[m[1]][u] = 1; }
+    if (age <= 30 * 864e5) uM[u] = 1;
   });
-  cache.put("stats", JSON.stringify(res), 120);
+  var n = function (o) { return Object.keys(o).length; }, ids = Object.keys(dev);
+  res.users = {
+    today: n(uT), week: n(uW), month: n(uM), total: ids.length,
+    returning: ids.filter(function (k) { return n(dev[k]) >= 2; }).length,
+    levels: { "1m": n(lv["1m"]), "2m": n(lv["2m"]), "3m": n(lv["3m"]), "4m": n(lv["4m"]) },
+    since: since ? Utilities.formatDate(since, TZ, "yyyy-MM-dd") : ""
+  };
+  /* time: total minutes over 7 days, and average per (device, day) that has some time */
+  var tsh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("المدة");
+  if (tsh) {
+    var tot = 0, ud = {};
+    tsh.getDataRange().getValues().slice(1).forEach(function (r) {
+      var d = new Date(r[0]);
+      if (now - d > 7 * 864e5) return;
+      var sec = Number(r[3]) || 0; tot += sec;
+      var k = r[2] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd"); ud[k] = (ud[k] || 0) + sec;
+    });
+    var nd = Object.keys(ud).length;
+    res.users.minutes = Math.round(tot / 60);
+    res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
+  }
+  cache.put("stats2", JSON.stringify(res), 120);
   return res;
 }
 
