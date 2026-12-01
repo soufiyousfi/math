@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>افهم دروسي: الرباعيات الخاصة: أرسمها وأبرّر نوعها (الأولى متوسط)</title>
+<meta name="description" content="افهم وأبرّر: الخاصية من الكتاب، لماذا هي صحيحة، شكل متحرك، حساب وبرهان تكملهما بنفسك، خطأ شائع، وخلاصة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="افهم دروسي (الأولى متوسط): الرباعيات الخاصة: أرسمها وأبرّر نوعها — كيف ولماذا">
+<meta property="og:description" content="افهم وأبرّر: الخاصية من الكتاب، لماذا هي صحيحة، شكل متحرك، حساب وبرهان تكملهما بنفسك، خطأ شائع، وخلاصة.">
+<meta property="og:image" content="https://soufiyousfi.github.io/math/1m/t1/fahm/img/fahm-m2-2b-rubaiyat-fb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://soufiyousfi.github.io/math/1m/t1/fahm/fahm-m2-2b-rubaiyat.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--b1:#123a63;--b2:#1d6fa5;--y:#f5c518;--ink:#1d2433;--mut:#5b6474;--bg:#f7f4ec;--card:#fff;--line:#e3ddd0;
+--c1:#1f5fd1;--c2:#d62839;--c3:#7a3fe0;--c4:#0f9960;--c5:#e07a10;--give:#e8f0ff;--prop:#e6f6ee;--conc:#fff4c2}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.8;
+background-image:linear-gradient(#ece6d8 1px,transparent 1px),linear-gradient(90deg,#ece6d8 1px,transparent 1px);background-size:28px 28px}
+header.top{background:var(--b1);color:#fff;padding:14px 16px 12px;border-bottom:5px solid var(--y)}
+header .school{font-size:13px;opacity:.9}
+header .badge{display:inline-block;background:var(--y);color:#3a2c00;border-radius:16px;padding:1px 12px;font-size:15px;font-weight:700;margin:6px 0 2px}
+header h1{margin:4px 0 2px;font-size:26px;line-height:1.4}
+header .sub{font-size:14px;opacity:.95}
+nav.toc{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:18px;padding:2px 12px;background:#fbfaf6}
+main{max-width:760px;margin:0 auto;padding:14px 16px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 18px;border-right:6px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h2{margin:0 0 8px;font-size:22px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.card h2 .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;font-size:18px;flex:0 0 auto}
+.k1{--c:var(--c1)}.k2{--c:var(--c2)}.k3{--c:var(--c3)}.k4{--c:var(--c4)}.k5{--c:var(--c5)}.k6{--c:var(--b1)}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Times New Roman",Georgia,serif;font-size:1.07em;font-weight:700;white-space:nowrap}
+.mb{direction:ltr;text-align:center;font-family:"Times New Roman",Georgia,serif;font-size:1.12em;font-weight:700;margin:6px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}
+.sq>span{border-top:2px solid currentColor;padding:0 2px;margin-right:1px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.book{background:#fbfaf6;border:1px dashed #c9bfa8;border-radius:12px;padding:8px 12px;margin:8px 0}
+.book .src{font-size:14px;color:var(--mut)}
+.ifthen{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+.ifthen div{padding:6px 12px}
+.ifthen .if{background:var(--give)}
+.ifthen .then{background:var(--conc)}
+.lbl{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:0 8px;margin-left:6px;color:#fff}
+.lbl.lg{background:var(--c1)}.lbl.lp{background:var(--c4)}.lbl.lc{background:#9a7400}
+figure{margin:10px 0;text-align:center}
+figure svg{width:100%;max-width:440px;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+figure svg text{direction:ltr;unicode-bidi:bidi-override}
+figcaption{font-size:14px;color:var(--mut)}
+.mv{transition:transform 1.4s ease-in-out,opacity .8s;transform-box:view-box}
+.btn{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;background:var(--b2);color:#fff;min-height:48px;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--b1);border:2px solid var(--b2)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.slider{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700}
+.slider input{flex:1;height:34px;accent-color:var(--b2);direction:ltr}
+.think{background:#fff8e1;border:1px solid #f0d27a;border-radius:12px;padding:8px 12px;margin:10px 0}
+.think b{color:#8a6100}
+.task{font-weight:700;color:var(--b1)}
+.sol{display:none;margin-top:10px}
+.sol.on{display:block}
+table.why{width:100%;border-collapse:collapse;margin:6px 0;font-size:17px}
+table.why th{background:var(--b1);color:#fff;padding:6px 8px;font-size:16px}
+table.why td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.why td:first-child{width:42%;text-align:center;background:#fbfaf6}
+.proof p{margin:6px 0;padding:6px 10px;border-radius:10px}
+.proof .g{background:var(--give)}
+.proof .p{background:var(--prop)}
+.proof .c{background:var(--conc);font-weight:700}
+.proof .h{background:none;padding:8px 2px 0;margin-top:10px;font-weight:700;color:var(--b1);border-top:1px dashed var(--line)}
+.proof .h:first-child{border-top:0;margin-top:0;padding-top:0}
+.plan{background:#f3f0ff;border:1px solid #d9cff7;border-radius:12px;padding:6px 12px;margin:8px 0}
+.plan ol{margin:4px 0;padding-right:22px}
+input.bl{font:inherit;font-weight:700;font-size:18px;width:var(--w,4.2em);min-height:40px;border:2px dashed #8aa4c8;border-radius:8px;padding:0 4px;text-align:center;background:#fff;color:var(--ink);direction:ltr;vertical-align:middle}
+input.bl.ar{direction:rtl}
+input.bl.lg{width:100%;max-width:100%;font-size:16px;text-align:right;margin:2px 0}
+input.bl::placeholder{font-size:13px;color:#9aa6ba;font-weight:600}
+.m2{direction:ltr;unicode-bidi:isolate}.book .m2.eq,.ifthen .m2.eq,.k2 ol .m2.eq,.k6 .tool .m2.eq{display:block;width:fit-content;max-width:100%;overflow-x:auto;margin:6px auto;padding:2px 4px;text-align:center}
+.wrong.segs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seg{font:inherit;font-size:inherit;color:var(--ink);background:#fff;border:2px dashed #e7a3ab;border-radius:10px;padding:4px 8px;cursor:pointer;line-height:1.6}.seg.no{border-color:#d62839;background:#fdecee;animation:sh .3s}.seg.yes{border:2.5px solid #d62839;background:#ffd9de;text-decoration:underline wavy #d62839}.seg.dim{opacity:.55}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.tap{font-weight:700;color:#7a3e00;margin:6px 0}.segshow[hidden]{display:none!important}.segfb{font-weight:700;min-height:1.2em;margin:4px 0}.segfb.ok{color:var(--c4)}.segfb.ko{color:var(--c2)}
+.chips{display:inline-flex;gap:6px;margin:4px 6px;vertical-align:middle;flex-wrap:wrap}.chip{font:inherit;font-weight:800;font-size:17px;min-width:44px;min-height:40px;padding:2px 12px;border:2px solid #e07a10;border-radius:20px;background:#fff7ec;color:#7a3e00;cursor:pointer;direction:rtl}.chip.on{background:#e07a10;color:#fff}.chips.done{display:none}.fahm-bar{position:fixed;left:0;right:0;bottom:0;z-index:2600;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #cbd5e1;box-shadow:0 -4px 14px rgba(15,23,42,.12);direction:rtl}.fahm-bar button{flex:1;max-width:560px;font:inherit;font-weight:800;font-size:1.2rem;border:none;border-radius:14px;padding:12px 16px;min-height:54px;color:#fff;background:#1e3a8a;cursor:pointer}.fahm-bar button.nx{background:#15803d}.fahm-bar button.dn{background:#64748b}.fahm-bar .n{font-weight:800;color:#475569;direction:ltr;white-space:nowrap}body.fb-on{padding-bottom:90px}input.bl.cur{outline:3px solid #38bdf8;outline-offset:2px}.fahm-syms{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:2601;display:none;gap:10px;justify-content:center;padding:6px;background:rgba(255,247,236,.97);border-top:1px solid #f3c98b;direction:ltr}.fahm-syms button{font:inherit;font-weight:800;font-size:24px;min-width:64px;min-height:48px;border:2px solid #e07a10;border-radius:12px;background:#fff;color:#7a3e00;cursor:pointer}.fahm-syms button.on{background:#e07a10;color:#fff}@media print{.fahm-bar,.chips,.fahm-syms{display:none!important}}
+input.bl.ok{border:2px solid var(--c4);background:#e6f6ee}
+input.bl.ko{border:2px solid var(--c2);background:#fdecee}
+input.bl.sh{border:2px solid var(--b2);background:#e8f0ff}
+.hint{display:block;font-size:15px;color:#8a1c28;margin-top:2px}
+.fb{font-weight:700;min-height:1.6em;text-align:center}
+.fb.ok{color:var(--c4)}.fb.ko{color:var(--c2)}
+.wrong{background:#fdecee;border:1px solid #f2b8bf;border-radius:12px;padding:8px 12px}
+.wrong .x{color:var(--c2);font-weight:700}
+.tool{width:100%;border-collapse:collapse;font-size:17px}
+.tool td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+.tool td:first-child{font-weight:700;width:42%;background:#f2f6fb}
+.tmpl{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tmpl span{border-radius:10px;padding:2px 12px;font-weight:700}
+.tmpl .a{background:var(--give)}.tmpl .b{background:var(--prop)}.tmpl .c{background:var(--conc)}
+.next{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:15px;color:var(--mut)}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:10px 16px 24px}
+footer a{color:var(--b2)}
+@media (max-width:560px){table.why,table.why tbody,table.why tr,table.why td{display:block;width:auto!important}table.why tr:first-child{display:none}table.why tr{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden}table.why td{border:0}table.why td:last-child::before{content:attr(data-h) " ";font-weight:700;color:var(--c4)}}
+@media (max-width:420px){body{font-size:18px}header h1{font-size:23px}.card{padding:12px 12px 14px}table.why,.tool{font-size:16px}}
+@media print{body{background:#fff}nav.toc,.btn,.btns,.think,.slider,footer .noprint{display:none!important}.sol{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="school">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div>
+  <div class="badge">📖 افهم دروسي (افهم وأبرّر)</div>
+  <h1>الرباعيات الخاصة: أرسمها وأبرّر نوعها</h1>
+  <div class="sub">الأولى متوسط · المقطع 2: الأشكال المستوية: التوازي والتعامد، المثيل، الدائرة، المحيط والمساحة · الكتاب المدرسي ص 139 و140</div>
+</header>
+<nav class="toc"><a href="#q">① السؤال</a><a href="#tool">② الأداة</a><a href="#why">③ لماذا؟</a><a href="#calc">④ أحسب وأبرّر</a><a href="#proof">⑤ أبرهن</a><a href="#adv1">⑥ أبرّر بجملة</a><a href="#m1">⑦ تمرّن 1</a><a href="#m2">⑧ تمرّن 2</a><a href="#m3">⑨ تمرّن 3</a><a href="#err">⑩ خطأ شائع</a><a href="#sum">⑪ الخلاصة</a></nav>
+<main>
+<section class="card k1" id="q"><h2><span class="n">1</span>السؤال الذي يجيب عنه الدرس</h2><p>كيف أعرف أنّ رباعيا مستطيل أو معيّن أو مربّع؟ وكيف أرسم مثيلا له على ورقة غير مسطّرة؟</p></section><section class="card k2" id="tool"><h2><span class="n">2</span>الأداة: من الكتاب المدرسي</h2><div class="book">«المعيّن هو رباعي أضلاعه الأربعة متقايسة.»<div class="src">الكتاب المدرسي للسنة الأولى متوسط، الباب 10، «أحوصل تعلماتي» ص 139</div></div><div class="book">«المستطيل هو رباعي زواياه الأربع قائمة.»<div class="src">الكتاب المدرسي للسنة الأولى متوسط، ص 139</div></div><div class="book">«المربّع هو رباعي أضلاعه الأربعة متقايسة، وزواياه الأربع قائمة. المربّع هو معيّن ومستطيل في آن واحد.»<div class="src">الكتاب المدرسي للسنة الأولى متوسط، ص 139</div></div><div class="book">«في المعيّن: كل ضلعين متقابلين متقايسان ومتوازيان. القطران متعامدان ومتناصفان.» «في المستطيل: كل ضلعين متقابلين متقايسان ومتوازيان. القطران متقايسان، ومتناصفان.» «في المربّع: … القطران متقايسان، ومتناصفان، ومتعامدان.»<div class="src">الكتاب المدرسي للسنة الأولى متوسط، ص 139</div></div><div class="book">«إنشاء مثيل لمعيّن: يمكن الإنشاء باستعمال أحد القطرين وأحد الأضلاع، أو خاصية تعامد القطرين وتناصفهما.»<div class="src">الكتاب المدرسي للسنة الأولى متوسط، «أكتسب طرائق» ص 140</div></div><p><b>نفس الفكرة بصيغة «إذا كان … فإنّ …»</b> (المعطى بالأزرق، والنتيجة بالأصفر):</p><div class="ifthen"><div class="if"><span class="lbl lg">إذا كانت</span>زوايا الرباعي الأربع قائمة</div><div class="then"><span class="lbl lc">فإنّه</span>مستطيل</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كانت</span>أضلاع الرباعي الأربعة متقايسة</div><div class="then"><span class="lbl lc">فإنّه</span>معيّن</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كانت</span>أضلاعه الأربعة متقايسة وزواياه الأربع قائمة</div><div class="then"><span class="lbl lc">فإنّه</span>مربّع</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كان</span>الرباعي مستطيلا</div><div class="then"><span class="lbl lc">فإنّ</span>قطريه متقايسان ومتناصفان</div></div><div class="ifthen"><div class="if"><span class="lbl lg">إذا كان</span>الرباعي معيّنا</div><div class="then"><span class="lbl lc">فإنّ</span>قطريه متعامدان ومتناصفان</div></div><p class="note">الثلاثة الأولى هي التعاريف: بها أبرّر نوع الرباعي. والأخيرتان خاصيتان: أستعملهما بعد أن أعرف النوع.</p></section><section class="card k3" id="why"><h2><span class="n">3</span>من التعريف إلى خاصية القطرين</h2><p>الرباعي ABCD زواياه الأربع قائمة. اضغط الأزرار بالترتيب.</p><div id="whyA"><figure><svg viewBox="0 0 360 210" role="img" aria-label="مستطيل وقطراه"><polygon points="60,40 300,40 300,170 60,170" fill="#fff4c2" stroke="#e07a10" stroke-width="2.6"/><g id="ra" style="opacity:0"><path d="M60 52 H72 V40 M288 40 V52 H300 M300 158 H288 V170 M72 170 V158 H60" fill="none" stroke="#0f9960" stroke-width="2"/></g><g id="dg" style="opacity:0"><line x1="60" y1="40" x2="300" y2="170" stroke="#1f5fd1" stroke-width="2.4"/><line x1="300" y1="40" x2="60" y2="170" stroke="#d62839" stroke-width="2.4"/></g><g id="tk" style="opacity:0"><path d="M116.7 66.3 L123.3 78.7 M236.7 131.3 L243.3 143.7 M236.7 66.3 L243.3 78.7 M116.7 131.3 L123.3 143.7" stroke="#1d2433" stroke-width="2.2"/><circle cx="180" cy="105" r="4" fill="#1d2433"/><text x="172" y="130" font-size="17" font-weight="700">O</text></g><text x="42" y="34" font-size="17" font-weight="700">A</text><text x="304" y="34" font-size="17" font-weight="700">B</text><text x="304" y="188" font-size="17" font-weight="700">C</text><text x="42" y="188" font-size="17" font-weight="700">D</text></svg><figcaption>الترميز: المربع الصغير للزاوية القائمة، والشرطة للأطوال المتساوية</figcaption></figure></div><div class="btns"><button class="btn" type="button" id="whyA-b0">① الزوايا</button><button class="btn alt" type="button" id="whyA-b1">② القطران</button><button class="btn alt" type="button" id="whyA-b2">③ المنتصف</button><button class="btn alt" type="button" id="whyA-b3">↺ من جديد</button></div><p class="note" id="whyA-msg" aria-live="polite"></p></section><section class="card k4" id="calc"><h2><span class="n">4</span>مثال: أحسب وأبرّر</h2><p>أكمل، ثم اقرأ السبب.</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="calcB"><table class="why"><tr><th>الحساب</th><th>السبب</th></tr><tr><td>رباعي زواياه الأربع قائمة هو <input class="bl ar" id="bl1" data-a="مستطيل" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl1"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span></td><td data-h="السبب:">تعريف المستطيل.</td></tr><tr><td>ABCD مستطيل و <span class="m2 eq">AC&nbsp;= 7&nbsp;cm،</span> إذن <span class="m2 eq">BD&nbsp;= <input class="bl" id="bl2" data-a="7" style="--w:2.6em" autocomplete="off" aria-label="خانة" inputmode=decimal>&nbsp;cm</span></td><td data-h="السبب:">قطرا المستطيل متقايسان.</td></tr><tr><td>EFGH معيّن قطراه [EG] و [FH]: الزاوية بينهما <input class="bl ar" id="bl3" data-a="قائمة" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl3"><button type="button" class="chip">قائمة</button><button type="button" class="chip">حادة</button><button type="button" class="chip">منفرجة</button></span></td><td data-h="السبب:">قطرا المعيّن متعامدان.</td></tr><tr><td>KLMN مربّع مركزه O و <span class="m2 eq">LN&nbsp;= 6&nbsp;cm،</span> إذن <span class="m2 eq">OL&nbsp;= 6&nbsp;÷&nbsp;2&nbsp;= <input class="bl" id="bl4" data-a="3" style="--w:2.6em" autocomplete="off" aria-label="خانة" inputmode=decimal>&nbsp;cm</span></td><td data-h="السبب:">قطرا المربّع متناصفان: O منتصف [LN].</td></tr></table><div class="btns"><button class="btn" type="button" data-check="calcB">✔ تحقق</button><button class="btn alt" type="button" data-fill="calcB">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k5" id="proof"><h2><span class="n">5</span>مثال: لماذا رسمي معيّن؟</h2><p>على ورقة غير مسطّرة رسم رامي قطعة [AC] طولها 6 cm، ثم قوسين بفتحة المدوّر نفسها 4 cm، مركز الأول A ومركز الثاني C، فتقاطعا في B و D (من جهتي [AC]). لماذا الرباعي ABCD معيّن؟</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="proofB"><div class="proof"><p class="g"><span class="lbl lg">لدينا</span>B و D على القوس الذي مركزه A وفتحته 4 cm، إذن <span class="m2 eq">AB&nbsp;= AD&nbsp;= <input class="bl" id="bl5" data-a="4" style="--w:2.6em" autocomplete="off" aria-label="خانة" inputmode=decimal>&nbsp;cm.</span></p><p class="p"><span class="lbl lp">و</span>B و D على القوس الذي مركزه C بنفس الفتحة، إذن <span class="m2 eq">CB&nbsp;= CD&nbsp;= <input class="bl" id="bl6" data-a="4" style="--w:2.6em" autocomplete="off" aria-label="خانة" inputmode=decimal>&nbsp;cm.</span></p><p class="c"><span class="lbl lc">ومنه</span>الأضلاع الأربعة متقايسة، فالرباعي ABCD <input class="bl ar" id="bl7" data-a="معين" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl7"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span> لأنّ أضلاعه الأربعة متقايسة.</p></div><div class="btns"><button class="btn" type="button" data-check="proofB">✔ تحقق</button><button class="btn alt" type="button" data-fill="proofB">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div><div class="book">«إنشاء مثيل لمعيّن: نرسم قوس الدائرة التي مركزها A' ونصف قطرها AB، وبنفس فتحة المدوّر نرسم الدائرة التي مركزها C'.»<div class="src">الكتاب المدرسي للسنة الأولى متوسط، «أكتسب طرائق» ص 140</div></div></section><section class="card k3" id="adv1"><h2><span class="n">6</span>أبرّر بجملة: … لأنّ …</h2><p>لاحظ الترميز على الأشكال، ثم أكمل: نوع كل رباعي، والسبب بعد «لأنّ».</p><div id="adv1A"><figure><svg viewBox="0 0 380 150" role="img" aria-label="مستطيل ومعين ومربع"><polygon points="15,30 115,30 115,110 15,110" fill="#fff4c2" stroke="#e07a10" stroke-width="2.4"/><path d="M15 41 H26 V30 M104 30 V41 H115 M115 99 H104 V110 M26 110 V99 H15" fill="none" stroke="#0f9960" stroke-width="1.6"/><text x="2" y="26" font-size="16" font-weight="700">A</text><text x="118" y="26" font-size="16" font-weight="700">B</text><text x="118" y="126" font-size="16" font-weight="700">C</text><text x="2" y="126" font-size="16" font-weight="700">D</text><polygon points="190,15 235,70 190,125 145,70" fill="#fff4c2" stroke="#7a3fe0" stroke-width="2.4"/><path d="M207.9 46.3 L217.1 38.7 M207.9 93.7 L217.1 101.3 M162.9 101.3 L172.1 93.7 M162.9 38.7 L172.1 46.3" stroke="#1d2433" stroke-width="2"/><text x="185" y="11" font-size="16" font-weight="700">E</text><text x="239" y="75" font-size="16" font-weight="700">F</text><text x="185" y="142" font-size="16" font-weight="700">G</text><text x="130" y="75" font-size="16" font-weight="700">H</text><polygon points="275,25 355,25 355,105 275,105" fill="#fff4c2" stroke="#0f9960" stroke-width="2.4"/><path d="M275 36 H286 V25 M344 25 V36 H355 M355 94 H344 V105 M286 105 V94 H275" fill="none" stroke="#0f9960" stroke-width="1.6"/><path d="M315 19 V31 M349 65 H361 M315 99 V111 M269 65 H281" stroke="#1d2433" stroke-width="2"/><text x="262" y="21" font-size="16" font-weight="700">K</text><text x="358" y="21" font-size="16" font-weight="700">L</text><text x="358" y="121" font-size="16" font-weight="700">M</text><text x="262" y="121" font-size="16" font-weight="700">N</text></svg><figcaption>العلامات: الزاوية القائمة بمربع صغير، والأضلاع المتقايسة بنفس الشرطة.</figcaption></figure></div><p class="task">✍️ أكمل، ثم اختر السبب المناسب بعد «لأنّ»، واضغط «تحقق».</p><div id="adv1B"><table class="why"><tr><th>أقول</th><th>لأنّ</th></tr><tr><td>الرباعي ABCD <input class="bl ar" id="bl8" data-a="مستطيل" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl8"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span></td><td data-h="لأنّ"><input class="bl ar lg" id="bl9" data-a="زواياه الأربع قائمة" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl9"><button type="button" class="chip">زواياه الأربع قائمة</button><button type="button" class="chip">أضلاعه الأربعة متقايسة</button><button type="button" class="chip">أضلاعه متقايسة وزواياه قائمة</button></span></td></tr><tr><td>الرباعي EFGH <input class="bl ar" id="bl10" data-a="معين" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl10"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span></td><td data-h="لأنّ"><input class="bl ar lg" id="bl11" data-a="أضلاعه الأربعة متقايسة" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl11"><button type="button" class="chip">زواياه الأربع قائمة</button><button type="button" class="chip">أضلاعه الأربعة متقايسة</button><button type="button" class="chip">أضلاعه متقايسة وزواياه قائمة</button></span></td></tr><tr><td>الرباعي KLMN <input class="bl ar" id="bl12" data-a="مربع" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl12"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span></td><td data-h="لأنّ"><input class="bl ar lg" id="bl13" data-a="أضلاعه متقايسة وزواياه قائمة" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl13"><button type="button" class="chip">زواياه الأربع قائمة</button><button type="button" class="chip">أضلاعه الأربعة متقايسة</button><button type="button" class="chip">أضلاعه متقايسة وزواياه قائمة</button></span></td></tr><tr><td>في المستطيل ABCD، <span class="m">AC = BD</span></td><td data-h="لأنّ"><input class="bl ar lg" id="bl14" data-a="قطرا المستطيل متقايسان" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl14"><button type="button" class="chip">قطرا المستطيل متعامدان</button><button type="button" class="chip">قطرا المستطيل متقايسان</button></span></td></tr><tr><td>في المعيّن EFGH، <span class="m">(EG) ⊥ (FH)</span></td><td data-h="لأنّ"><input class="bl ar lg" id="bl15" data-a="قطرا المعين متعامدان" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl15"><button type="button" class="chip">قطرا المعين متعامدان</button><button type="button" class="chip">قطرا المعين متقايسان</button></span></td></tr></table><div class="btns"><button class="btn" type="button" data-check="adv1B">✔ تحقق</button><button class="btn alt" type="button" data-fill="adv1B">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div><p class="note">في السنة الأولى نبرّر نوع الرباعي بتعريفه (الأضلاع والزوايا)، ثم نستعمل خواص قطريه. تبرير النوع بالقطرين يُدرس في السنة الثانية.</p></section><section class="card k4" id="m1"><h2><span class="n">7</span>تمرّن 1 (سهل)</h2><p>أكمل، والسبب مكتوب.</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="m1B"><table class="why"><tr><th>الحساب</th><th>السبب</th></tr><tr><td>رباعي أضلاعه الأربعة 5 cm وزواياه الأربع قائمة هو <input class="bl ar" id="bl16" data-a="مربع" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl16"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span></td><td data-h="السبب:">أضلاعه متقايسة وزواياه قائمة.</td></tr><tr><td>المربّع هو أيضا <input class="bl ar" id="bl17" data-a="معين" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl17"><button type="button" class="chip">معين</button><button type="button" class="chip">ليس معينا</button></span> ومستطيل</td><td data-h="السبب:">المربّع معيّن ومستطيل في آن واحد (ص 139).</td></tr><tr><td>رباعي أضلاعه الأربعة 3 cm، وإحدى زواياه 70°: هو <input class="bl ar" id="bl18" data-a="معين" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl18"><button type="button" class="chip">مستطيل</button><button type="button" class="chip">معين</button><button type="button" class="chip">مربع</button></span> وليس مربّعا</td><td data-h="السبب:">أضلاعه متقايسة، لكن زاويته ليست قائمة.</td></tr></table><div class="btns"><button class="btn" type="button" data-check="m1B">✔ تحقق</button><button class="btn alt" type="button" data-fill="m1B">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k4" id="m2"><h2><span class="n">8</span>تمرّن 2 (متوسط)</h2><p>ABCD مربّع طول كل من قطريه 5,4 cm، وقطراه يتقاطعان في O. أكمل (كما في «دوري الآن» ص 140).</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="m2B"><table class="why"><tr><th>الحساب</th><th>السبب</th></tr><tr><td><span class="m2 eq">BD&nbsp;= <input class="bl" id="bl19" data-a="5,4" style="--w:3.5em" autocomplete="off" aria-label="خانة" inputmode=decimal>&nbsp;cm</span></td><td data-h="السبب:">قطرا المربّع متقايسان.</td></tr><tr><td><span class="m2 eq">OA&nbsp;= 5,4&nbsp;÷&nbsp;2&nbsp;= <input class="bl" id="bl20" data-a="2,7" style="--w:3.5em" autocomplete="off" aria-label="خانة" inputmode=decimal>&nbsp;cm</span></td><td data-h="السبب:">قطرا المربّع متناصفان: O منتصف [AC].</td></tr><tr><td>الزاوية بين [AC] و [BD] <input class="bl ar" id="bl21" data-a="قائمة" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl21"><button type="button" class="chip">قائمة</button><button type="button" class="chip">حادة</button><button type="button" class="chip">منفرجة</button></span></td><td data-h="السبب:">قطرا المربّع متعامدان.</td></tr><tr><td>لرسمه: قطعة [AC] ومنتصفها O، ثم العمودي على (AC) في O، وننقل <input class="bl" id="bl22" data-a="2,7" style="--w:3.5em" autocomplete="off" aria-label="خانة" inputmode=decimal> cm من الجهتين</td><td data-h="السبب:">نستعمل الخواص الثلاث للقطرين.</td></tr></table><div class="btns"><button class="btn" type="button" data-check="m2B">✔ تحقق</button><button class="btn alt" type="button" data-fill="m2B">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k5" id="m3"><h2><span class="n">9</span>تمرّن 3 (متقدّم): نجار في بوشقوف</h2><p>صنع نجار في بوشقوف إطار نافذة رباعي الشكل، وقاس قطريه فوجد 125 cm و 128 cm. قال: «الإطار مستطيل». هل هو محق؟</p><p class="task">✍️ أكمل الخانات الفارغة، ثم اضغط «تحقق».</p><div id="m3B"><div class="proof"><p class="g"><span class="lbl lg">لدينا</span>قطرا الإطار 125 cm و 128 cm، أي أنهما <input class="bl ar" id="bl23" data-a="مختلفان" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl23"><button type="button" class="chip">متقايسان</button><button type="button" class="chip">مختلفان</button></span>.</p><p class="p"><span class="lbl lp">لكن</span>قطرا المستطيل متقايسان دائما،</p><p class="c"><span class="lbl lc">ومنه</span>الإطار <input class="bl ar" id="bl24" data-a="ليس" style="--w:3.5em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl24"><button type="button" class="chip">هو</button><button type="button" class="chip">ليس</button></span> مستطيلا: النجار <input class="bl ar" id="bl25" data-a="مخطئ" style="--w:9.0em" autocomplete="off" aria-label="خانة"><span class="chips" data-for="bl25"><button type="button" class="chip">محق</button><button type="button" class="chip">مخطئ</button></span>، وزوايا الإطار ليست كلها قائمة.</p></div><div class="btns"><button class="btn" type="button" data-check="m3B">✔ تحقق</button><button class="btn alt" type="button" data-fill="m3B">أظهر الحل</button></div><p class="fb" aria-live="polite"></p></div></section><section class="card k2" id="err"><h2><span class="n">10</span>خطأ شائع: أين الخطأ؟</h2><p>كتب تلميذ:</p><div class="wrong">«الرباعي ABCD معيّن، إذن هو مربّع.»</div><div class="think"><b>فكّر:</b> هل زوايا المعيّن قائمة دائما؟</div><button class="btn alt" type="button" data-show="errS">أظهر الخطأ</button><div class="sol" id="errS"><p><span class="x" style="color:#d62839;font-weight:700">✗ الخطأ:</span> المعيّن أضلاعه الأربعة متقايسة، لكن زواياه ليست قائمة بالضرورة. يكون مربّعا إذا كانت زواياه الأربع قائمة أيضا.</p><p><b>✔ الصواب:</b> كل مربّع معيّن، وليس كل معيّن مربّعا.</p></div></section><section class="card k6" id="sum"><h2><span class="n">11</span>الخلاصة: لأثبت أن … أستعمل …</h2><table class="tool"><tr><td>لأبرّر أنّ رباعيا مستطيل</td><td>زواياه الأربع قائمة (أتحقق بالكوس).</td></tr><tr><td>لأبرّر أنّه معيّن</td><td>أضلاعه الأربعة متقايسة (أتحقق بالمدوّر).</td></tr><tr><td>لأبرّر أنّه مربّع</td><td>أضلاعه الأربعة متقايسة وزواياه الأربع قائمة.</td></tr><tr><td>لأرسم مثيلا على ورقة غير مسطّرة</td><td>أستعمل القطرين: متقايسان ومتناصفان في المستطيل، متعامدان ومتناصفان في المعيّن (ص 140).</td></tr></table><p><b>طريقة كتابة التبرير في السنة الأولى:</b></p><div class="tmpl"><span class="a">الرباعي … (مستطيل، معيّن، مربّع)</span><span class="b">لأنّ … (أضلاعه أو زواياه)</span><span class="c">ومنه … (خاصية قطريه)</span></div><div class="next"><a class="btn" href="../dars/itqan-m2-mathil.html">✍️ جرّب نفسك: أُتقِن إنشاء المثيل</a><a class="btn alt" href="haraka-m2-mathil-mu3ayyan.html">✍️ 🎬 شاهد إنشاء مثيل المعيّن متحرّكا</a></div></section>
+</main>
+<footer>
+  <div>📖 افهم دروسي (افهم وأبرّر) — رياضيات المتوسط</div>
+  <div class="noprint"><a href="../../../index.html">الصفحة الرئيسية</a> · <a href="#" onclick="window.print();return false">🖨️ اطبع الدرس</a></div>
+</footer>
+<script>window.ANIMS=[{id:'whyA',steps:[{set:{'#ra':{o:1}},msg:'زواياه الأربع قائمة، إذن ABCD مستطيل (هذا هو التعريف).'},{set:{'#dg':{o:1}},msg:'نرسم القطرين [AC] و [BD]: نقيسهما فنجد نفس الطول. قطرا المستطيل متقايسان.'},{set:{'#tk':{o:1}},msg:'يتقاطعان في O، و O منتصف كل منهما: القطران متناصفان. لهذا نرسم مثيل المستطيل بقطريه (ص 140).'},{set:{'#ra':{o:0},'#dg':{o:0},'#tk':{o:0}},msg:''}]}];</script>
+<script>
+(function(){
+function N(s){s=String(s||'').trim().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+ .replace(/[٫,]/g,'.').replace(/[−–]/g,'-').replace(/[x*]/gi,'×').replace(/\s+/g,'').replace(/[()]/g,function(c){return c;}).toLowerCase();
+ s=s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});return s;}
+function same(v,a){var x=N(v),y=N(a);if(x===y)return true;var fx=parseFloat(x),fy=parseFloat(y);
+ return /^-?\d+(\.\d+)?$/.test(x)&&/^-?\d+(\.\d+)?$/.test(y)&&Math.abs(fx-fy)<1e-9;}
+document.querySelectorAll('input.bl').forEach(function(i){i.addEventListener('input',function(){i.classList.remove('ko','ok');});});
+document.querySelectorAll('[data-check]').forEach(function(b){
+ var box=document.getElementById(b.dataset.check),fb=box.querySelector('.fb');
+ b.addEventListener('click',function(){
+  var ins=box.querySelectorAll('input.bl'),bad=0,empty=0;
+  ins.forEach(function(i){if(i.readOnly)return;var v=i.value;if(!v.trim()){empty++;return;}
+   var ok=i.dataset.a.split('|').some(function(a){return same(v,a);});
+   var h=i.parentNode.querySelector('.hint[data-for="'+i.id+'"]');
+   if(ok){i.classList.add('ok');i.readOnly=true;if(h)h.remove();}
+   else{bad++;i.classList.add('ko');i.dataset.n=(+i.dataset.n||0)+1;
+    if(+i.dataset.n>=2){i.value=i.dataset.a.split('|')[0];i.classList.remove('ko');i.classList.add('sh');i.readOnly=true;if(h)h.remove();}
+    else if(i.dataset.h&&!h){h=document.createElement('span');h.className='hint';h.dataset.for=i.id;h.textContent='💡 '+i.dataset.h;i.insertAdjacentElement('afterend',h);}}});
+  fb.className='fb '+(bad||empty?'ko':'ok');
+  fb.textContent=bad?'صحّح الخانات الحمراء (بعد محاولتين يظهر الجواب بالأزرق).':empty?'املأ كل الخانات.':'✔ أحسنت، كل الخانات صحيحة.';
+ });});
+document.querySelectorAll('[data-fill]').forEach(function(b){b.addEventListener('click',function(){
+ var box=document.getElementById(b.dataset.fill);box.querySelectorAll('input.bl').forEach(function(i){if(!i.classList.contains('ok')){i.value=i.dataset.a.split('|')[0];i.classList.remove('ko');i.classList.add('sh');i.readOnly=true;}});
+ box.querySelectorAll('.hint').forEach(function(h){h.remove();});var fb=box.querySelector('.fb');fb.className='fb';fb.textContent='الحل الكامل بالأزرق. أعد قراءته سطرا سطرا.';});});
+
+document.querySelectorAll('.chips').forEach(function(c){var i=document.getElementById(c.dataset.for);
+ c.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){if(i.readOnly)return;i.value=b.textContent;
+  c.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});i.classList.remove('ko','ok');upd();});});});
+var boxes=[].slice.call(document.querySelectorAll('[data-check]')).map(function(b){return document.getElementById(b.dataset.check);});
+var bar=document.createElement('div');bar.className='fahm-bar sx-1bar';var num=document.createElement('span');num.className='n';
+var B=document.createElement('button');B.type='button';bar.appendChild(num);bar.appendChild(B);document.body.appendChild(bar);document.body.classList.add('fb-on');
+B.addEventListener('mousedown',function(e){e.preventDefault();});
+var SY=document.createElement('div');SY.className='fahm-syms';document.body.appendChild(SY);SY.addEventListener('mousedown',function(e){e.preventDefault();});
+function syms(){var i=curIn;if(!i||!i.dataset.sym||i.readOnly){SY.style.display='none';return;}
+ if(SY.dataset.for!==i.id){SY.dataset.for=i.id;SY.innerHTML='';i.dataset.sym.split('|').forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;
+  b.addEventListener('click',function(){if(curIn&&!curIn.readOnly){curIn.value=c;curIn.classList.remove('ko','ok');upd();}});SY.appendChild(b);});}
+ [].forEach.call(SY.children,function(b){b.classList.toggle('on',b.textContent===i.value);});SY.style.display='flex';}
+var cur=null,curIn=null;
+function open(x){return [].slice.call(x.querySelectorAll('input.bl')).filter(function(i){return !i.readOnly;});}
+function done(x){return open(x).length===0;}
+function syncChips(){document.querySelectorAll('.chips').forEach(function(c){var i=document.getElementById(c.dataset.for);c.classList.toggle('done',i.readOnly);});}
+function pickBox(){if(cur&&boxes.indexOf(cur)>=0&&!done(cur))return cur;
+ var vis=boxes.filter(function(x){var r=x.getBoundingClientRect();return !done(x)&&r.bottom>60&&r.top<innerHeight-90;});
+ return vis[0]||boxes.filter(function(x){return !done(x);})[0]||null;}
+function setCur(i){if(curIn)curIn.classList.remove('cur');curIn=i;if(i){i.classList.add('cur');cur=i.closest('[id]');while(cur&&boxes.indexOf(cur)<0)cur=cur.parentElement.closest('[id]');}}
+function upd(){syncChips();syms();var x=pickBox();var tot=boxes.length,fin=boxes.filter(done).length;num.textContent=fin+' / '+tot;
+ if(!x){B.textContent='✔ أنهيت كل الأمثلة';B.className='dn';return;}
+ var o=open(x),empty=o.filter(function(i){return !i.value.trim();});
+ if(empty.length){B.textContent='الخانة الموالية ←';B.className='nx';}else{B.textContent='✔ تحقق';B.className='';}}
+function go(i){setCur(i);i.scrollIntoView({block:'center',behavior:'smooth'});var hasChips=document.querySelector('.chips[data-for="'+i.id+'"]');if(!hasChips)i.focus({preventScroll:true});upd();}
+B.addEventListener('click',function(){var x=pickBox();if(!x)return;cur=x;var o=open(x),empty=o.filter(function(i){return !i.value.trim();});
+ if(empty.length){var k=curIn?o.indexOf(curIn):-1,nxt=null;for(var j=1;j<=o.length;j++){var c=o[(k+j+o.length)%o.length];if(!c.value.trim()){nxt=c;break;}}go(nxt||empty[0]);return;}
+ var cb=document.querySelector('[data-check="'+x.id+'"]');if(cb)cb.click();
+ setTimeout(function(){if(done(x)){var nb=boxes.filter(function(y){return !done(y);})[0];if(nb){cur=nb;var f=open(nb).filter(function(i){return !i.value.trim();})[0]||open(nb)[0];if(f)go(f);}else upd();}else{var bad=open(x).filter(function(i){return i.classList.contains('ko');})[0];if(bad)go(bad);else upd();}},60);});
+document.querySelectorAll('input.bl').forEach(function(i){i.addEventListener('focus',function(){setCur(i);upd();});i.addEventListener('input',upd);});
+document.querySelectorAll('[data-check],[data-fill]').forEach(function(b){b.addEventListener('click',function(){setTimeout(upd,30);});});
+addEventListener('scroll',function(){if(!curIn||!cur||done(cur)){cur=null;}upd();},{passive:true});
+upd();
+document.querySelectorAll('.wrong.segs').forEach(function(w){var card=w.closest('.card')||w.parentNode,fb=card.querySelector('.segfb'),sh=card.querySelector('.segshow'),sol=card.querySelector('.sol'),n=0,done=false;
+ w.querySelectorAll('.seg').forEach(function(b){b.addEventListener('click',function(){if(done)return;
+  if(b.dataset.ok==='1'){done=true;w.querySelectorAll('.seg').forEach(function(x){x.classList.add(x.dataset.ok==='1'?'yes':'dim');x.classList.remove('no');});
+   fb.className='segfb ok';fb.textContent='✔ أحسنت، وجدت الخطأ. اقرأ التصحيح:';if(sol)sol.classList.add('on');if(sh)sh.hidden=true;}
+  else{n++;b.classList.add('no');setTimeout(function(){b.classList.remove('no');},900);fb.className='segfb ko';fb.textContent=n<2?'ليس هنا. هذا الجزء صحيح، اقرأ مرة أخرى.':'ليس هنا. اقرأ «فكّر» ثم حاول، أو اضغط «أظهر الخطأ».';if(n>=2&&sh)sh.hidden=false;}});});});
+document.querySelectorAll('[data-show]').forEach(function(b){var t0=b.textContent;b.addEventListener('click',function(){
+ var s=document.getElementById(b.dataset.show),on=!s.classList.contains('on');s.classList.toggle('on',on);b.textContent=on?'أخفِ':t0;});});
+(window.ANIMS||[]).forEach(function(A){
+ var root=document.getElementById(A.id),msg=document.getElementById(A.id+'-msg');
+ function apply(st){Object.keys(st).forEach(function(sel){root.querySelectorAll(sel).forEach(function(e){var v=st[sel];
+  if(v.t!==undefined)e.style.transform=v.t;if(v.o!==undefined)e.style.opacity=v.o;if(v.tx!==undefined)e.textContent=v.tx;if(v.a)Object.keys(v.a).forEach(function(k){e.setAttribute(k,v.a[k]);});if(v.f!==undefined)e.setAttribute('fill',v.f);});});}
+ if(A.start)apply(A.start);
+ (A.steps||[]).forEach(function(s,k){var b=document.getElementById(A.id+'-b'+k);if(b)b.addEventListener('click',function(){apply(s.set);if(msg)msg.innerHTML=s.msg||'';});});
+ if(A.slider){var r=document.getElementById(A.id+'-r'),out=document.getElementById(A.id+'-v');
+  var f=A.slider.f;function go(){var v=+r.value;if(out)out.textContent=A.slider.fmt?A.slider.fmt(v):v;apply(f(v));if(msg&&A.slider.msg)msg.innerHTML=A.slider.msg(v);}
+  r.addEventListener('input',go);go();}
+});
+})();
+</script>
+</body>
+</html>
