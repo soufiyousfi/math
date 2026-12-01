@@ -77,6 +77,11 @@ footer{text-align:center;font-size:14px;color:var(--mut);padding:10px 16px 24px}
 footer a{color:var(--b2)}
 @media (max-width:420px){body{font-size:18px}header h1{font-size:23px}.card{padding:12px 12px 14px}table.why,.tool{font-size:16px}}
 @media print{body{background:#fff}nav.toc,.btn,.think,footer .noprint{display:none!important}.sol{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+.proof .h{background:none;padding:8px 2px 0;margin-top:10px;font-weight:700;color:var(--b1);border-top:1px dashed var(--line)}
+.proof .h:first-child{border-top:0;margin-top:0;padding-top:0}
+.plan{background:#f3f0ff;border:1px solid #d9cff7;border-radius:12px;padding:6px 12px;margin:8px 0}
+.plan ol{margin:4px 0;padding-right:22px}
+.k3{--c:var(--c3)}
 </style>
 </head>
 <body>
@@ -87,7 +92,7 @@ footer a{color:var(--b2)}
   <div class="sub">الثانية متوسط · المقطع 2: إنشاء أشكال هندسية بسيطة — التناظر المركزي · الكتاب المدرسي ص 122 و124 و125</div>
 </header>
 <nav class="toc">
-  <a href="#q">① السؤال</a><a href="#tool">② الأداة</a><a href="#why">③ لماذا؟</a><a href="#ex1">④ أحسب وأبرّر</a><a href="#ex2">⑤ أبرهن</a><a href="#err">⑥ خطأ شائع</a><a href="#sum">⑦ الخلاصة</a>
+  <a href="#q">① السؤال</a><a href="#tool">② الأداة</a><a href="#why">③ لماذا؟</a><a href="#ex1">④ أحسب وأبرّر</a><a href="#ex2">⑤ أبرهن</a><a href="#adv">⑥ برهان متقدّم</a><a href="#err">⑦ خطأ شائع</a><a href="#sum">⑧ الخلاصة</a>
 </nav>
 <main>
 
@@ -230,8 +235,43 @@ footer a{color:var(--b2)}
   </div>
 </section>
 
+<section class="card k3" id="adv">
+  <h2><span class="n">6</span>برهان متقدّم (عدة خطوات)</h2>
+  <p><span class="m">ABC</span> مثلث، و <span class="m">O</span> منتصف <span class="m">[BC]</span>، و <span class="m">D</span> نظيرة <span class="m">A</span> بالنسبة إلى <span class="m">O</span>.</p>
+  <p>بيّن أنّ <span class="m">(AB) // (DC)</span> و <span class="m">AB = DC</span>، ثم أنّ للمثلثين <span class="m">ABC</span> و <span class="m">DCB</span> نفس المساحة.</p>
+  <figure>
+    <svg viewBox="0 0 360 230" role="img" aria-label="مثلث ونظيره بالنسبة إلى منتصف ضلع">
+      <polygon points="110,30 60,190 260,40" fill="#e8f0ff" stroke="#1f5fd1" stroke-width="2"/>
+      <polygon points="210,200 260,40 60,190" fill="#ffe2b8" fill-opacity=".6" stroke="#e07a10" stroke-width="2" stroke-dasharray="6 3"/>
+      <line x1="110" y1="30" x2="210" y2="200" stroke="#1d2433" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <g fill="#1d2433"><circle cx="160" cy="115" r="3.5" fill="#d62839"/></g>
+      <g font-family="Times New Roman,serif" font-style="italic" font-size="18" fill="#1d2433">
+        <text x="100" y="24">A</text><text x="40" y="200">B</text><text x="266" y="40">C</text><text x="214" y="218">D</text>
+        <text x="166" y="110" fill="#d62839">O</text>
+      </g>
+    </svg>
+    <figcaption>الأزرق: المثلث <span class="m">ABC</span>، والبرتقالي: نظيره بالنسبة إلى <span class="m">O</span></figcaption>
+  </figure>
+  <div class="plan"><b>خطة البرهان:</b><ol><li>نعيّن نظائر الرؤوس <span class="m">A</span> و <span class="m">B</span> و <span class="m">C</span> بالنسبة إلى <span class="m">O</span>.</li><li>نظيرة القطعة <span class="m">[AB]</span> هي <span class="m">[DC]</span>: نستعمل خاصيتي المستقيم والطول.</li><li>نظير المثلث <span class="m">ABC</span> هو <span class="m">DCB</span>: نستعمل حفظ المساحات.</li></ol></div>
+  <div class="think"><b>فكّر قبل أن ترى الحل:</b> ما نظيرة <span class="m">B</span> بالنسبة إلى <span class="m">O</span>؟</div>
+  <button class="btn alt" type="button" data-show="s4">أظهر الحل</button>
+  <div class="sol" id="s4">
+    <div class="proof">
+      <p class="h">① نظائر الرؤوس</p>
+      <p class="g"><span class="lbl lg">لدينا</span><span class="m">O</span> منتصف <span class="m">[BC]</span>، إذن <span class="m">C</span> نظيرة <span class="m">B</span> و <span class="m">B</span> نظيرة <span class="m">C</span> بالنسبة إلى <span class="m">O</span>، و <span class="m">D</span> نظيرة <span class="m">A</span>.</p>
+      <p class="h">② المستقيمان والطولان</p>
+      <p class="g"><span class="lbl lg">لدينا</span>نظيرة القطعة <span class="m">[AB]</span> هي القطعة <span class="m">[DC]</span>، ونظير المستقيم <span class="m">(AB)</span> هو <span class="m">(DC)</span>.</p>
+      <p class="p"><span class="lbl lp">وبما أنّ</span>نظير مستقيم بالنسبة إلى نقطة هو مستقيم يوازيه، والتناظر المركزي يحفظ الأطوال،</p>
+      <p class="c"><span class="lbl lc">فإنّ</span><span class="m">(AB) // (DC)</span> و <span class="m">AB = DC</span>.</p>
+      <p class="h">③ المساحتان</p>
+      <p class="p"><span class="lbl lp">وبما أنّ</span>نظير المثلث <span class="m">ABC</span> هو المثلث <span class="m">DCB</span>، والتناظر المركزي يحفظ المساحات،</p>
+      <p class="c"><span class="lbl lc">ومنه</span>للمثلثين <span class="m">ABC</span> و <span class="m">DCB</span> نفس المساحة.</p>
+    </div>
+  </div>
+</section>
+
 <section class="card k2" id="err">
-  <h2><span class="n">6</span>خطأ شائع: أين الخطأ؟</h2>
+  <h2><span class="n">7</span>خطأ شائع: أين الخطأ؟</h2>
   <p>كتب تلميذ هذا البرهان:</p>
   <div class="wrong">
     «النقطة <span class="m">O</span> تنتمي إلى القطعة <span class="m">[AB]</span> وإلى القطعة <span class="m">[CD]</span>، إذن <span class="m">D</span> نظيرة <span class="m">C</span> بالنسبة إلى <span class="m">O</span>، ومنه <span class="m">(AC) // (BD)</span>.»
@@ -260,7 +300,7 @@ footer a{color:var(--b2)}
 </section>
 
 <section class="card k6" id="sum">
-  <h2><span class="n">7</span>الخلاصة: لأثبت أن … أستعمل …</h2>
+  <h2><span class="n">8</span>الخلاصة: لأثبت أن … أستعمل …</h2>
   <table class="tool">
     <tr><td>لأجد طول قطعة</td><td>أبيّن أنها نظيرة قطعة طولها معلوم بالنسبة إلى نقطة، فلهما نفس الطول.</td></tr>
     <tr><td>لأجد قيس زاوية</td><td>أبيّن أنها نظيرة زاوية قيسها معلوم، فلهما نفس القيس.</td></tr>
