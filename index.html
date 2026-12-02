@@ -372,6 +372,11 @@ nav.terms{flex-wrap:nowrap;gap:4px;background:var(--surface);border:1px solid va
 .examban .eb1{animation:glow 2.2s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-60%}85%,100%{left:120%}}
 @keyframes glow{0%,100%{box-shadow:0 2px 8px rgba(217,119,6,.35)}50%{box-shadow:0 0 0 4px rgba(251,191,36,.35),0 4px 16px rgba(217,119,6,.55)}}
+.examban .fard{width:100%;font:inherit;font-weight:900;font-size:1.1rem;cursor:pointer;border:0;border-radius:14px;padding:12px 14px;background:#7c3aed;color:#fff;box-shadow:0 2px 8px rgba(124,58,237,.35);position:relative;overflow:hidden;isolation:isolate;animation:glowv 2.2s ease-in-out infinite}
+.examban .fard small{display:block;font-size:.78rem;font-weight:700;opacity:.95}
+.examban .fard::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes glowv{0%,100%{box-shadow:0 2px 8px rgba(124,58,237,.35)}50%{box-shadow:0 0 0 4px rgba(167,139,250,.4),0 4px 16px rgba(124,58,237,.55)}}
+@media (prefers-reduced-motion:reduce){.examban .fard,.examban .fard::after{animation:none}}
 .examban.calm a::after,.examban.calm .eb1{animation:none}.examban.calm a::after{display:none}
 .examban.low{margin:14px 0 0}.examban.low .eb1{background:#fff;color:#92400e;border:2px solid #d97706;box-shadow:none;font-size:.98rem}
 @media (prefers-reduced-motion:reduce){.examban a::after,#bemhub::after{display:none}.examban .eb1{animation:none}}
@@ -763,7 +768,11 @@ function renderHub(here) {
     if (td >= iso(d0) && td <= b0) open = t; else if (td > b0) past = t; });
   const sumT = SUMMARY_TERMS.includes(state.term) ? state.term : SUMMARY_TERMS[SUMMARY_TERMS.length - 1];
   const pathA = (t, cls) => `<a class="eb1${cls}" href="${state.level}/${t}/muraja3a.html">🧭 مسار مراجعة اختبار الفصل ${TERM_AR[t]}<small>خطة أيام + دروس + نماذج الاختبار</small></a>`;
-  const exam = `<div class="examban${open ? "" : " calm"}">${open ? pathA(open, "") : ""}<a class="eb2" href="${state.level}/${sumT}/molakhas.html">📄 ملخص القواعد للطباعة</a></div>`;
+  /* 📝 «خانة الفرض»: switched on by the teacher from his phone (👁️ card), shown until the day of the فرض */
+  let fd = null; try { fd = ((JSON.parse(localStorage.getItem("math-fard") || "null") || {}).f || {})[state.level]; } catch (e) {}
+  if (fd && fd < td) fd = null;
+  const fardA = fd ? `<button type="button" class="fard" data-open="fard">📝 فرضك يقترب: ${fd === td ? "اليوم" : "يوم " + +fd.slice(8) + "/" + +fd.slice(5, 7)}<small>حضّر له الآن بنماذج الفروض مع التصحيح</small></button>` : "";
+  const exam = `<div class="examban${open || fd ? "" : " calm"}">${fardA}${open ? pathA(open, "") : ""}<a class="eb2" href="${state.level}/${sumT}/molakhas.html">📄 ملخص القواعد للطباعة</a></div>`;
   const after = !open && past ? `<div class="examban calm low">${pathA(past, "")}</div>` : "";
   return `<section class="hub">${exam}<h2>ماذا تريد اليوم؟</h2><div class="tiles">${tiles}</div>${after}` +
     (here.length ? `<button type="button" class="showall" data-open="all">📋 اعرض كل الأنشطة في صفحة واحدة</button>` : "") + `</section>`;
@@ -954,6 +963,7 @@ function renderResume() {
   a.href = best.url; a.textContent = "▶ أكمل: " + cleanTitle(best).t; a.hidden = false;
 }
 function render() { renderNav(); renderContent(); renderResume(); renderTask(); }
+document.addEventListener("sx-fard", () => { if (state.filter === "home" && !state.q) renderContent(); });
 
 document.addEventListener("click", e => {
   const lb = e.target.closest("[data-level]"), tb = e.target.closest("[data-term]"), fb = e.target.closest("[data-filter]");
