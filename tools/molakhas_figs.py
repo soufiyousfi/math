@@ -109,3 +109,8 @@ def medians():
     for V, Mm in zip((A, B, C), mids): b += L(*V, *Mm, BLUE, 1.3) + P(*Mm)
     b += P(*G, 3.2, RED) + T(G[0]+8, G[1]-6, 'G', RED, 'start') + T(A[0], A[1]-6, 'A') + T(B[0]-8, B[1]+12, 'B') + T(C[0]+8, C[1]+12, 'C')
     return svg(250, 175, b)
+def rectangle_sym():
+    b = '<path d="M40,120 L200,120 L200,40 L40,40 Z" fill="#f1f5f9" stroke="#1d2433" stroke-width="1.6"/>' + RA(40, 120, (1, 0), (0, -1)) + RA(200, 40, (-1, 0), (0, 1))
+    b += L(40, 120, 200, 40, BLUE, 1.2, '4 3') + L(200, 120, 40, 40, BLUE, 1.2, '4 3') + P(120, 80, c=RED) + T(120, 100, 'O', RED)
+    b += T(32, 136, 'A') + T(208, 136, 'B') + T(208, 36, 'C') + T(32, 36, 'D')
+    return svg(240, 145, b)
