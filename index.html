@@ -748,7 +748,8 @@ function renderSearch() {
 }
 function hereItems() { return state.items.filter(i => i.level === state.level && i.term === state.term); }
 function presentSecs(here) { return SECTIONS.filter(([id]) => (!ONLY[id] || ONLY[id].includes(state.level))); }
-const SUMMARY_TERMS = ["t1"];   /* terms that have <L>/<t>/molakhas.html */
+const SUMMARY_TERMS = ["t1"];
+const PATH_TERMS = ["t1"];      /* terms that have <L>/<t>/muraja3a.html (add "t2", "t3" when built) */   /* terms that have <L>/<t>/molakhas.html */
 function renderHub(here) {
   const ORDER = ["fahm", "dars", "series", "fard", "wadjib", "al3ab", "tahaddi", "idmaj", "ikhtibar", "chahada"];
   const secs = presentSecs().slice().sort((a, b) => (!here.some(i => i.section === a[0])) - (!here.some(i => i.section === b[0])) || ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
@@ -759,13 +760,20 @@ function renderHub(here) {
       <span class="sub">${list.length ? SUB[id] : "قريبا"}</span>${fresh ? `<span class="dot" title="جديد"></span>` : ""}</button>`;
   }).join("");
   /* 2026-12-02 his rule: «📄 ملخص» ALWAYS on top; «🧭 مسار المراجعة» on top from 2 weeks before the exam (school calendar) to its
-     last day, then it goes DOWN under the tiles (and stops shining); EXAM_CAL holds the exam days per term (add t2/t3 from his رزنامة) */
-  const EXAM_CAL = { t1: ["2026-12-06", "2026-12-10"] }, TERM_AR = { t1: "الأول", t2: "الثاني", t3: "الثالث" };
+     last day, then it goes DOWN under the tiles (and stops shining).
+     2026-12-02 his «الرزنامة تقريبا ثابتة… 10 أيام… حسب يوم الأحد»: a PERMANENT rule every school year, no dates to type:
+     exam period = 10 days from the first SUNDAY on/after the anchor day (T1 1 Dec, T2 1 Mar, T3 8 May; anchors = my estimate, he may correct);
+     only terms that have <L>/<t>/muraja3a.html (PATH_TERMS) show the path */
+  const EXAM_ANCHOR = { t1: [11, 1], t2: [2, 1], t3: [4, 8] }, EXAM_DAYS = 10, TERM_AR = { t1: "الأول", t2: "الثاني", t3: "الثالث" };
   const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  const now0 = new Date(), td = iso(now0);
+  const now0 = new Date(), td = iso(now0), sy = now0.getMonth() >= 8 ? now0.getFullYear() : now0.getFullYear() - 1;
   let open = null, past = null;
-  Object.keys(EXAM_CAL).forEach(t => { const [a0, b0] = EXAM_CAL[t], d0 = new Date(a0 + "T00:00:00"); d0.setDate(d0.getDate() - 14);
-    if (td >= iso(d0) && td <= b0) open = t; else if (td > b0) past = t; });
+  PATH_TERMS.forEach(t => {
+    const [m, d] = EXAM_ANCHOR[t], a = new Date(t === "t1" ? sy : sy + 1, m, d);
+    while (a.getDay() !== 0) a.setDate(a.getDate() + 1);
+    const from = new Date(a), to = new Date(a); from.setDate(from.getDate() - 14); to.setDate(to.getDate() + EXAM_DAYS - 1);
+    if (td >= iso(from) && td <= iso(to)) open = t; else if (td > iso(to)) past = t;
+  });
   const sumT = SUMMARY_TERMS.includes(state.term) ? state.term : SUMMARY_TERMS[SUMMARY_TERMS.length - 1];
   const pathA = (t, cls) => `<a class="eb1${cls}" href="${state.level}/${t}/muraja3a.html">🧭 مسار مراجعة اختبار الفصل ${TERM_AR[t]}<small>خطة أيام + دروس + نماذج الاختبار</small></a>`;
   /* 📝 «خانة الفرض»: switched on by the teacher from his phone (👁️ card), shown until the day of the فرض */
