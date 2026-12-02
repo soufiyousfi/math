@@ -108,7 +108,6 @@ def build(L):
     for m in ms:
         for j, ut in enumerate(fh.get(m, [])): add(f'f{m}{j}', ut, 'f', m)
         for j, ut in enumerate(it.get(m, [])): add(f'i{m}{j}', ut, 'i', m)
-        add(f'a{m}', first('al3ab', [rf'al3ab-m{m}\.html']), 'a', m, 1)
         add(f's{m}', first('series', [rf'serie-m{m}-saghira-1\.html', rf'serie-m{m}-1\.html', rf'serie-m{m}-.*\.html']), 's', m, 1)
         add(f'w{m}', first('idmaj', [rf'idmaj-m{m}\.html', rf'idmaj-kulli-m{m}-1\.html', rf'idmaj-.*-m{m}.*\.html']), 'w', m)
     frd = sorted(f for f in os.listdir(f'{L}/t1/fard') if re.fullmatch(r'fard-\d+\.html', f)) if os.path.isdir(f'{L}/t1/fard') else []
@@ -116,17 +115,17 @@ def build(L):
     add('w0', first('idmaj', [r'idmaj-m12\.html', r'idmaj-ikhtibar-1\.html']), 'w', 'z', 1)
     for j, f in enumerate(ex): add(f'x{j}', (f'ikhtibar/{f}', f'نموذج الاختبار {j+1}'), 'x', 'z', 1 if j == 0 else 0)
     chs = ('<div style="font-weight:700">المقاطع:</div>' + ''.join(f'<label><input type="checkbox" name="cm" value="{m}" checked> المقطع {m}</label>' for m in ms) +
-        '<div style="font-weight:700;margin-top:6px">أنواع العمل:</div>' + ''.join(f'<label><input type="checkbox" name="ct" value="{k}"{" checked" if k != "x" else ""}> {v}</label>' for k, v in [('f', '📖 افهم دروسي'), ('i', '✏️ أُتقن'), ('a', '🎮 ألعاب'), ('s', '📚 سلاسل'), ('r', '📝 فرض'), ('w', '🧩 وضعيات'), ('x', '🏁 نماذج الاختبار')]))
+        '<div style="font-weight:700;margin-top:6px">أنواع العمل:</div>' + ''.join(f'<label><input type="checkbox" name="ct" value="{k}"{" checked" if k != "x" else ""}> {v}</label>' for k, v in [('f', '📖 افهم دروسي'), ('i', '✏️ أُتقن'), ('s', '📚 سلاسل'), ('r', '📝 فرض'), ('w', '🧩 وضعيات'), ('x', '🏁 نماذج الاختبار')]))
     nlite = sum(1 for x in steps if x['lt'])
     nauto = sum(1 for x in steps if x['ty'] != 'x' or x['k'] == 'x0')
     guided = ('<section class="card day" style="border:3px solid #d97706"><h2>🚀 المراجعة الموجَّهة: اضغط «ابدأ» ونحن نرتّب لك العمل</h2>'
-      '<ol style="margin:4px 0 8px;padding-right:22px"><li>اختر الخطة.</li><li>اضغط <b>▶️ ابدأ</b>: تظهر لك خطوة واحدة في كل مرة (درس، تمارين، لعبة، سلسلة، فرض، وضعية، اختبار).</li>'
+      '<ol style="margin:4px 0 8px;padding-right:22px"><li>اختر الخطة.</li><li>اضغط <b>▶️ ابدأ</b>: تظهر لك خطوة واحدة في كل مرة (درس، تمارين، سلسلة، فرض، وضعية، اختبار).</li>'
       '<li>اقرأ وحلّ، واضغط «تحقق» داخل الصفحة.</li><li>ثم اختر من الأزرار أسفل الشاشة:</li></ol>'
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px;font-size:.88rem">'
       '<div style="background:#dcfce7;border-radius:8px;padding:5px 8px"><b>✅ فهمت</b>: أنهيتها، انتقل</div><div style="background:#f1f5f9;border-radius:8px;padding:5px 8px"><b>🔁 أعد</b>: أريد إعادتها</div>'
       '<div style="background:#dbeafe;border-radius:8px;padding:5px 8px"><b>⬅️ الموالي</b>: انتقل دون تسجيل</div><div style="background:#fef3c7;border-radius:8px;padding:5px 8px"><b>⏭️ تخطي</b>: أؤجلها لآخر الخطة</div></div>'
-      f'<label class="opt"><input type="radio" name="gm" value="l" checked>⭐ خطة خفيفة ({nlite} خطوات، موصى بها): لكل مقطع لعبة وسلسلة صغيرة، ثم وضعية وفرض ونموذج اختبار</label>'
-      f'<label class="opt"><input type="radio" name="gm" value="a">💪 خطة كاملة ({nauto} خطوة، لمن يريد المزيد): كل مقطع: افهم ← أُتقن ← لعبة ← سلسلة ← وضعية، ثم فرض ووضعية ونموذج اختبار</label>'
+      f'<label class="opt"><input type="radio" name="gm" value="l" checked>⭐ خطة خفيفة ({nlite} خطوات، موصى بها): لكل مقطع سلسلة صغيرة، ثم وضعية وفرض ونموذج اختبار</label>'
+      f'<label class="opt"><input type="radio" name="gm" value="a">💪 خطة كاملة ({nauto} خطوة، لمن يريد المزيد): كل مقطع: افهم ← أُتقن ← سلسلة ← وضعية، ثم فرض ووضعية ونموذج اختبار</label>'
       '<label class="opt"><input type="radio" name="gm" value="c">أختار بنفسي المقاطع وأنواع العمل</label>'
       f'<div id="chs" hidden>{chs}</div>'
       '<p style="margin:8px 0 0;text-align:center"><button class="go" id="gs" style="font-size:1.2rem;padding:12px 30px">▶️ ابدأ</button> <button class="go" id="gr" hidden style="background:#64748b;font-size:.9rem">خطة جديدة</button></p><p class="note" id="gmsg"></p></section>')
