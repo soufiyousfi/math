@@ -404,6 +404,15 @@ def write_sitemap(items, extra):
     return len(rows)
 
 
+def is_hidden(path):
+    """<meta name="sx-hidden"> = page stays online (printed QR codes) but is not listed anywhere."""
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            return 'name="sx-hidden"' in f.read(4000)
+    except OSError:
+        return False
+
+
 def html_title(path):
     try:
         with open(path, encoding="utf-8", errors="ignore") as f:
@@ -494,6 +503,8 @@ def main():
                         url = full.replace(os.sep, "/")
                         kind = EXTS[ext]
                         title = (html_title(full) if kind == "html" else None) or name_title(name)
+                        if kind == "html" and is_hidden(full):
+                            continue   # old page kept only for printed QR codes (2026-12-02: 20-exercise series → 4 small series)
                         date = last_commit_date(full)
                     item = {"level": lv, "term": tm, "section": sec,
                             "title": title, "url": url, "type": kind, "date": date,
