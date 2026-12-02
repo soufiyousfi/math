@@ -31,18 +31,34 @@ JS = '''(function(){var K='muraja3a_%(L)s',s={};try{s=JSON.parse(localStorage.ge
 var cs=[].slice.call(document.querySelectorAll('input[data-k]'));
 function draw(){var n=0;cs.forEach(function(c){c.checked=!!s[c.dataset.k];c.parentNode.classList.toggle('done',c.checked);if(c.checked)n++});
 document.getElementById('pb').style.width=(100*n/cs.length)+'%%';document.getElementById('pt').textContent=n+' من '+cs.length}
+var ed=document.getElementById('ed'),pl=document.getElementById('pl');
+function plan(){var v=ed.value;try{localStorage.setItem(K+'_d',v)}catch(e){}if(!v){pl.innerHTML='<li>اختر تاريخ اختبارك لتظهر خطتك يومًا بيوم.</li>';return}
+var t=new Date();t.setHours(0,0,0,0);var n=Math.round((new Date(v+'T00:00:00')-t)/864e5);
+if(n<1){pl.innerHTML='<li>اختبارك اليوم أو مضى: راجع أخطاءك فقط وبالتوفيق.</li>';return}
+var T=SEQS.map(function(x){return x+': الملخص ← افهم دروسي ← تمارين أُتقن'}).concat(['نموذج اختبار في ساعتين دون حاسبة، ثم التصحيح','إعادة التمارين التي أخطأت فيها، ونموذج ثانٍ إن بقي وقت']);
+var D=[];for(var i=0;i<n;i++)D.push([]);if(n>=T.length){var X=T.slice(0,-1);while(X.length<n-1)X.push('نموذج اختبار آخر ثم تصحيحه');X.push(T[T.length-1]);D=X.map(function(x){return [x]})}
+else{for(var i=0;i<T.length;i++)D[Math.floor(i*n/T.length)].push(T[i])}
+pl.innerHTML=D.map(function(d,i){var x=new Date(t.getTime()+i*864e5);return '<li><b>'+(i===n-1?'اليوم الأخير':'اليوم '+(i+1))+' ('+x.getDate()+'/'+(x.getMonth()+1)+')</b>: '+d.join('، ثم ')+'</li>'}).join('')}
+try{ed.value=localStorage.getItem(K+'_d')||''}catch(e){}ed.addEventListener('change',plan);plan();
 cs.forEach(function(c){c.addEventListener('change',function(){s[c.dataset.k]=c.checked?1:0;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}draw()})});draw()})();'''
 def row(k, url, t, pre=''): return f'<label class="row"><input type="checkbox" data-k="{k}"><a href="{url}">{pre}{t}</a></label>'
 def build(L):
     it, fh = listing(L, 'dars', 'itqan'), listing(L, 'dars', 'itqan') and listing(L, 'fahm', 'fahm')
     ex = sorted(f for f in os.listdir(f'{L}/t1/ikhtibar') if f.startswith('ikhtibar-'))
     ms = sorted(set(it) | set(fh)); body = []
-    days = []
-    for i, m in enumerate(ms): days.append(f'اليوم {i+1}: المقطع {m}')
-    d = len(ms) + 1
-    days.append(f'اليوم {d}: نموذجا اختبار بشروط الامتحان: ساعتان، دون حاسبة، ثم قارن بالحل')
-    body.append('<p style="text-align:center;margin:0 0 12px"><a href="molakhas.html" style="color:#0b4f8a;font-weight:800">📄 ملخص القواعد (للطباعة)</a></p>')
-    body.append('<section class="card day"><h2>🧭 خطتك</h2><ul>' + ''.join(f'<li>{x}</li>' for x in days) + '</ul><div class="bar"><i id="pb"></i></div><div class="note">أنجزت: <b id="pt"></b></div></section>')
+    how = ('<section class="card"><h2>🛠️ كيف تبني خطتك؟</h2><ol>'
+      '<li><b>احسب الأيام الباقية</b> حتى اختبار الرياضيات (لا تحسب يوم الاختبار نفسه).</li>'
+      '<li><b>رتّب المقاطع</b>: الخطة أدناه تتبع ترتيب المقاطع، فإن كان أحدها أصعب عليك فقدّمه إلى اليوم الأول، لأن ذهنك يكون أنشط في البداية.</li>'
+      '<li><b>في كل يوم مقطع واحد</b> بهذا الترتيب: اقرأ <a href="molakhas.html">الملخص</a> ← افهم الدرس في «افهم دروسي» ← حلّ تمارين «أُتقن» ← اكتب أخطاءك في كراس.</li>'
+      '<li><b>بعد المقاطع</b>: حلّ نموذج اختبار في ساعتين دون حاسبة، ثم صحّحه بنفسك من الحل.</li>'
+      '<li><b>اليوم الأخير</b>: أعد التمارين التي أخطأت فيها فقط، ونم باكرًا.</li></ol>'
+      '<p class="note">لا يكفي الوقت؟ اجمع مقطعين في يوم واحد، واحتفظ دائمًا بنموذج اختبار واحد على الأقل.</p></section>')
+    seqs = json.dumps([f'المقطع {m}' for m in ms], ensure_ascii=False)
+    plan = ('<section class="card day"><h2>🧭 خطتي حسب تاريخ اختباري</h2>'
+      '<label style="display:block;font-weight:700">تاريخ اختبار الرياضيات: <input type="date" id="ed" style="font:inherit;padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px"></label>'
+      '<ul id="pl"></ul><div class="bar"><i id="pb"></i></div><div class="note">أنجزت: <b id="pt"></b></div></section>')
+    body.append(how); body.append(plan)
+    body.append(f'<script>var SEQS={seqs};</script>')
     for m in ms:
         s = f'<section class="card"><h2>المقطع {m}</h2>'
         if m in it: s += '<h3>أُتقن الدرس (تمارين مدرّجة)</h3>' + ''.join(row(f'i{m}{j}', u, t) for j, (u, t) in enumerate(it[m]))
