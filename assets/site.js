@@ -317,6 +317,54 @@
     }, true);
   })();
 
+  /* ---------- 0h. 2026-12-02 his report on «📖 افهم دروسي» (screens 22:20): «عند الضغط على الموالي أو تحقق يختفي الزر تحت الكلافي»
+     + «التلميذ قد أخطأ يظهر له التلميح وهنا لا».
+     (1) a bar the PAGE built itself (.fahm-bar …, not one of ours with barKit) is lifted above the phone keyboard;
+     (2) fahm pages: a wrong blank with no hint of its own (1105 of 1135 blanks) gets one from its row («السبب: …») or,
+         when the reason is the blank itself, «ارجع إلى ② الأداة…». The page's own code shows it (data-h), 1st wrong try only. ---------- */
+  onReady(function () {
+    setTimeout(function () {
+      var own = $$(".sx-1bar:not([data-kit]),.fahm-bar:not([data-kit])");
+      if (!own.length) return;
+      var lastPad = null;
+      function lift() {
+        var vv = window.visualViewport, hidden = vv ? window.innerHeight - (vv.height + vv.offsetTop) : 0, kb = hidden > 40;
+        own.forEach(function (b) { b.style.bottom = kb ? hidden + "px" : ""; });
+        document.body.classList.toggle("sx-kb", kb);
+        var need = kb ? own[0].offsetHeight + hidden + 18 : null;
+        if (need !== lastPad) { lastPad = need; if (need) document.body.style.setProperty("padding-bottom", need + "px", "important"); else document.body.style.removeProperty("padding-bottom"); }
+        if (kb) {   /* the box being typed in stays above the lifted bar */
+          var a = document.activeElement;
+          if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) {
+            var r = a.getBoundingClientRect(), top = own[0].getBoundingClientRect().top;
+            if (r.bottom > top - 8) window.scrollBy(0, r.bottom - top + 16);
+          }
+        }
+      }
+      if (window.visualViewport) { window.visualViewport.addEventListener("resize", lift); window.visualViewport.addEventListener("scroll", function () { clearTimeout(lift.s); lift.s = setTimeout(lift, 60); }); }
+      window.addEventListener("resize", lift);
+      window.addEventListener("focusin", function () { setTimeout(lift, 320); });
+      window.addEventListener("focusout", function () { setTimeout(lift, 320); });
+    }, 700);
+  });
+  if (/\/fahm\//.test(rel)) onReady(function () {   /* the hint inside a maths line («.m» is LTR, no wrap) reads RTL and wraps */
+    document.head.appendChild(el("style", null, ".m .hint{white-space:normal;direction:rtl;text-align:right;font-family:inherit;font-weight:700;font-size:14px;line-height:1.5;max-width:min(100%,80vw);margin:4px 0}"));
+  });
+  if (/\/fahm\//.test(rel)) document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-check]");
+    var box = b && document.getElementById(b.getAttribute("data-check"));
+    if (!box) return;
+    $$("input.bl", box).forEach(function (i) {
+      if (i.readOnly || i.getAttribute("data-h")) return;
+      /* a number: how it looks (digits, first digit), never the answer itself; anything else: back to the tool card */
+      var ans = String(i.getAttribute("data-a") || "").split("|")[0].trim(), num = /^-?\d+(?:[.,]\d+)?$/.test(ans);
+      var dig = ans.replace(/[^0-9]/g, "").length, dec = /[.,]/.test(ans);
+      var h = num && dig >= 2 ? "الجواب عدد " + (dec ? "عشري " : "") + "يبدأ بالرقم " + ans.replace(/^-/, "").charAt(0) + (dec ? "" : (dig === 2 ? " ومكتوب برقمين" : " ومكتوب بـ " + dig + (dig > 10 ? " رقما" : " أرقام"))) + ". أعد الحساب في كراسك خطوة خطوة." :
+        "اقرأ «السبب» واستعمل الخاصية في «② الأداة»، ثم أعد الحساب خطوة خطوة.";
+      i.setAttribute("data-h", h);
+    });
+  }, true);
+
   /* ---------- 0. new version of the site («🔄 تتوفر تمارين جديدة من الأستاذ») ----------
      Each deployed page carries the version it was built with (data-v, added by build_index.py).
      When the app comes back to the screen, or the connection returns, version.json is read:
@@ -668,6 +716,7 @@ body:has(#finalModal[style*="flex"]) .sx-pad-fab,body:has(#finalModal[style*="fl
   var BARKIT_CSS = "body.sx-kb .sx-1bar{padding:4px 10px!important;gap:6px}body.sx-kb .sx-1bar button{min-height:42px!important;padding:6px 12px!important;font-size:1.05rem!important}" +
     "body.sx-kb .sx-1bar button.skip{min-height:36px!important;font-size:.85rem!important}body.sx-kb .sx-1bar .n{font-size:.75rem}";
   function barKit(bar, getBox, titleSel) {
+    bar.setAttribute("data-kit", "1");
     if (!document.getElementById("sx-barkit")) { var s = el("style", null, BARKIT_CSS); s.id = "sx-barkit"; document.head.appendChild(s); }
     function hdr() {
       var h = 0;
