@@ -1,98 +1,56 @@
 # -*- coding: utf-8 -*-
-"""Builds <L>/t1/molakhas.html: printable one-page summary of the term-1 rules (2026-12-02). Markup: $math$ (LTR), {a|b} inside = horizontal fraction. Run from repo root."""
-import re, html
+"""Builds <L>/t1/molakhas.html: printable term-1 summary with rules, figures, worked examples and simple proofs
+(v2 2026-12-02, his ask «الملخص ناقص … اثراؤه برسومات وقوانين وامثلة تطبيقية وبراهين بسيطة»). Run from repo root."""
+import re, html, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import molakhas_figs as F
+from molakhas_data import D
 LV = {'1m': 'السنة الأولى متوسط', '2m': 'السنة الثانية متوسط', '3m': 'السنة الثالثة متوسط', '4m': 'السنة الرابعة متوسط'}
-D = {
-'1m': [('المقطع 1: الأعداد الطبيعية والعشرية', [
-  'الجمع والطرح العموديان: ضع الفاصلة تحت الفاصلة، وأكمل بالأصفار عند الحاجة.',
-  'الضرب: أنجز الضرب دون فاصلة، ثم ضع في الناتج من الأرقام بعد الفاصلة ما في العاملين معًا.',
-  'الكتابة الكسرية: $52,309 = {52309|1000}$ (المقام 1 يتبعه عدد أصفار يساوي عدد الأرقام بعد الفاصلة).',
-  'التفكيك النموذجي: $52,309 = 5×10 + 2×1 + 3×0,1 + 0×0,01 + 9×0,001$.',
-  'الضرب في $10$ و$100$ و$1000$: تنتقل الفاصلة إلى اليمين بعدد الأصفار. القسمة عليها: إلى اليسار.',
-  'الضرب في $0,1$ و$0,01$ و$0,001$ يعني القسمة على $10$ و$100$ و$1000$. والقسمة على $0,1$ تعني الضرب في $10$.',
-  'المقارنة: قارن الجزء الصحيح، ثم الأعشار، ثم الأجزاء من المئة. والصفر في آخر الجزء العشري لا يغيّر العدد: $2,4 = 2,40$.',
-  'رتبة المقدار: قرّب كل عدد إلى رتبة مناسبة (مثلًا $38 ≈ 40$) ثم احسب، لتتأكد أن نتيجتك معقولة.']),
- ('المقطع 2: الهندسة', [
-  'المستقيم $(AB)$ لا نهاية له، ونصف المستقيم $[AB)$ يبدأ من $A$، والقطعة $[AB]$ لها طرفان.',
-  'ثلاث نقط على استقامة واحدة تعني أنها على مستقيم واحد.',
-  'مستقيمان عموديان على مستقيم ثالث فهما متوازيان.',
-  'محور قطعة: المستقيم العمودي على القطعة في منتصفها. كل نقطة منه على نفس البعد من طرفيها.',
-  'الدائرة: المركز، نصف القطر، القطر $= 2 ×$ نصف القطر، الوتر، القوس.',
-  'ارسم بالمدور (الفرجار) واترك آثاره، فهي جزء من الإجابة.']),
- ('المقطع 3: القسمة الإقليدية', ['$a = b × q + r$ مع $r < b$. تحقق دائمًا من أن الباقي أصغر من القاسم.'])],
-'2m': [('المقطع 1: الحساب', [
-  'أولوية العمليات: الأقواس أولًا، ثم الضرب والقسمة، ثم الجمع والطرح من اليسار إلى اليمين.',
-  'التوزيع: $k × (a + b) = k × a + k × b$ و $k × (a − b) = k × a − k × b$.',
-  'القسمة الإقليدية: $a = b × q + r$ مع $r < b$.',
-  'القيمة المقرّبة: انظر إلى الرقم الموالي، فإن كان $5$ أو أكثر فقرّب بالزيادة، وإلا فبالنقصان. والحصر: عددان متتاليان يحصران الحاصل.',
-  'جمع وطرح كسرين: وحّد المقامين أولًا، ثم اجمع (أو اطرح) البسطين: ${a|c} + {b|c} = {a + b|c}$.',
-  'ضرب كسرين: ${a|b} × {c|d} = {a × c|b × d}$، ثم اختزل.',
-  'مقارنة كسرين: وحّد المقامين وقارن البسطين.']),
- ('المقطع 2: التناظر المركزي', [
-  'نظير $A$ بالنسبة إلى $O$ هو النقطة $A\'$ التي يكون $O$ منتصف $[AA\']$.',
-  'التناظر المركزي يحافظ على الاستقامية والأطوال والزوايا والمساحات.',
-  'نظير مستقيم هو مستقيم يوازيه. نظير قطعة هو قطعة توازيها وتساويها طولًا.',
-  'الشكل يقبل مركز تناظر إذا كان نظيره بالنسبة إلى هذه النقطة هو الشكل نفسه.']),
- ('المقطع 3: الزوايا', [
-  'متجاورتان: رأس وضلع مشتركان دون تداخل. متتامتان: مجموعهما $90°$. متكاملتان: مجموعهما $180°$.',
-  'الزاويتان المتقابلتان بالرأس متقايستان.'])],
-'3m': [('المقطع 1: الأعداد الناطقة', [
-  'العدد الناطق هو العدد الذي يكتب على الشكل ${a|b}$ مع $b ≠ 0$.',
-  'قاعدة الإشارات: الجداء (أو الحاصل) موجب إذا تشابهت الإشارتان، وسالب إذا اختلفتا.',
-  'جمع وطرح عددين ناطقين: وحّد المقامين ثم اجمع (أو اطرح) البسطين.',
-  'مقلوب ${a|b}$ هو ${b|a}$ بشرط $a ≠ 0$.',
-  'قسمة كسرين: ${a|b} ÷ {c|d} = {a|b} × {d|c}$.',
-  'مقارنة كسرين: وحّد المقامين وقارن البسطين، وانتبه للإشارة السالبة.']),
- ('المقطع 2: الهندسة', [
-  'حالات تقايس مثلثين: ثلاثة أضلاع متقايسة، أو زاويتان وضلع، أو ضلعان وزاوية محصورة بينهما.',
-  'مستقيم المنتصفين: إذا مر مستقيم بمنتصفي ضلعين في مثلث فهو يوازي الضلع الثالث وطول القطعة بينهما نصف طوله.',
-  'عكسها: المستقيم المار بمنتصف ضلع ويوازي ضلعًا آخر يمر بمنتصف الضلع الثالث.',
-  'المستقيمات الخاصة في المثلث: الارتفاعات والمنصفات والمتوسطات والمحاور، وكل ثلاثة منها متلاقية في نقطة.',
-  'تناسبية الأطوال: إذا وازى $(MN)$ الضلع $(BC)$ فإن ${AM|AB} = {AN|AC} = {MN|BC}$.']),
- ('المقطع 3: القوى', [
-  '$10^n$ و $10^{−n}$: $10^{−n} = {1|10^n}$ و $10^a × 10^b = 10^{a + b}$.',
-  'الكتابة العلمية: $a × 10^n$ مع $1 ≤ a < 10$ و $n$ عدد صحيح.'])],
-'4m': [('المقطع 1: الحساب على الأعداد', [
-  'قواسم عدد: اختبر القسمة على الأعداد بالترتيب. العدد الأولي له قاسمان فقط.',
-  'عددان أوليان فيما بينهما إذا كان $PGCD = 1$ (أي قاسمهما المشترك الوحيد هو $1$).',
-  'كسر غير قابل للاختزال: بسطه ومقامه أوليان فيما بينهما. للاختزال اقسم البسط والمقام على $PGCD$.',
-  'خوارزمية إقليدس: اقسم، ثم اقسم المقسوم عليه على الباقي. آخر باقٍ غير معدوم هو $PGCD$.',
-  'الجذور: $√(a × b) = √a × √b$ و $√({a|b}) = {√a|√b}$ و $√a × √a = a$ (مع $a, b ≥ 0$ و $b ≠ 0$ في القسمة).',
-  'تبسيط: $√50 = √(25 × 2) = 5√2$. المقام الناطق: ${a|√b} = {a√b|b}$.',
-  'الكتابة العلمية: $a × 10^n$ مع $1 ≤ a < 10$. وفي النسبة اجمع الأسس أو اطرحها: $10^a × 10^b = 10^{a + b}$.']),
- ('المقطع 2: الهندسة', [
-  'خاصية طالس: إذا وازى $(MN)$ الضلع $(BC)$ (مع $M ∈ (AB)$ و $N ∈ (AC)$) فإن ${AM|AB} = {AN|AC} = {MN|BC}$.',
-  'عكس طالس: إذا كانت النقط $A, M, B$ و $A, N, C$ على الاستقامة نفسها وبنفس الترتيب وكان ${AM|AB} = {AN|AC}$ فإن $(MN) // (BC)$.',
-  'إن لم يكن المستقيمان متوازيين فلا نستعمل طالس المباشر، وإن كانا متوازيين نبرهن بالعكس.',
-  'عكس فيثاغورس: إذا كان $BC² = AB² + AC²$ فالمثلث $ABC$ قائم في $A$.',
-  'النسب المثلثية في مثلث قائم: $cos = {المجاور|الوتر}$ و $sin = {المقابل|الوتر}$ و $tan = {المقابل|المجاور}$.',
-  'العلاقات: $cos² + sin² = 1$ و $tan = {sin|cos}$.']),
- ('المقطع 3: المتطابقات والنشر', [
-  '$(a + b)² = a² + 2ab + b²$ و $(a − b)² = a² − 2ab + b²$.',
-  'النشر المركب: $(a + b)(c + d) = ac + ad + bc + bd$، ثم بسّط.',
-  'عند النشر مسبوقًا بعلامة «−» غيّر إشارة كل حد داخل القوسين.'])]}
+def fr(s):
+    s = re.sub(r'\^\{([^{}|]*)\}', r'<sup>\1</sup>', s); s = re.sub(r'\^(\w)', r'<sup>\1</sup>', s)
+    while re.search(r'\{([^{}|]*)\|([^{}]*)\}', s):
+        s = re.sub(r'\{([^{}|]*)\|([^{}]*)\}', r'<span class="fr"><span>\1</span><span>\2</span></span>', s)
+    return s
 def mk(t):
-    def fr(s):
-        s = re.sub(r'\^\{([^{}|]*)\}', r'<sup>\1</sup>', s); s = re.sub(r'\^(\w)', r'<sup>\1</sup>', s)
-        while re.search(r'\{([^{}|]*)\|([^{}]*)\}', s):
-            s = re.sub(r'\{([^{}|]*)\|([^{}]*)\}', r'<span class="fr"><span>\1</span><span>\2</span></span>', s)
-        return s
     t = html.escape(t, quote=False)
     return re.sub(r'\$([^$]+)\$', lambda m: '<bdi dir="ltr" class="m">' + fr(m.group(1)) + '</bdi>', t)
+def line(t):
+    whole = re.fullmatch(r'\$[^$]+\$', t.strip()) is not None
+    return f'<div class="ln{" c" if whole else ""}">{mk(t)}</div>'
+def block(b):
+    k = b[0]
+    if k == 'r': return f'<div class="rule"><span class="tag">قاعدة</span>{mk(b[1])}</div>'
+    if k == 'w': return f'<div class="warn"><span class="tag">انتبه</span>{mk(b[1])}</div>'
+    if k == 'f': return f'<figure>{getattr(F, b[1])()}<figcaption>{mk(b[2])}</figcaption></figure>'
+    if k == 'v': return f'<pre class="v" dir="ltr">{html.escape(b[1])}</pre>'
+    cls, tag = ('ex', 'مثال') if k == 'e' else ('pr', 'برهان بسيط')
+    head = f'<div class="bh"><span class="tag">{tag}</span>{mk(b[1])}</div>' if b[1] else ''
+    return f'<div class="{cls}">{head}{"".join(line(x) for x in b[2])}</div>' if (head or b[2]) else ''
 CSS = '''body{margin:0;background:#f4f6fa;color:#1d2433;font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.75}
 header{background:linear-gradient(135deg,#0b4f8a,#0f766e);color:#fff;padding:12px 16px;border-bottom:5px solid #facc15;text-align:center}
-header .sc{font-size:.8rem}header h1{margin:3px 0;font-size:1.35rem}main{max-width:780px;margin:0 auto;padding:12px 16px 24px}
-.card{background:#fff;border-radius:12px;border:1px solid #e3e8f0;border-top:5px solid #0b4f8a;padding:8px 14px;margin:0 0 12px}
-.card h2{margin:0 0 4px;font-size:1.1rem;color:#0b4f8a}ul{margin:4px 0;padding-right:20px}li{margin:4px 0}
-.m{font-family:"Cambria Math","DejaVu Serif",serif;font-size:1.05em;white-space:nowrap}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}
-.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr span:last-child{padding:0 3px}
-.pr{display:block;text-align:center;margin:6px 0 12px}.pr a,.pr button{font:inherit;font-weight:800;color:#fff;background:#0b4f8a;border:0;border-radius:10px;padding:7px 14px;text-decoration:none;cursor:pointer;margin:2px}
-@media print{body{background:#fff;font-size:12.5px;line-height:1.55}.pr{display:none}header{border-bottom:2px solid #000;background:#fff;color:#000}.card{border:1px solid #999;border-top:3px solid #000;margin:0 0 7px;padding:4px 10px;break-inside:avoid}li{margin:1px 0}@page{size:A4;margin:10mm}}'''
+header .sc{font-size:.8rem}header h1{margin:3px 0;font-size:1.35rem}main{max-width:820px;margin:0 auto;padding:12px 16px 24px}
+.card{background:#fff;border-radius:12px;border:1px solid #e3e8f0;border-top:5px solid #0b4f8a;padding:10px 14px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:#0b4f8a}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:999px;padding:0 9px;margin-left:6px;color:#fff;vertical-align:middle}
+.rule{background:#eff6ff;border-right:4px solid #1d4ed8;border-radius:8px;padding:6px 10px;margin:8px 0;font-weight:700}.rule .tag{background:#1d4ed8}
+.ex{background:#fffbeb;border-right:4px solid #d97706;border-radius:8px;padding:6px 10px;margin:8px 0}.ex .tag{background:#d97706}
+.pr{background:#f0fdf4;border-right:4px solid #15803d;border-radius:8px;padding:6px 10px;margin:8px 0}.pr .tag{background:#15803d}
+.warn{background:#fef2f2;border-right:4px solid #b91c1c;border-radius:8px;padding:6px 10px;margin:8px 0}.warn .tag{background:#b91c1c}
+.bh{font-weight:700;margin-bottom:2px}.ln{margin:3px 0}.ln.c{text-align:center}
+figure{margin:8px 0;text-align:center}figure svg{max-width:100%;height:auto}figcaption{font-size:.88rem;color:#5b6474}
+pre.v{font-family:"Courier New",monospace;font-size:1.05rem;line-height:1.3;background:#fffbeb;border-radius:8px;padding:6px 14px;margin:0 0 8px;display:table;margin-inline:auto}
+.m{font-family:"Cambria Math","DejaVu Serif","Times New Roman",serif;font-size:1.05em}
+.ln.c .m{white-space:normal}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+sup{font-size:.7em}
+.pr0{text-align:center;margin:6px 0 12px}.pr0 a,.pr0 button{font:inherit;font-weight:800;color:#fff;background:#0b4f8a;border:0;border-radius:10px;padding:7px 14px;text-decoration:none;cursor:pointer;margin:2px;display:inline-block}
+@media print{body{background:#fff;font-size:12px;line-height:1.5}.pr0{display:none}header{border-bottom:2px solid #000;background:#fff;color:#000;padding:4px}
+.card{border:1px solid #999;border-top:3px solid #000;margin:0 0 8px;padding:4px 10px}.rule,.ex,.pr,.warn,figure{break-inside:avoid}figure svg{max-height:130px;width:auto}@page{size:A4;margin:9mm}}'''
 for L, secs in D.items():
-    b = ''.join(f'<section class="card"><h2>{h}</h2><ul>' + ''.join(f'<li>{mk(x)}</li>' for x in items) + '</ul></section>' for h, items in secs)
+    b = ''.join(f'<section class="card"><h2>{h}</h2>' + ''.join(block(x) for x in items) + '</section>' for h, items in secs)
     open(f'{L}/t1/molakhas.html', 'w', encoding='utf-8').write(f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ملخص قواعد الفصل الأول ({LV[L]})</title><meta name="description" content="ورقة ملخص قابلة للطباعة لقواعد الفصل الأول قبل الاختبار.">
-<meta property="og:type" content="website"><meta property="og:title" content="ملخص قواعد الفصل الأول ({LV[L]})"><meta property="og:image" content="https://soufiyousfi.github.io/math/cover.png">
-<style>{CSS}</style></head><body><header><div class="sc">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div><h1>📄 ملخص قواعد الفصل الأول</h1><div>{LV[L]}</div></header>
-<main><div class="pr"><button onclick="window.print()">🖨️ اطبع الملخص</button><a href="muraja3a.html">🧭 مسار المراجعة</a></div>{b}</main></body></html>''')
+<title>ملخص دروس الفصل الأول ({LV[L]})</title><meta name="description" content="ملخص دروس الفصل الأول: القواعد، رسومات، أمثلة محلولة وبراهين بسيطة، قابل للطباعة.">
+<meta property="og:type" content="website"><meta property="og:title" content="ملخص دروس الفصل الأول ({LV[L]})"><meta property="og:image" content="https://soufiyousfi.github.io/math/cover.png">
+<style>{CSS}</style></head><body><header><div class="sc">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div><h1>📄 ملخص دروس الفصل الأول</h1><div>{LV[L]}</div></header>
+<main><div class="pr0"><button onclick="window.print()">🖨️ اطبع الملخص</button><a href="muraja3a.html">🧭 مسار المراجعة</a></div>{b}</main></body></html>''')
