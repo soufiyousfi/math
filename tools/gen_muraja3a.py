@@ -41,6 +41,7 @@ def build(L):
     for i, m in enumerate(ms): days.append(f'اليوم {i+1}: المقطع {m}')
     d = len(ms) + 1
     days.append(f'اليوم {d}: نموذجا اختبار بشروط الامتحان: ساعتان، دون حاسبة، ثم قارن بالحل')
+    body.append('<p style="text-align:center;margin:0 0 12px"><a href="molakhas.html" style="color:#0b4f8a;font-weight:800">📄 ملخص القواعد (للطباعة)</a></p>')
     body.append('<section class="card day"><h2>🧭 خطتك</h2><ul>' + ''.join(f'<li>{x}</li>' for x in days) + '</ul><div class="bar"><i id="pb"></i></div><div class="note">أنجزت: <b id="pt"></b></div></section>')
     for m in ms:
         s = f'<section class="card"><h2>المقطع {m}</h2>'
