@@ -234,6 +234,7 @@
   (function () {
     if (!/^(?:[1-4]m\/t[1-3]\/(?:series|wadjib|ikhtibar|fard|dars|fahm|idmaj|chahada|tahaddi)\/|[1-4]m\/bem\/)/.test(rel)) return;
     if (!window.WeakMap) return;
+    try { if (localStorage.getItem("math-prof") === "1") return; } catch (e) {}   /* the teacher (?prof=1) tests pages with wrong answers: no guard for him */
     var WAIT = 15000, last = new WeakMap(), tip = null, tipT = 0;
     function say(t) {
       if (!tip) {
