@@ -350,19 +350,38 @@
   if (/\/fahm\//.test(rel)) onReady(function () {   /* the hint inside a maths line («.m» is LTR, no wrap) reads RTL and wraps */
     document.head.appendChild(el("style", null, ".m .hint{white-space:normal;direction:rtl;text-align:right;font-family:inherit;font-weight:700;font-size:14px;line-height:1.5;max-width:min(100%,80vw);margin:4px 0}"));
   });
+  /* his STANDING rule for every interactive page: wrong 1 → hint 1, wrong 2 → hint 2, wrong 3 → the answer.
+     The fahm pages show the answer at their 2nd wrong try: on the 2nd wrong try we hold their counter back once and give hint 2. */
   if (/\/fahm\//.test(rel)) document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest && e.target.closest("[data-check]");
     var box = b && document.getElementById(b.getAttribute("data-check"));
     if (!box) return;
+    function ok(v, i) {
+      return String(i.getAttribute("data-a") || "").split("|").some(function (a) {
+        try { if (typeof window.same === "function") return window.same(v, a); } catch (e2) {}
+        return String(v).replace(/\s+/g, "") === String(a).replace(/\s+/g, "");
+      });
+    }
     $$("input.bl", box).forEach(function (i) {
-      if (i.readOnly || i.getAttribute("data-h")) return;
-      /* a number: how it looks (digits, first digit), never the answer itself; anything else: back to the tool card */
+      if (i.readOnly || !i.value.trim()) return;
+      var own = i.getAttribute("data-h") && !i.hasAttribute("data-sxh");
       var ans = String(i.getAttribute("data-a") || "").split("|")[0].trim(), num = /^-?\d+(?:[.,]\d+)?$/.test(ans);
-      var dig = ans.replace(/[^0-9]/g, "").length, dec = /[.,]/.test(ans);
-      var h = num && dig >= 2 ? "الجواب عدد " + (dec ? "عشري " : "") + "يبدأ بالرقم " + ans.replace(/^-/, "").charAt(0) + (dec ? "" : (dig === 2 ? " ومكتوب برقمين" : " ومكتوب بـ " + dig + (dig > 10 ? " رقما" : " أرقام"))) + ". أعد الحساب في كراسك خطوة خطوة." :
-        "اقرأ «السبب» واستعمل الخاصية في «② الأداة»، ثم أعد الحساب خطوة خطوة.";
-      i.setAttribute("data-h", h);
+      var digs = ans.replace(/[^0-9]/g, ""), dig = digs.length, dec = /[.,]/.test(ans);
+      var tr = i.closest("tr"), why = tr && $$("td[data-h],td:last-child", tr).filter(function (td) { return !td.contains(i); })[0];
+      var reason = why ? why.textContent.replace(/\s+/g, " ").trim() : "";
+      if (!+i.dataset.n && !own) {   /* hint 1: what the number looks like (never the answer) */
+        i.setAttribute("data-sxh", "1");
+        i.setAttribute("data-h", num && dig >= 2 ? "الجواب عدد " + (dec ? "عشري " : "") + "يبدأ بالرقم " + digs.charAt(0) +
+          (dec ? "" : (dig === 2 ? " ومكتوب برقمين" : " ومكتوب بـ " + dig + (dig > 10 ? " رقما" : " أرقام"))) + ". أعد الحساب في كراسك خطوة خطوة." :
+          "اقرأ «السبب» واستعمل الخاصية في «② الأداة»، ثم أعد الحساب خطوة خطوة.");
+      } else if (+i.dataset.n === 1 && !i.dataset.sx2 && !ok(i.value, i)) {   /* 2nd wrong try: hint 2, the answer waits for the 3rd */
+        i.dataset.sx2 = "1"; i.dataset.n = "0";
+        var old = i.parentNode.querySelector('.hint[data-for="' + i.id + '"]'); if (old) old.remove();
+        i.setAttribute("data-h", "تلميح 2: " + (num && dig >= 3 && !dec ? "الجواب يبدأ بـ " + digs.charAt(0) + " وينتهي بـ " + digs.charAt(dig - 1) + ". " : "") +
+          (reason && reason.length < 140 ? "طبّق: " + reason + " " : "ارجع إلى المثال المحلول في «② الأداة». ") + "محاولة أخيرة قبل ظهور الجواب.");
+      }
     });
+    setTimeout(function () { var fb = box.querySelector(".fb"); if (fb && /بعد محاولتين/.test(fb.textContent)) fb.textContent = fb.textContent.replace("بعد محاولتين", "بعد 3 محاولات"); }, 0);
   }, true);
 
   /* ---------- 0. new version of the site («🔄 تتوفر تمارين جديدة من الأستاذ») ----------
