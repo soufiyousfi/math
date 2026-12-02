@@ -224,6 +224,57 @@
     });
     load();
   })();
+  /* ---------- 0g. no blind tapping on «تحقق» (2026-12-02 his «يوجد تلاميذ يضغطون فقط على تحقق بطريقة عشوائية كيف الحل») ----------
+     The 3rd wrong try shows the model answer, so some pupils tap «تحقق» 3 times to see it. On exercise pages (not games):
+       • an EMPTY answer box is not a try («✍️ اكتب إجابتك أولا»);
+       • the SAME answer as the previous try on that question is not a try;
+       • after a try, the next one on the same question waits 15 s («⏳ اقرأ التلميح…»).
+     So the model answer comes only after 3 real, different tries (at least 30 s). Works on every engine without changing it:
+     a capture listener stops the click before the page sees it. The page's own replays set window.__sxNoGuard. */
+  (function () {
+    if (!/^(?:[1-4]m\/t[1-3]\/(?:series|wadjib|ikhtibar|fard|dars|fahm|idmaj|chahada|tahaddi)\/|[1-4]m\/bem\/)/.test(rel)) return;
+    if (!window.WeakMap) return;
+    try { if (localStorage.getItem("math-prof") === "1") return; } catch (e) {}   /* the teacher (?prof=1) tests pages with wrong answers: no guard for him */
+    var WAIT = 15000, last = new WeakMap(), tip = null, tipT = 0;
+    function say(t) {
+      if (!tip) {
+        tip = document.createElement("div");
+        tip.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:5000;max-width:min(92vw,440px);direction:rtl;text-align:center;" +
+          "background:#0f172a;color:#fff;font:inherit;font-weight:800;font-size:.98rem;line-height:1.5;padding:10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;transition:opacity .25s;opacity:0";
+        document.body.appendChild(tip);
+      }
+      tip.textContent = t; tip.style.opacity = "1";
+      clearTimeout(tipT); tipT = setTimeout(function () { tip.style.opacity = "0"; }, 2600);
+    }
+    function box(b) {
+      var id = (b.id || "").replace(/^btn-/, "");
+      return (id && document.getElementById("qbox-" + id)) ||
+        b.closest(".q-box,.qbox,.q-block,.question,.q,[data-qid],[data-id],fieldset,.card,section") || b.parentElement;
+    }
+    function fields(bx, b) {
+      var id = (b.id || "").replace(/^btn-/, ""), own = id && document.getElementById("in-" + id);
+      if (own) return [own];
+      return Array.prototype.slice.call(bx.querySelectorAll("input,select,textarea")).filter(function (i) {
+        return !i.disabled && !/^(button|submit|checkbox|radio|range|file|color)$/i.test(i.type || "") && !(i.closest && i.closest(".sx-pad,.sx-calc,.sx-1bar"));
+      });
+    }
+    document.addEventListener("click", function (e) {
+      if (window.__sxNoGuard) return;
+      var b = e.target && e.target.closest && e.target.closest("button,input[type=button],input[type=submit]");
+      if (!b || b.disabled || !/تحق/.test(b.textContent || b.value || "")) return;
+      if (b.closest(".sx-1bar,.px-1bar,.sx-pad,.sx-calc,.sx-wrap")) return;   /* the floating bar: guarded when it presses the page's button */
+      var bx = box(b); if (!bx) return;
+      var F = fields(bx, b), radios = bx.querySelectorAll("input[type=radio]:checked,input[type=checkbox]:checked");
+      var val = F.map(function (i) { return String(i.value || "").replace(/\s+/g, ""); }).join("|") + "#" + Array.prototype.map.call(radios, function (r) { return r.value; }).join("|");
+      var stop = function (msg) { e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); say(msg); };
+      if (F.length && !radios.length && F.every(function (i) { return !String(i.value || "").trim(); })) return stop("✍️ اكتب إجابتك أولا، ثم اضغط «تحقق».");
+      var L = last.get(bx);
+      if (L && L.v === val) return stop("🔁 هذه نفس إجابتك السابقة. غيّرها ثم تحقّق.");
+      if (L && Date.now() - L.t < WAIT) return stop("⏳ اقرأ التلميح جيدا وفكّر… يمكنك المحاولة بعد " + Math.ceil((WAIT - (Date.now() - L.t)) / 1000) + " ثانية.");
+      last.set(bx, { v: val, t: Date.now() });
+    }, true);
+  })();
+
   /* ---------- 0. new version of the site («🔄 تتوفر تمارين جديدة من الأستاذ») ----------
      Each deployed page carries the version it was built with (data-v, added by build_index.py).
      When the app comes back to the screen, or the connection returns, version.json is read:
@@ -1972,7 +2023,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
     }, true);
     function replay() {
       var L = getLog(), snd, fly = window.flyStars;
-      replaying = true;
+      replaying = true; window.__sxNoGuard = 1;   /* the page replays saved answers: not the pupil's taps */
       try { snd = soundEnabled; soundEnabled = false; } catch (e) {}
       window.flyStars = function () {};
       allQ.forEach(function (q) {
@@ -1989,7 +2040,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       window.flyStars = fly;
       try { soundEnabled = snd; } catch (e) {}
       $$(".shake").forEach(function (x) { x.classList.remove("shake"); });
-      replaying = false;
+      replaying = false; window.__sxNoGuard = 0;
       /* 2026-11-22 his report (screenshot): back from the home page to a finished sheet → the replay finished every question and
          the page's own code opened the final window by itself. A replay never opens it: the bar keeps «🏁 النتيجة النهائية». */
       var fmR = $("#finalModal"), stopAt = Date.now() + 1500;
@@ -2207,7 +2258,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       document.body.classList.remove("sx-exam");
       var used = Math.min(st.dur * 60000, Math.max(0, Date.now() - st.start));
       store("math-time:" + rel, JSON.stringify({ ms: used, exam: st.dur, t: Date.now() }));
-      exDel();
+      exDel(); window.__sxNoGuard = 1;   /* handing in the exam locks the open questions itself */
       var snd, fly = window.flyStars;
       try { snd = soundEnabled; soundEnabled = false; } catch (e) {}
       window.flyStars = function () {};
@@ -2219,7 +2270,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         var box = document.getElementById("qbox-" + q.qId);
         $$(".sx-choice", box).forEach(function (cb) { cb.classList.remove("sel"); if (cb.__v === v) cb.__mark(); });
       });
-      window.flyStars = fly;
+      window.flyStars = fly; window.__sxNoGuard = 0;
       try { soundEnabled = snd; } catch (e) {}
       $$(".shake").forEach(function (x) { x.classList.remove("shake"); });
       paint(); save(); genButtons();
