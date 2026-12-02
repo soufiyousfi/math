@@ -108,11 +108,12 @@ function q_(p) {
   var page = String(p.p || "").slice(0, 150), uid = String(p.u || "");
   if (!/^[A-Za-z0-9_\-\/\.]+$/.test(page) || !/^[a-z0-9]{12}$/.test(uid)) return { ok: false };
   var num = function (v, lo, hi) { v = Number(v); return isFinite(v) && v >= lo && v <= hi ? Math.round(v * 100) / 100 : -1; };
-  var row = [new Date(), page, uid, num(p.c, 0, 500), num(p.r, -1, 500), num(p.m, -1, 1000), num(p.n, -1, 1000), num(p.s, 0, 7200), p.f === "1" ? 1 : 0];
+  var row = [new Date(), page, uid, num(p.c, 0, 500), num(p.r, -1, 500), num(p.m, -1, 1000), num(p.n, -1, 1000), num(p.s, 0, 7200), p.f === "1" ? 1 : 0, num(p.g, 0, 500)];   /* g = «تحقق» taps refused (empty / same answer / too fast) */
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName("الأسئلة"), lock = LockService.getScriptLock();
   if (!lock.tryLock(8000)) return { ok: false };
   try {
-    if (!sh) { sh = ss.insertSheet("الأسئلة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "مرات التحقق", "إجابات صحيحة", "العلامة", "من", "الثواني", "أنهى"]); }
+    if (!sh) { sh = ss.insertSheet("الأسئلة"); sh.appendRow(["التاريخ", "الصفحة", "الجهاز", "مرات التحقق", "إجابات صحيحة", "العلامة", "من", "الثواني", "أنهى", "ضغطات مرفوضة"]); }
+    else if (sh.getLastColumn() < 10) sh.getRange(1, 10).setValue("ضغطات مرفوضة");
     sh.appendRow(row);
   } finally { lock.releaseLock(); }
   return { ok: true };
@@ -130,8 +131,8 @@ function diag_(now) {
   });
   var pg = {};
   Object.keys(last).forEach(function (k) {
-    var r = last[k], o = pg[r[1]] || (pg[r[1]] = { n: 0, no: 0, c: 0, ok: 0, s: 0 });
-    o.n++; o.s += Number(r[7]) || 0;
+    var r = last[k], o = pg[r[1]] || (pg[r[1]] = { n: 0, no: 0, c: 0, ok: 0, s: 0, g: 0 });
+    o.n++; o.s += Number(r[7]) || 0; o.g += Math.max(0, Number(r[9]) || 0);
     var c = Number(r[3]) || 0, ok = Number(r[4]);
     if (!c) o.no++;
     else if (ok >= 0) { o.c += c; o.ok += Math.min(ok, c); }
@@ -141,7 +142,7 @@ function diag_(now) {
     var o = pg[p]; if (o.n < 3) return;
     var no = Math.round(100 * o.no / o.n), ok = o.c ? Math.round(100 * o.ok / o.c) : 0;
     var k = no >= 60 ? "u" : !o.c ? "x" : ok < 35 ? "h" : "g";   /* x = answers not measurable (no «7 / 20» mark on the page) */
-    out.push({ p: p, n: o.n, no: no, ok: ok, min: Math.round(o.s / 60 / o.n * 10) / 10, k: k });
+    out.push({ p: p, n: o.n, no: no, ok: ok, min: Math.round(o.s / 60 / o.n * 10) / 10, k: k, g: Math.round(o.g / o.n * 10) / 10 });   /* g = refused taps per visit (⚡ blind tapping) */
   });
   var rank = { u: 0, h: 1, g: 2, x: 3 };
   out.sort(function (a, b) { return rank[a.k] - rank[b.k] || b.n - a.n; });
