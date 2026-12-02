@@ -26,6 +26,18 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 30px}
 .row a{flex:1;color:var(--ink);text-decoration:none;font-weight:700}.row.done a{color:#7a8496;text-decoration:line-through}
 .bar{height:12px;background:#e8edf4;border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:#16a34a;width:0}
 .note{font-size:.88rem;color:var(--mut);margin:6px 0 0}ul{margin:6px 0;padding-right:20px}li{margin:2px 0}
+.go{display:inline-block;font:inherit;font-weight:900;color:#fff;background:#d97706;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;font-size:1.05rem}
+.opt{display:block;padding:6px 0;font-weight:700}.opt input{width:20px;height:20px;vertical-align:middle;margin-left:6px;accent-color:#d97706}
+#chs{padding-right:26px}#chs label{display:block;font-weight:400}
+#gv{position:fixed;inset:0;background:#fff;z-index:50;display:none;flex-direction:column}
+#gv .gt{background:#0b4f8a;color:#fff;padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:.9rem}
+#gv .gt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gv .gt a,#gv .gt button{color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:8px;padding:3px 9px;font:inherit;text-decoration:none;cursor:pointer}
+#gv .gp{height:6px;background:#e8edf4}#gv .gp i{display:block;height:100%;background:#facc15;width:0}
+#gv iframe{flex:1;border:0;width:100%}
+#gv .gb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;background:#f4f6fa;border-top:1px solid #e3e8f0}
+#gv .gb button{font:inherit;font-weight:800;font-size:.9rem;border:0;border-radius:10px;padding:9px 2px;cursor:pointer;color:#fff}
+.b1{background:#16a34a}.b2{background:#64748b}.b3{background:#0b4f8a}.b4{background:#b45309}
+#gend{flex:1;overflow:auto;padding:20px;text-align:center;display:none}
 '''
 JS = '''(function(){var K='muraja3a_%(L)s',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 var cs=[].slice.call(document.querySelectorAll('input[data-k]'));
@@ -40,7 +52,32 @@ var D=[];for(var i=0;i<n;i++)D.push([]);if(n>=T.length){var X=T.slice(0,-1);whil
 else{for(var i=0;i<T.length;i++)D[Math.floor(i*n/T.length)].push(T[i])}
 pl.innerHTML=D.map(function(d,i){var x=new Date(t.getTime()+i*864e5);return '<li><b>'+(i===n-1?'اليوم الأخير':'اليوم '+(i+1))+' ('+x.getDate()+'/'+(x.getMonth()+1)+')</b>: '+d.join('، ثم ')+'</li>'}).join('')}
 try{ed.value=localStorage.getItem(K+'_d')||''}catch(e){}ed.addEventListener('change',plan);plan();
-cs.forEach(function(c){c.addEventListener('change',function(){s[c.dataset.k]=c.checked?1:0;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}draw()})});draw()})();'''
+cs.forEach(function(c){c.addEventListener('change',function(){s[c.dataset.k]=c.checked?1:0;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}draw()})});draw();
+var G=null,gv=document.getElementById('gv'),fr=document.getElementById('gf'),GK=K+'_g';
+function sv(){try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}}
+try{G=JSON.parse(localStorage.getItem(GK)||'null')}catch(e){}
+var bs=document.getElementById('gs');if(G&&G.i<G.q.length){bs.textContent='▶️ أكمل من حيث توقفت ('+(G.i+1)+' من '+G.q.length+')';document.getElementById('gr').hidden=false}
+function pick(){var auto=document.querySelector('input[name=gm]:checked').value==='a',q=[];
+ STEPS.forEach(function(x){if(auto){if(x.ty!=='x'||x.k==='x0')q.push(x.k)}else{var c=document.querySelector('#chs input[value="'+x.g+'"]');if(c&&c.checked)q.push(x.k)}});return q}
+function byK(k){for(var i=0;i<STEPS.length;i++)if(STEPS[i].k===k)return STEPS[i]}
+function show(){var n=G.q.length;document.getElementById('gpi').style.width=(100*G.i/n)+'%%';
+ if(G.i>=n){fr.style.display='none';document.getElementById('gbar').style.display='none';var e=document.getElementById('gend');e.style.display='block';
+  e.innerHTML='<h2>🎉 أنهيت خطتك!</h2><p>فهمت: <b>'+G.ok+'</b> · أعدت: <b>'+G.re+'</b> · مررت دون فهم: <b>'+G.nx+'</b></p><p>عُد إلى الخطوات التي مررت بها دون فهم، ثم حلّ نموذج اختبار في ساعتين.</p><button class="go" id="gclose">العودة إلى المسار</button>';
+  document.getElementById('gtt').textContent='النهاية';document.getElementById('gclose').onclick=close;return}
+ var x=byK(G.q[G.i]);document.getElementById('gtt').textContent=(G.i+1)+'/'+n+' · '+x.l+': '+x.t;document.getElementById('gopen').href=x.u;
+ fr.style.display='block';document.getElementById('gbar').style.display='grid';document.getElementById('gend').style.display='none';
+ if(fr.getAttribute('src')!==x.u)fr.setAttribute('src',x.u);sv()}
+function open_(fresh){if(fresh||!G||G.i>=G.q.length){var q=pick();if(!q.length){alert0();return}G={q:q,i:0,ok:0,re:0,nx:0,sk:{}}}gv.style.display='flex';document.body.style.overflow='hidden';show()}
+function alert0(){document.getElementById('gmsg').textContent='اختر مقطعًا واحدًا على الأقل.'}
+function close(){gv.style.display='none';document.body.style.overflow='';fr.removeAttribute('src');sv();location.reload()}
+bs.onclick=function(){open_(false)};document.getElementById('gr').onclick=function(){open_(true)};
+document.getElementById('gx').onclick=close;
+document.getElementById('g1').onclick=function(){var k=G.q[G.i];s[k]=1;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}G.ok++;G.i++;show()};
+document.getElementById('g2').onclick=function(){G.re++;fr.removeAttribute('src');setTimeout(function(){fr.setAttribute('src',byK(G.q[G.i]).u)},30)};
+document.getElementById('g3').onclick=function(){G.nx++;G.i++;show()};
+document.getElementById('g4').onclick=function(){var k=G.q[G.i];if(!G.sk[k]){G.sk[k]=1;G.q.splice(G.i,1);G.q.push(k)}else{G.i++}show()};
+[].forEach.call(document.querySelectorAll('input[name=gm]'),function(r){r.onchange=function(){document.getElementById('chs').hidden=r.value==='a'||!r.checked}});
+})();'''
 def row(k, url, t, pre=''): return f'<label class="row"><input type="checkbox" data-k="{k}"><a href="{url}">{pre}{t}</a></label>'
 def build(L):
     it, fh = listing(L, 'dars', 'itqan'), listing(L, 'dars', 'itqan') and listing(L, 'fahm', 'fahm')
@@ -57,6 +94,21 @@ def build(L):
     plan = ('<section class="card day"><h2>🧭 خطتي حسب تاريخ اختباري</h2>'
       '<label style="display:block;font-weight:700">تاريخ اختبار الرياضيات: <input type="date" id="ed" style="font:inherit;padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px"></label>'
       '<ul id="pl"></ul><div class="bar"><i id="pb"></i></div><div class="note">أنجزت: <b id="pt"></b></div></section>')
+    steps = []
+    for m in ms:
+        steps += [dict(k=f'f{m}{j}', u=u, t=t, l='افهم', ty='f', g=m) for j, (u, t) in enumerate(fh.get(m, []))]
+        steps += [dict(k=f'i{m}{j}', u=u, t=t, l='أُتقن', ty='i', g=m) for j, (u, t) in enumerate(it.get(m, []))]
+    steps += [dict(k=f'x{j}', u=f'ikhtibar/{f}', t=f'النموذج {j+1}', l='اختبار', ty='x', g='x') for j, f in enumerate(ex)]
+    chs = ''.join(f'<label><input type="checkbox" value="{m}" checked> المقطع {m}</label>' for m in ms) + '<label><input type="checkbox" value="x"> نماذج الاختبار</label>'
+    guided = ('<section class="card day"><h2>🚀 المراجعة الموجَّهة</h2>'
+      '<p class="note" style="margin:0 0 6px">نرتّب لك العمل خطوة بخطوة: تقرأ الدرس وتحلّ بزر «تحقق»، ثم تختار أسفل الشاشة:<br>'
+      '<b>✅ فهمت</b>: أُسجّل الخطوة وأنتقل · <b>🔁 أعد</b>: أعيد الخطوة نفسها · <b>⬅️ الموالي</b>: أنتقل دون تسجيل · <b>⏭️ تخطي</b>: أؤجلها إلى آخر الخطة.</p>'
+      '<label class="opt"><input type="radio" name="gm" value="a" checked>خطة تلقائية: كل المقاطع بالترتيب (افهم دروسي ثم أُتقن)، ثم نموذج اختبار</label>'
+      '<label class="opt"><input type="radio" name="gm" value="c">أختار بنفسي</label>'
+      f'<div id="chs" hidden>{chs}</div>'
+      '<p style="margin:8px 0 0"><button class="go" id="gs">▶️ ابدأ</button> <button class="go" id="gr" hidden style="background:#64748b;font-size:.9rem">خطة جديدة</button></p><p class="note" id="gmsg"></p></section>')
+    body.append(guided)
+    body.append(f'<script>var STEPS={json.dumps(steps, ensure_ascii=False)};</script>')
     body.append(how); body.append(plan)
     body.append(f'<script>var SEQS={seqs};</script>')
     for m in ms:
@@ -72,6 +124,6 @@ def build(L):
 <title>مسار مراجعة الاختبار ({LV[L]})</title><meta name="description" content="خطة مراجعة لاختبار الفصل الأول: دروس أُتقن وافهم دروسي ونماذج الاختبار، مع علامات إنجاز.">
 <meta property="og:type" content="website"><meta property="og:title" content="مسار مراجعة الاختبار ({LV[L]})"><meta property="og:image" content="https://soufiyousfi.github.io/math/cover.png">
 <style>{CSS}</style></head><body><header><div class="sc">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div><h1>🧭 مسار مراجعة الاختبار</h1><p>{LV[L]} · اختبار الفصل الأول</p></header>
-<main>{''.join(body)}</main><script>{JS % {'L': L}}</script></body></html>'''
+<main>{''.join(body)}</main><div id="gv"><div class="gt"><b id="gtt"></b><a id="gopen" target="_blank" rel="noopener">↗</a><button id="gx">✕ خروج</button></div><div class="gp"><i id="gpi"></i></div><iframe id="gf" title="خطوة المراجعة"></iframe><div id="gend"></div><div class="gb" id="gbar"><button class="b1" id="g1">✅ فهمت</button><button class="b2" id="g2">🔁 أعد</button><button class="b3" id="g3">⬅️ الموالي</button><button class="b4" id="g4">⏭️ تخطي</button></div></div><script>{JS % {'L': L}}</script></body></html>'''
     open(f'{L}/t1/muraja3a.html', 'w', encoding='utf-8').write(page)
 for L in LV: build(L)
