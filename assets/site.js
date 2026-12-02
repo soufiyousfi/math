@@ -143,6 +143,17 @@
       }
     }
     var itemsEl = document.getElementById("items");
+    /* 📝 «خانة الفرض» (2026-12-02): the index asks the script which levels have a فرض coming (cached 20 min on the device) */
+    if (itemsEl) (function () {
+      var c = null; try { c = JSON.parse(localStorage.getItem("math-fard") || "null"); } catch (e) {}
+      if (c && Date.now() - c.t < 20 * 6e4 && !prof) return;
+      fetch(STATS_URL + "?a=cfg", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.fard) return;
+        var old = c ? JSON.stringify(c.f) : "";
+        try { localStorage.setItem("math-fard", JSON.stringify({ t: Date.now(), f: d.fard })); } catch (e) {}
+        if (JSON.stringify(d.fard) !== old) document.dispatchEvent(new Event("sx-fard"));
+      }).catch(function () {});
+    })();
     if (!prof || !itemsEl) return;
     var titles = {};
     try { JSON.parse(itemsEl.textContent).forEach(function (it) { titles[it.url] = it.title; }); } catch (e) {}
@@ -163,7 +174,38 @@
     var box = document.createElement("div");
     box.className = "sx-stats";
     box.innerHTML = '<h4><span>👁️ زيارات المنصة (لك وحدك)</span><button type="button" data-x="1" aria-label="إخفاء">✕</button></h4><div class="b">…</div>' +
-      '<div class="row"><button type="button" data-copy="1">🔗 نسخ رابط الموقع</button><button type="button" data-r="1">🔄 تحديث</button></div>';
+      '<div class="row"><button type="button" data-copy="1">🔗 نسخ رابط الموقع</button><button type="button" data-r="1">🔄 تحديث</button></div>' +
+      '<div class="fd"><div style="margin:12px 0 6px;color:#fbbf24;font-weight:800">📝 خانة الفرض في الرئيسية</div>' +
+      '<div class="pinr" style="margin-bottom:6px"><input type="password" inputmode="numeric" class="pin" placeholder="رمز الأستاذ (4 أرقام أو أكثر)" style="font:inherit;width:100%;padding:6px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff"><small style="color:#94a3b8">أول رمز تكتبه يصبح رمزك، احفظه.</small></div>' +
+      ["1m", "2m", "3m", "4m"].map(function (l, i) {
+        return '<div class="fr" data-l="' + l + '" style="display:flex;gap:6px;align-items:center;margin:4px 0"><b style="width:28px">' + (i + 1) + 'م</b>' +
+          '<input type="date" style="flex:1;font:inherit;padding:4px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;color-scheme:dark">' +
+          '<button type="button" data-on="1">✅ إظهار</button><button type="button" data-off="1">✕</button></div>';
+      }).join("") + '<div class="fmsg" style="min-height:1.3em;color:#94a3b8;font-size:.8rem"></div></div>';
+    (function () {
+      var fd = box.querySelector(".fd"), msg = fd.querySelector(".fmsg"), pinI = fd.querySelector(".pin");
+      try { var sp = localStorage.getItem("math-prof-pin"); if (sp) { pinI.value = sp; fd.querySelector(".pinr").style.display = "none"; } } catch (e) {}
+      function show(f) {
+        Array.prototype.forEach.call(fd.querySelectorAll(".fr"), function (r) { var d = (f || {})[r.getAttribute("data-l")]; r.querySelector("input").value = d || ""; r.querySelector("b").style.color = d ? "#4ade80" : ""; });
+      }
+      try { show((JSON.parse(localStorage.getItem("math-fard") || "null") || {}).f); } catch (e) {}
+      document.addEventListener("sx-fard", function () { try { show(JSON.parse(localStorage.getItem("math-fard")).f); } catch (e) {} });
+      fd.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        var r = b.closest(".fr"); if (!r) return;
+        var lv = r.getAttribute("data-l"), d = b.hasAttribute("data-off") ? "" : r.querySelector("input").value;
+        if (b.hasAttribute("data-on") && !d) { msg.textContent = "اختر تاريخ الفرض أولا."; return; }
+        var pin = pinI.value.trim(); if (pin.length < 4) { fd.querySelector(".pinr").style.display = ""; msg.textContent = "اكتب رمز الأستاذ أولا."; return; }
+        msg.textContent = "…";
+        fetch(STATS_URL + "?a=setfard&k=" + encodeURIComponent(pin) + "&l=" + lv + "&d=" + d, { cache: "no-store" }).then(function (x) { return x.json(); }).then(function (res) {
+          if (!res.ok) { msg.textContent = res.err === "pin" ? "❌ الرمز غير صحيح." : "❌ لم يُحفظ. هل حدّثت السكريبت؟"; return; }
+          try { localStorage.setItem("math-prof-pin", pin); localStorage.setItem("math-fard", JSON.stringify({ t: Date.now(), f: res.fard })); } catch (e2) {}
+          fd.querySelector(".pinr").style.display = "none";
+          show(res.fard); document.dispatchEvent(new Event("sx-fard"));
+          msg.textContent = d ? "✅ تظهر خانة الفرض لتلاميذ " + lv.charAt(0) + "م حتى يوم الفرض (خلال دقائق)." : "✅ أُخفيت خانة الفرض لتلاميذ " + lv.charAt(0) + "م.";
+        }).catch(function () { msg.textContent = "❌ لا اتصال بالإنترنت، أو السكريبت لم يُحدَّث."; });
+      });
+    })();
     var wrap = document.createElement("div");
     wrap.className = "sx-wrap"; wrap.appendChild(box);
     document.body.appendChild(wrap);

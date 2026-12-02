@@ -14,8 +14,36 @@ function doGet(e) {
   if (p.a === "q") return json_(q_(p));
   if (p.a === "on") return json_(online_(p.p, p.u));
   if (p.a === "t") return json_(time_(p.p, p.u, p.s));
+  if (p.a === "cfg") return json_(cfg_());
+  if (p.a === "setfard") return json_(setfard_(p));
   if (p.a === "stats") { var st = stats_(); st.online = onlineNow_(); return json_(st); }
   return json_({ ok: true });
+}
+
+/* 2026-12-02 «خانة الفرض» on the home page, switched on/off by the teacher from his phone (👁️ card).
+   Kept in Script Properties (not in the sheet). The FIRST code he types becomes the teacher code (only its hash is kept);
+   later changes need the same code, so pupils cannot change it. fard = {"4m": "2026-12-20", …} (date of the فرض) */
+function cfg_() {
+  var c = CacheService.getScriptCache(), v = c.get("cfg");
+  if (!v) { v = PropertiesService.getScriptProperties().getProperty("fard") || "{}"; c.put("cfg", v, 300); }
+  return { ok: true, fard: JSON.parse(v) };
+}
+function setfard_(p) {
+  var pin = String(p.k || ""), lv = String(p.l || ""), d = String(p.d || "");
+  if (pin.length < 4 || !/^[1-4]m$/.test(lv) || (d && !/^\d{4}-\d{2}-\d{2}$/.test(d))) return { ok: false, err: "bad" };
+  var h = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, pin + "|math-prof"));
+  var pr = PropertiesService.getScriptProperties(), lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false, err: "busy" };
+  try {
+    var old = pr.getProperty("pin");
+    if (!old) pr.setProperty("pin", h); else if (old !== h) return { ok: false, err: "pin" };
+    var f = JSON.parse(pr.getProperty("fard") || "{}"), g = {};
+    Object.keys(f).forEach(function (k) { if (k !== lv) g[k] = f[k]; });
+    if (d) g[lv] = d;
+    pr.setProperty("fard", JSON.stringify(g));
+    CacheService.getScriptCache().remove("cfg");
+    return { ok: true, fard: g };
+  } finally { lock.releaseLock(); }
 }
 
 function sheet_() {
