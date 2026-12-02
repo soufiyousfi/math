@@ -135,10 +135,10 @@
           var m = qmark();
           if (!qc && !m) return;                              /* not an activity page */
           if (qtot < 15 && !qc) return;                        /* opened and closed at once: already in the visits */
-          var key = qc + "|" + qr + "|" + qf + "|" + (window.__sxGuarded || 0) + "|" + (m ? m.join("/") : "") + "|" + qtot;
+          var key = qc + "|" + qr + "|" + qf + "|" + (m ? m.join("/") : "") + "|" + qtot;
           if (key === qlast) return; qlast = key;
           fetch(STATS_URL + "?a=q&p=" + encodeURIComponent(page) + "&u=" + uid + "&c=" + qc + "&r=" + (qa ? qr : -1) +
-            "&m=" + (m ? m[0] : -1) + "&n=" + (m ? m[1] : -1) + "&s=" + Math.min(qtot, 7200) + "&f=" + qf + "&g=" + (window.__sxGuarded || 0), { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+            "&m=" + (m ? m[0] : -1) + "&n=" + (m ? m[1] : -1) + "&s=" + Math.min(qtot, 7200) + "&f=" + qf, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
         };
       }
     }
@@ -207,7 +207,6 @@
             Object.keys(d.certs.types).sort(function (a, b) { return d.certs.types[b] - d.certs.types[a]; }).slice(0, 6).map(function (t) { return esc(t) + " " + d.certs.types[t]; }).join(" · ") + '</small></div>' : "") +
           (d.diag && d.diag.length ? '<div style="margin:2px 0 4px;color:#94a3b8">🔎 تشخيص الصفحات (7 أيام، 3 زيارات أو أكثر):</div><ol>' + d.diag.map(function (g) {
             var lab = g.k === "u" ? "🌫️ غير واضحة؟ " + g.no + "% خرجوا قبل أيّ تحقّق" : g.k === "h" ? "🧗 صعبة؟ " + g.ok + "% فقط من المحاولات صحيحة" : g.k === "x" ? "ℹ️ يعملون فيها، والصحة لا تُقاس في هذه الصفحة" : "✅ جيّدة: " + g.ok + "% صحيحة";
-            if (g.g >= 2) lab += " · ⚡ ضغط عشوائي: " + g.g + " ضغطة مرفوضة لكل زيارة";
             return "<li>" + esc(titles[g.p] || (g.p === "/" ? "☀️ سؤال اليوم (الصفحة الرئيسية)" : g.p)) + "<br><small>" + lab + " · " + g.n + " زيارة · " + g.min + " د</small></li>";
           }).join("") + "</ol>" : "") +
           (pages.length ? '<div style="margin-bottom:4px;color:#94a3b8">الأكثر زيارة هذا الأسبوع:</div><ol>' + pages.map(function (p) {
@@ -266,7 +265,7 @@
       var bx = box(b); if (!bx) return;
       var F = fields(bx, b), radios = bx.querySelectorAll("input[type=radio]:checked,input[type=checkbox]:checked");
       var val = F.map(function (i) { return String(i.value || "").replace(/\s+/g, ""); }).join("|") + "#" + Array.prototype.map.call(radios, function (r) { return r.value; }).join("|");
-      var stop = function (msg) { e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); say(msg); window.__sxGuarded = (window.__sxGuarded || 0) + 1; };
+      var stop = function (msg) { e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); say(msg); };
       if (F.length && !radios.length && F.every(function (i) { return !String(i.value || "").trim(); })) return stop("✍️ اكتب إجابتك أولا، ثم اضغط «تحقق».");
       var L = last.get(bx);
       if (L && L.v === val) return stop("🔁 هذه نفس إجابتك السابقة. غيّرها ثم تحقّق.");
