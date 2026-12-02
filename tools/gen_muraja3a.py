@@ -57,26 +57,28 @@ var G=null,gv=document.getElementById('gv'),fr=document.getElementById('gf'),GK=
 function sv(){try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}}
 try{G=JSON.parse(localStorage.getItem(GK)||'null')}catch(e){}
 var bs=document.getElementById('gs');if(G&&G.i<G.q.length){bs.textContent='▶️ أكمل من حيث توقفت ('+(G.i+1)+' من '+G.q.length+')';document.getElementById('gr').hidden=false}
-function pick(){var auto=document.querySelector('input[name=gm]:checked').value==='a',q=[];
- STEPS.forEach(function(x){if(auto){if(x.ty!=='x'||x.k==='x0')q.push(x.k)}else{var c=document.querySelector('#chs input[value="'+x.g+'"]');if(c&&c.checked)q.push(x.k)}});return q}
+function pick(){var mode=document.querySelector('input[name=gm]:checked').value,auto=mode==='a',q=[];
+ var M={},T={};[].forEach.call(document.querySelectorAll('#chs input[name=cm]'),function(c){M[c.value]=c.checked});[].forEach.call(document.querySelectorAll('#chs input[name=ct]'),function(c){T[c.value]=c.checked});
+ STEPS.forEach(function(x){if(mode==='l'){if(x.lt)q.push(x.k)}else if(auto){if(x.ty!=='x'||x.k==='x0')q.push(x.k)}else if(T[x.ty]&&(x.g==='z'||M[x.g]))q.push(x.k)});return q}
 function byK(k){for(var i=0;i<STEPS.length;i++)if(STEPS[i].k===k)return STEPS[i]}
 function show(){var n=G.q.length;document.getElementById('gpi').style.width=(100*G.i/n)+'%%';
  if(G.i>=n){fr.style.display='none';document.getElementById('gbar').style.display='none';var e=document.getElementById('gend');e.style.display='block';
   e.innerHTML='<h2>🎉 أنهيت خطتك!</h2><p>فهمت: <b>'+G.ok+'</b> · أعدت: <b>'+G.re+'</b> · مررت دون فهم: <b>'+G.nx+'</b></p><p>عُد إلى الخطوات التي مررت بها دون فهم، ثم حلّ نموذج اختبار في ساعتين.</p><button class="go" id="gclose">العودة إلى المسار</button>';
   document.getElementById('gtt').textContent='النهاية';document.getElementById('gclose').onclick=close;return}
- var x=byK(G.q[G.i]);document.getElementById('gtt').textContent=(G.i+1)+'/'+n+' · '+x.l+': '+x.t;document.getElementById('gopen').href=x.u;
+ var x=byK(G.q[G.i]);document.getElementById('gtt').textContent=(G.i+1)+'/'+n+' · '+x.l+': '+x.t;document.getElementById('ghint').textContent={f:'📖 اقرأ الدرس وحاول قبل أن ترى الحل، ثم اضغط «فهمت».',i:'✏️ حلّ التمارين واضغط «تحقق» بعد كل جواب.',a:'🎮 العب وحاول الحصول على أعلى نتيجة.',s:'📚 حلّ تمارين السلسلة على كراسك ثم تحقق.',w:'🧩 اقرأ الوضعية جيدًا، وابحث عن الأسئلة المخفية.',r:'📝 حلّ الفرض كأنك في القسم، ثم تحقق.',x:'🏁 حلّ النموذج في ساعتين دون حاسبة، ثم صحّحه.'}[x.ty]||'';document.getElementById('gopen').href=x.u;
  fr.style.display='block';document.getElementById('gbar').style.display='grid';document.getElementById('gend').style.display='none';
  if(fr.getAttribute('src')!==x.u)fr.setAttribute('src',x.u);sv()}
 function open_(fresh){if(fresh||!G||G.i>=G.q.length){var q=pick();if(!q.length){alert0();return}G={q:q,i:0,ok:0,re:0,nx:0,sk:{}}}gv.style.display='flex';document.body.style.overflow='hidden';show()}
-function alert0(){document.getElementById('gmsg').textContent='اختر مقطعًا واحدًا على الأقل.'}
+function alert0(){document.getElementById('gmsg').textContent='اختر مقطعًا ونوع عمل واحدًا على الأقل.'}
 function close(){gv.style.display='none';document.body.style.overflow='';fr.removeAttribute('src');sv();location.reload()}
-bs.onclick=function(){open_(false)};document.getElementById('gr').onclick=function(){open_(true)};
+var FRESH=false;[].forEach.call(document.querySelectorAll('input[name=gm],#chs input'),function(c){c.addEventListener('change',function(){FRESH=true;bs.textContent='▶️ ابدأ الخطة الجديدة'})});
+bs.onclick=function(){open_(FRESH);FRESH=false};document.getElementById('gr').onclick=function(){open_(true)};
 document.getElementById('gx').onclick=close;
 document.getElementById('g1').onclick=function(){var k=G.q[G.i];s[k]=1;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}G.ok++;G.i++;show()};
 document.getElementById('g2').onclick=function(){G.re++;fr.removeAttribute('src');setTimeout(function(){fr.setAttribute('src',byK(G.q[G.i]).u)},30)};
 document.getElementById('g3').onclick=function(){G.nx++;G.i++;show()};
 document.getElementById('g4').onclick=function(){var k=G.q[G.i];if(!G.sk[k]){G.sk[k]=1;G.q.splice(G.i,1);G.q.push(k)}else{G.i++}show()};
-[].forEach.call(document.querySelectorAll('input[name=gm]'),function(r){r.onchange=function(){document.getElementById('chs').hidden=r.value==='a'||!r.checked}});
+[].forEach.call(document.querySelectorAll('input[name=gm]'),function(r){r.onchange=function(){document.getElementById('chs').hidden=document.querySelector('input[name=gm]:checked').value!=='c'}});
 })();'''
 def row(k, url, t, pre=''): return f'<label class="row"><input type="checkbox" data-k="{k}"><a href="{url}">{pre}{t}</a></label>'
 def build(L):
@@ -94,19 +96,40 @@ def build(L):
     plan = ('<section class="card day"><h2>🧭 خطتي حسب تاريخ اختباري</h2>'
       '<label style="display:block;font-weight:700">تاريخ اختبار الرياضيات: <input type="date" id="ed" style="font:inherit;padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px"></label>'
       '<ul id="pl"></ul><div class="bar"><i id="pb"></i></div><div class="note">أنجزت: <b id="pt"></b></div></section>')
+    def first(d, pats):
+        fs = sorted(f for f in os.listdir(f'{L}/t1/{d}') if f.endswith('.html')) if os.path.isdir(f'{L}/t1/{d}') else []
+        for pt in pats:
+            for f in fs:
+                if re.fullmatch(pt, f): return (f'{d}/{f}', title(f'{L}/t1/{d}/{f}'))
+    TY = {'f': 'افهم', 'i': 'أُتقن', 'a': 'لعبة', 's': 'سلسلة', 'w': 'وضعية', 'r': 'فرض', 'x': 'اختبار'}
     steps = []
+    def add(k, ut, ty, g, lite=0):
+        if ut: steps.append(dict(k=k, u=ut[0], t=ut[1], l=TY[ty], ty=ty, g=g, lt=lite))
     for m in ms:
-        steps += [dict(k=f'f{m}{j}', u=u, t=t, l='افهم', ty='f', g=m) for j, (u, t) in enumerate(fh.get(m, []))]
-        steps += [dict(k=f'i{m}{j}', u=u, t=t, l='أُتقن', ty='i', g=m) for j, (u, t) in enumerate(it.get(m, []))]
-    steps += [dict(k=f'x{j}', u=f'ikhtibar/{f}', t=f'النموذج {j+1}', l='اختبار', ty='x', g='x') for j, f in enumerate(ex)]
-    chs = ''.join(f'<label><input type="checkbox" value="{m}" checked> المقطع {m}</label>' for m in ms) + '<label><input type="checkbox" value="x"> نماذج الاختبار</label>'
-    guided = ('<section class="card day"><h2>🚀 المراجعة الموجَّهة</h2>'
-      '<p class="note" style="margin:0 0 6px">نرتّب لك العمل خطوة بخطوة: تقرأ الدرس وتحلّ بزر «تحقق»، ثم تختار أسفل الشاشة:<br>'
-      '<b>✅ فهمت</b>: أُسجّل الخطوة وأنتقل · <b>🔁 أعد</b>: أعيد الخطوة نفسها · <b>⬅️ الموالي</b>: أنتقل دون تسجيل · <b>⏭️ تخطي</b>: أؤجلها إلى آخر الخطة.</p>'
-      '<label class="opt"><input type="radio" name="gm" value="a" checked>خطة تلقائية: كل المقاطع بالترتيب (افهم دروسي ثم أُتقن)، ثم نموذج اختبار</label>'
-      '<label class="opt"><input type="radio" name="gm" value="c">أختار بنفسي</label>'
+        for j, ut in enumerate(fh.get(m, [])): add(f'f{m}{j}', ut, 'f', m)
+        for j, ut in enumerate(it.get(m, [])): add(f'i{m}{j}', ut, 'i', m)
+        add(f'a{m}', first('al3ab', [rf'al3ab-m{m}\.html']), 'a', m, 1)
+        add(f's{m}', first('series', [rf'serie-m{m}-saghira-1\.html', rf'serie-m{m}-1\.html', rf'serie-m{m}-.*\.html']), 's', m, 1)
+        add(f'w{m}', first('idmaj', [rf'idmaj-m{m}\.html', rf'idmaj-kulli-m{m}-1\.html', rf'idmaj-.*-m{m}.*\.html']), 'w', m)
+    frd = sorted(f for f in os.listdir(f'{L}/t1/fard') if re.fullmatch(r'fard-\d+\.html', f)) if os.path.isdir(f'{L}/t1/fard') else []
+    if frd: add('r0', (f'fard/{frd[-1]}', title(f'{L}/t1/fard/{frd[-1]}')), 'r', 'z', 1)
+    add('w0', first('idmaj', [r'idmaj-m12\.html', r'idmaj-ikhtibar-1\.html']), 'w', 'z', 1)
+    for j, f in enumerate(ex): add(f'x{j}', (f'ikhtibar/{f}', f'نموذج الاختبار {j+1}'), 'x', 'z', 1 if j == 0 else 0)
+    chs = ('<div style="font-weight:700">المقاطع:</div>' + ''.join(f'<label><input type="checkbox" name="cm" value="{m}" checked> المقطع {m}</label>' for m in ms) +
+        '<div style="font-weight:700;margin-top:6px">أنواع العمل:</div>' + ''.join(f'<label><input type="checkbox" name="ct" value="{k}"{" checked" if k != "x" else ""}> {v}</label>' for k, v in [('f', '📖 افهم دروسي'), ('i', '✏️ أُتقن'), ('a', '🎮 ألعاب'), ('s', '📚 سلاسل'), ('r', '📝 فرض'), ('w', '🧩 وضعيات'), ('x', '🏁 نماذج الاختبار')]))
+    nlite = sum(1 for x in steps if x['lt'])
+    nauto = sum(1 for x in steps if x['ty'] != 'x' or x['k'] == 'x0')
+    guided = ('<section class="card day" style="border:3px solid #d97706"><h2>🚀 المراجعة الموجَّهة: اضغط «ابدأ» ونحن نرتّب لك العمل</h2>'
+      '<ol style="margin:4px 0 8px;padding-right:22px"><li>اختر الخطة.</li><li>اضغط <b>▶️ ابدأ</b>: تظهر لك خطوة واحدة في كل مرة (درس، تمارين، لعبة، سلسلة، فرض، وضعية، اختبار).</li>'
+      '<li>اقرأ وحلّ، واضغط «تحقق» داخل الصفحة.</li><li>ثم اختر من الأزرار أسفل الشاشة:</li></ol>'
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px;font-size:.88rem">'
+      '<div style="background:#dcfce7;border-radius:8px;padding:5px 8px"><b>✅ فهمت</b>: أنهيتها، انتقل</div><div style="background:#f1f5f9;border-radius:8px;padding:5px 8px"><b>🔁 أعد</b>: أريد إعادتها</div>'
+      '<div style="background:#dbeafe;border-radius:8px;padding:5px 8px"><b>⬅️ الموالي</b>: انتقل دون تسجيل</div><div style="background:#fef3c7;border-radius:8px;padding:5px 8px"><b>⏭️ تخطي</b>: أؤجلها لآخر الخطة</div></div>'
+      f'<label class="opt"><input type="radio" name="gm" value="l" checked>⭐ خطة خفيفة ({nlite} خطوات، موصى بها): لكل مقطع لعبة وسلسلة صغيرة، ثم وضعية وفرض ونموذج اختبار</label>'
+      f'<label class="opt"><input type="radio" name="gm" value="a">💪 خطة كاملة ({nauto} خطوة، لمن يريد المزيد): كل مقطع: افهم ← أُتقن ← لعبة ← سلسلة ← وضعية، ثم فرض ووضعية ونموذج اختبار</label>'
+      '<label class="opt"><input type="radio" name="gm" value="c">أختار بنفسي المقاطع وأنواع العمل</label>'
       f'<div id="chs" hidden>{chs}</div>'
-      '<p style="margin:8px 0 0"><button class="go" id="gs">▶️ ابدأ</button> <button class="go" id="gr" hidden style="background:#64748b;font-size:.9rem">خطة جديدة</button></p><p class="note" id="gmsg"></p></section>')
+      '<p style="margin:8px 0 0;text-align:center"><button class="go" id="gs" style="font-size:1.2rem;padding:12px 30px">▶️ ابدأ</button> <button class="go" id="gr" hidden style="background:#64748b;font-size:.9rem">خطة جديدة</button></p><p class="note" id="gmsg"></p></section>')
     body.append(guided)
     body.append(f'<script>var STEPS={json.dumps(steps, ensure_ascii=False)};</script>')
     body.append(how); body.append(plan)
@@ -124,6 +147,6 @@ def build(L):
 <title>مسار مراجعة الاختبار ({LV[L]})</title><meta name="description" content="خطة مراجعة لاختبار الفصل الأول: دروس أُتقن وافهم دروسي ونماذج الاختبار، مع علامات إنجاز.">
 <meta property="og:type" content="website"><meta property="og:title" content="مسار مراجعة الاختبار ({LV[L]})"><meta property="og:image" content="https://soufiyousfi.github.io/math/cover.png">
 <style>{CSS}</style></head><body><header><div class="sc">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div><h1>🧭 مسار مراجعة الاختبار</h1><p>{LV[L]} · اختبار الفصل الأول</p></header>
-<main>{''.join(body)}</main><div id="gv"><div class="gt"><b id="gtt"></b><a id="gopen" target="_blank" rel="noopener">↗</a><button id="gx">✕ خروج</button></div><div class="gp"><i id="gpi"></i></div><iframe id="gf" title="خطوة المراجعة"></iframe><div id="gend"></div><div class="gb" id="gbar"><button class="b1" id="g1">✅ فهمت</button><button class="b2" id="g2">🔁 أعد</button><button class="b3" id="g3">⬅️ الموالي</button><button class="b4" id="g4">⏭️ تخطي</button></div></div><script>{JS % {'L': L}}</script></body></html>'''
+<main>{''.join(body)}</main><div id="gv"><div class="gt"><b id="gtt"></b><a id="gopen" target="_blank" rel="noopener">↗</a><button id="gx">✕ خروج</button></div><div class="gp"><i id="gpi"></i></div><div id="ghint" style="background:#fffbeb;color:#92400e;font-size:.85rem;font-weight:700;padding:4px 10px"></div><iframe id="gf" title="خطوة المراجعة"></iframe><div id="gend"></div><div class="gb" id="gbar"><button class="b1" id="g1">✅ فهمت</button><button class="b2" id="g2">🔁 أعد</button><button class="b3" id="g3">⬅️ الموالي</button><button class="b4" id="g4">⏭️ تخطي</button></div></div><script>{JS % {'L': L}}</script></body></html>'''
     open(f'{L}/t1/muraja3a.html', 'w', encoding='utf-8').write(page)
 for L in LV: build(L)
