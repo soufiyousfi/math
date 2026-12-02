@@ -11,17 +11,31 @@ def fr(s):
     while re.search(r'\{([^{}|]*)\|([^{}]*)\}', s):
         s = re.sub(r'\{([^{}|]*)\|([^{}]*)\}', r'<span class="fr"><span>\1</span><span>\2</span></span>', s)
     return s
+def sq(s):  # √[x] or √12 / √a -> root with a bar over the radicand
+    s = re.sub(r'√\[([^\[\]]*)\]', lambda m: f'<span class="sq{" big" if "class=\"fr\"" in m.group(1) else ""}"><span class="rs">√</span><span class="rad">{m.group(1)}</span></span>', s)
+    return re.sub(r'√(\d+|[a-zA-Z])(?![\w<])', r'<span class="sq">√<span class="rad">\1</span></span>', s)
+def segs(s):  # cut a formula after each top-level "=" so it can only wrap there, in LTR order
+    out, cur, d, i = [], '', 0, 0
+    while i < len(s):
+        c = s[i]
+        d += c in '{[(' ; d -= c in '}])'
+        if d == 0 and s.startswith(' = ', i): out.append(cur + ' ='); cur = ''; i += 3; continue
+        cur += c; i += 1
+    out.append(cur)
+    return ' '.join(f'<span class="sg">{sq(fr(x))}</span>' for x in out)
 def mk(t):
     t = html.escape(t, quote=False)
-    return re.sub(r'\$([^$]+)\$', lambda m: '<bdi dir="ltr" class="m">' + fr(m.group(1)) + '</bdi>', t)
+    return re.sub(r'\$([^$]+)\$', lambda m: '<bdi dir="ltr" class="m">' + segs(m.group(1)) + '</bdi>', t)
 def line(t):
     whole = re.fullmatch(r'\$[^$]+\$', t.strip()) is not None
     return f'<div class="ln{" c" if whole else ""}">{mk(t)}</div>'
 def block(b):
     k = b[0]
-    if k == 'r': return f'<div class="rule"><span class="tag">قاعدة</span>{mk(b[1])}</div>'
-    if k == 'w': return f'<div class="warn"><span class="tag">انتبه</span>{mk(b[1])}</div>'
-    if k == 'f': return f'<figure>{getattr(F, b[1])()}<figcaption>{mk(b[2])}</figcaption></figure>'
+    if k == 'r': return f'<div class="rule"><span class="tag">قاعدة</span>{mk(b[1])}' + ''.join(f'<div class="ln c f">{mk(x)}</div>' for x in (b[2] if len(b) > 2 else [])) + '</div>'
+    if k == 'w': return f'<div class="warn"><span class="tag">انتبه</span>{mk(b[1])}' + ''.join(f'<div class="ln c">{mk(x)}</div>' for x in (b[2] if len(b) > 2 else [])) + '</div>'
+    if k == 'f':  # wrap Latin names of the caption ((AB), [AB], (MN) // (BC), A', AÔB …) so RTL does not mirror them
+        cap = b[2] if '$' in b[2] else re.sub(r"[\[\(][A-Za-zΔ0-9']+[\]\)](?:\s*(?://|⊥)\s*[\[\(][A-Za-zΔ0-9']+[\]\)])?", lambda m: '$' + m.group(0) + '$', b[2])
+        return f'<figure>{getattr(F, b[1])()}<figcaption>{mk(cap)}</figcaption></figure>'
     if k == 'v': return f'<pre class="v" dir="ltr">{html.escape(b[1])}</pre>'
     cls, tag = ('ex', 'مثال') if k == 'e' else ('pr', 'برهان بسيط')
     head = f'<div class="bh"><span class="tag">{tag}</span>{mk(b[1])}</div>' if b[1] else ''
@@ -40,7 +54,8 @@ header .sc{font-size:.8rem}header h1{margin:3px 0;font-size:1.35rem}main{max-wid
 figure{margin:8px 0;text-align:center}figure svg{max-width:100%;height:auto}figcaption{font-size:.88rem;color:#5b6474}
 pre.v{font-family:"Courier New",monospace;font-size:1.05rem;line-height:1.3;background:#fffbeb;border-radius:8px;padding:6px 14px;margin:0 0 8px;display:table;margin-inline:auto}
 .m{font-family:"Cambria Math","DejaVu Serif","Times New Roman",serif;font-size:1.05em}
-.ln.c .m{white-space:normal}
+.m{display:inline-block;max-width:100%;vertical-align:middle;text-align:left}.ln.c .m{text-align:center}.sg{white-space:nowrap}
+.rule .f{font-weight:400;font-size:1.05em;margin:4px 0}.sq{white-space:nowrap}.sq.big{display:inline-flex;align-items:stretch;vertical-align:middle}.sq.big .rs{font-size:2.1em;line-height:1;transform:scaleX(.7);margin-left:-2px}.sq.big .rad{display:inline-block;padding:3px 2px 0}.rad{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2}
 .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
 sup{font-size:.7em}
