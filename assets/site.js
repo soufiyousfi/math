@@ -1026,6 +1026,11 @@ body:has(#finalModal[style*="flex"]) .sx-pad-fab,body:has(#finalModal[style*="fl
 .sx-one .sx-step{display:flex}
 .sx-step button{flex:1;font:inherit;font-weight:800;cursor:pointer;border-radius:12px;padding:11px 10px;border:0;background:#1e3a8a;color:#fff;font-size:.98rem}
 .sx-step button.prev{background:#e2e8f0;color:#1e293b}
+.sx-step .cnt{flex:0 0 auto;align-self:center;font-weight:800;font-size:.82rem;color:#475569;white-space:nowrap}
+.sx-guide{margin:4px 0 12px;padding:10px 14px;border-radius:14px;background:#fef9c3;border:2px solid #fde047;color:#713f12;font-weight:800;font-size:.97rem;line-height:1.55;transition:opacity .35s}
+.sx-guide.bye{opacity:0}
+@keyframes sxPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.55)}50%{box-shadow:0 0 0 7px rgba(37,99,235,0)}}
+.sx-pulse{animation:sxPulse 1.4s ease-in-out 5;border-radius:10px}
 .sx-step button:disabled{opacity:.35;cursor:default}
 .sx-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
 .sx-chip{font-size:.78rem;font-weight:800;border-radius:8px;padding:1px 8px;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
@@ -1721,7 +1726,10 @@ body.sx-exam .sx-calc-fab{bottom:74px}
     var many = data.length >= 6;
     var oneKey = "sx-one:" + (many ? "many" : "few");
     var one = store(oneKey);
-    one = one == null ? many : one === "1";
+    /* 2026-12-02 (his OK, stats: pupils left homework/exam pages before any «تحقق»): on a PHONE every exercise page opens
+       one exercise per screen, not only pages with 6+ exercises; the pupil's own choice («📑 كل التمارين») is kept */
+    var phone = false; try { phone = window.matchMedia("(max-width: 760px)").matches; } catch (e) {}
+    one = one == null ? (many || phone) : one === "1";
     var cur = 0;
     var pills = el("div", "sx-pills");
     pills.setAttribute("aria-label", "التمارين");
@@ -1753,7 +1761,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       next.disabled = i === cards.length - 1;
       prev.onclick = function () { go(i - 1, true); };
       next.onclick = function () { go(i + 1, true); };
-      nav.appendChild(prev); nav.appendChild(next);
+      nav.appendChild(prev); nav.appendChild(el("span", "cnt", "التمرين " + (i + 1) + " من " + cards.length)); nav.appendChild(next);
       c.parentNode.insertBefore(nav, c.nextSibling);
       c.__nav = nav;
     });
@@ -1782,6 +1790,32 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         c.style.outline = "4px solid #2563eb"; c.style.outlineOffset = "4px"; c.style.borderRadius = "12px";
         setTimeout(function () { c.style.outline = ""; }, 5000);
       }, 450);
+    })();
+    /* 2026-12-02 first seconds on the page: a guide line + a soft pulse on the first answer box, until the pupil's FIRST «تحقق»
+       on this device (kept in "sx-guide-ok"); the teacher (?prof=1) sees it too, to know what pupils see */
+    (function () {
+      if (store("sx-guide-ok") === "1") return;
+      var anyDone = data.some(function (ex) { return (ex.questions || []).some(function (q) { var b = document.getElementById("qbox-" + q.qId); return b && /solved|failed/.test(b.className); }); });
+      if (anyDone) { store("sx-guide-ok", "1"); return; }
+      var g = el("div", "sx-guide", "✍️ أجب هنا مباشرة: اكتب إجابتك في الخانة ثم اضغط «تحقق» لتعرف نتيجتك فورا.");
+      cards[0].parentNode.insertBefore(g, cards[0]);
+      var first = null;
+      (data[0].questions || []).some(function (q) { var i = document.getElementById("in-" + q.qId); if (i && !i.disabled) { first = i; return true; } return false; });
+      var tgt = first && ($(".sx-choices", first.closest("[id^=qbox-]") || document) || first);
+      if (tgt) {
+        tgt.classList.add("sx-pulse");
+        var off = function () { tgt.classList.remove("sx-pulse"); };
+        tgt.addEventListener("focusin", off); tgt.addEventListener("click", off); setTimeout(off, 9000);
+      }
+      document.addEventListener("click", function h(e) {
+        var b = e.target && e.target.closest && e.target.closest("button");
+        if (!b || !/تحق/.test(b.textContent || "") || !document.body.contains(g)) return;
+        setTimeout(function () {
+          if (window.__sxNoGuard) return;
+          store("sx-guide-ok", "1"); g.classList.add("bye"); setTimeout(function () { g.remove(); }, 400);
+          document.removeEventListener("click", h, true);
+        }, 50);
+      }, true);
     })();
     function paint() {
       data.forEach(function (ex, i) {
@@ -3363,7 +3397,8 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       "#daily .shake{animation:dshake .35s}@keyframes dshake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
       "#daily .burst{font-size:1.2rem;letter-spacing:2px}#daily [hidden]{display:none!important}" +
       "#daily.min{padding:8px 12px;border-top-width:3px}#daily .mini{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700}" +
-      "#daily .mini .fire{color:#c2410c}#daily .btns{display:inline-flex;gap:6px;flex-wrap:wrap}#daily .sh,#daily .hide,#daily .more,#daily .tg{font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;border-radius:9px;padding:4px 10px;border:1.5px solid var(--border,#cbd5e1);background:var(--soft,#f8fafc);color:var(--text,#0f172a)}";
+      "#daily .mini .fire{color:#c2410c}#daily .btns{display:inline-flex;gap:6px;flex-wrap:wrap}#daily .sh,#daily .hide,#daily .more,#daily .tg{font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;border-radius:9px;padding:4px 10px;border:1.5px solid var(--border,#cbd5e1);background:var(--soft,#f8fafc);color:var(--text,#0f172a)}" +
+      "#daily a.nx{display:inline-block;font-size:.88rem;font-weight:800;text-decoration:none;border-radius:10px;padding:6px 12px;background:#1e3a8a;color:#fff;margin-top:6px}#daily .mini a.nx{margin-top:0;padding:4px 10px;font-size:.82rem}";
     document.head.appendChild(css);
     var mute = false;
     try { mute = localStorage.getItem("math-daily-mute") === "1"; } catch (e) {}
@@ -3377,12 +3412,20 @@ body.sx-exam .sx-calc-fab{bottom:74px}
     }
     var cur = null, timer = null;
     /* once today's question is finished the card folds into ONE small line until tomorrow (2026-11-18 his remark «عند حلها من المفروض تختفي») */
+    /* 2026-12-02 (his OK): after the daily question, ONE next step for the level, without going back to the lists:
+       until the T1 exams end (10/12) = exercise 1 of exam model 1; later = the lesson the pupil chose today («🎯 ما درس اليوم؟») */
+    function nextStep(lv) {
+      if (today <= "2026-12-10") return { u: ROOT.href + lv + "/t1/ikhtibar/ikhtibar-01.html#ex-1", t: "👉 الخطوة التالية: التمرين 1 من نموذج اختبار الفصل الأول" };
+      try { var t = JSON.parse(localStorage.getItem("math-today") || "null"); if (t && t.d === today && t.u && t.u.indexOf(lv + "/") === 0) return { u: ROOT.href + t.u, t: "👉 الخطوة التالية: تمرّن على درس اليوم" }; } catch (e) {}
+      return null;
+    }
+    function nxHtml(lv) { var n = nextStep(lv); return n ? '<a class="nx" href="' + n.u + '">' + n.t + "</a>" : ""; }
     function mini(lv, rec) {
       var s2 = streakNow(load());
       host.classList.add("min");
       host.innerHTML = '<div class="mini"><span>' + (rec.ok ? "✅ أنجزت سؤال اليوم" + (rec.st ? " " + "⭐".repeat(rec.st) : "") : "📘 أنهيت سؤال اليوم") +
         (s2 ? ' · <b class="fire">🔥 ' + arN(s2, "day") + "</b>" : "") + " · 🌙 سؤال جديد غدًا</span>" +
-        '<span class="btns"><button type="button" class="more">➕ سؤال آخر</button><button type="button" class="sh">📖 الحل</button></span></div>';
+        '<span class="btns"><button type="button" class="more">➕ سؤال آخر</button><button type="button" class="sh">📖 الحل</button></span>' + nxHtml(lv) + "</div>";
       host.querySelector(".sh").onclick = function () { render(lv, true); };
       host.querySelector(".more").onclick = function () { render(lv, true, true); };
     }
@@ -3427,6 +3470,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         fire.textContent = "🔥 " + s2;
         host.querySelector(".bdg").textContent = badge(s2) || (s2 ? "🔥 سلسلة المواظبة: " + arN(s2, "day") + "." : "");
         if (r && r.a) inp.value = r.a;
+        if (!extra && !host.querySelector("a.nx")) { var nxw = document.createElement("div"); nxw.innerHTML = nxHtml(lv); if (nxw.firstChild) fb.parentNode.insertBefore(nxw.firstChild, fb.nextSibling); }
         host.querySelector(".hide").onclick = function () { var x = (load().done || {})[key]; if (x) mini(lv, x); else host.hidden = true; host.scrollIntoView({ block: "nearest" }); };
         host.querySelector(".more").onclick = function () { render(lv, true, true); host.scrollIntoView({ block: "start" }); };
       }
