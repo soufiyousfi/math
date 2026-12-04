@@ -334,6 +334,15 @@ LESSON_OF = {
         "معادلة جداء معدوم": "4m/t1/dars/itqan-m3-jida-madum.html",
         "المتراجحات من الدرجة الأولى": "4m/t2/dars/itqan-m3-mutarajihat.html",
         "تساوي شعاعين": "4m/t2/dars/itqan-m4-ashi3a.html",
+        "حل مشكلات بمعادلات أو متراجحات": "4m/t2/dars/itqan-m3-mushkilat.html",
+        "تعريف شعاع": "4m/t2/dars/itqan-m4-ashi3a.html",
+        "مجموع شعاعين وعلاقة شال": "4m/t2/dars/itqan-m4-shal.html",
+        "مركبتا شعاع": "4m/t2/dars/itqan-m4-murakkabat.html",
+        "إحداثيا منتصف قطعة": "4m/t2/dars/itqan-m4-muntasaf-masafa.html",
+        "المسافة بين نقطتين في معلم": "4m/t2/dars/itqan-m4-muntasaf-masafa.html",
+        "حل جملة معادلتين جبريا": "4m/t2/dars/itqan-m5-jumla.html",
+        "مشكلات بجملة معادلتين": "4m/t2/dars/itqan-m5-mushkilat-jumla.html",
+        "الدالة الخطية": "4m/t2/dars/itqan-m5-khatiya.html",
         "الدالة التآلفية": "4m/t2/dars/itqan-m5-taalufiya.html",
     },
 }
@@ -341,6 +350,13 @@ LESSON_OF = {
 # extra lesson-specific search words (the words pupils and teachers say in class, not in the titles), for the
 # search of «🎯 ما درس اليوم؟» and of the home page; the official wording of the lesson's resources is added too
 LESSON_KW = {
+    "4m/t2/dars/itqan-m3-mushkilat.html": "ترييض مشكلة مسالة معادلة متراجحة اعمار عرض اقل تكلفة باقة",
+    "4m/t2/dars/itqan-m4-shal.html": "علاقة شال مجموع شعاعين شعاع معدوم شعاعان متعاكسان قاعدة متوازي الاضلاع",
+    "4m/t2/dars/itqan-m4-murakkabat.html": "مركبتا شعاع مركبات شعاع معلم احداثيات شعاع",
+    "4m/t2/dars/itqan-m4-muntasaf-masafa.html": "منتصف قطعة احداثيا المنتصف المسافة بين نقطتين طول قطعة في معلم",
+    "4m/t2/dars/itqan-m5-jumla.html": "جملة معادلتين بمجهولين طريقة التعويض طريقة الجمع الحل الجبري",
+    "4m/t2/dars/itqan-m5-mushkilat-jumla.html": "مشكلات جملة معادلتين ترييض دجاج ارانب تذاكر",
+    "4m/t2/dars/itqan-m5-khatiya.html": "دالة خطية معامل صورة عدد تناسبية تمثيل بياني نسبة مئوية تخفيض",
     "1m/t1/dars/itqan-m2-tawazi.html": "موازي عمودي مستقيمان متوازيان متعامدان منتصف قطعة الكوس",
     "1m/t1/dars/itqan-m2-rasm.html": "رسم موازي عمودي منتصف نقل طول قطعة ورقة غير مسطرة المدور الكوس المسطرة",
     "2m/t2/dars/itqan-m5-khassa.html": "مستطيل معين مربع رباعيات خاصة الرباعيات الخاصة متوازيات الاضلاع الخاصة قطران متقايسان قطران متعامدان",
