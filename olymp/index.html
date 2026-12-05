@@ -4,33 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أولمبياد الرياضيات - التحضير للتلاميذ المتفوقين</title>
-<meta name="description" content="التحضير لأولمبياد الرياضيات للتعليم المتوسط: مسائل غير مألوفة في الحساب والحسابيات والهندسة والمنطق، مع تلميحات وحل نموذجي. الأستاذ يوسفي السوفي.">
+<meta name="description" content="التحضير لأولمبياد الرياضيات للتعليم المتوسط: سبعة تدريبات لكل فوج في الحساب والحسابيات والهندسة والمنطق، مع تلميحات وحل نموذجي ودليل المتسابق. الأستاذ يوسفي السوفي.">
 <style>
-:root{--ink:#1e293b;--mut:#64748b;--edge:#b45309;--g12:#0f766e;--g34:#1d4ed8;--bg:#f8fafc;--card:#fff}
+:root{--ink:#1e1b4b;--mut:#475569;--sun:#f59e0b;--pink:#ec4899;--vio:#7c3aed;--g12:#059669;--g34:#2563eb;--bg:#fff7ed;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:16px}
-header{background:var(--card);border:1px solid #e2e8f0;border-top:6px solid var(--edge);border-radius:16px;padding:16px 18px;text-align:center}
-header h1{margin:4px 0;font-size:1.6rem}
-header p{margin:4px 0;color:var(--mut)}
-.school{font-size:.85rem;color:var(--mut)}
+body{margin:0;background:linear-gradient(180deg,#fff7ed 0,#fdf4ff 55%,#eff6ff 100%);color:var(--ink);font-family:'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#f59e0b 0%,#ec4899 50%,#7c3aed 100%);color:#fff;border-radius:22px;padding:18px 18px 20px;text-align:center;box-shadow:0 8px 24px rgba(124,58,237,.25)}
+header h1{margin:4px 0;font-size:1.75rem;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+header p{margin:4px 0;font-weight:600}
+.school{font-size:.85rem;opacity:.95}
+.back{display:inline-block;margin-top:8px;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:4px 14px}
+h2{font-size:1.2rem;margin:0 0 8px}
+.box{background:var(--card);border-radius:18px;padding:14px 16px;margin:16px 0;box-shadow:0 3px 14px rgba(30,27,75,.08);border-top:6px solid var(--c,var(--vio))}
+.box ul,.box ol{margin:4px 0;padding-inline-start:22px}
+.note{font-size:.88rem;color:var(--mut)}
+@media (max-width:420px){header h1{font-size:1.4rem}}
+
+.guide{display:flex;align-items:center;gap:12px;margin:16px 0;padding:14px 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 6px 18px rgba(37,99,235,.3)}
+.guide .ic{font-size:2.2rem}.guide b{font-size:1.15rem;display:block}.guide small{opacity:.95}
+.guide .go{margin-inline-start:auto;font-weight:900;background:#fff;color:#7c3aed;border-radius:99px;padding:4px 12px;white-space:nowrap}
 .tabs{display:flex;gap:8px;margin:16px 0 10px}
-.tabs button{flex:1;font:inherit;font-weight:900;font-size:1rem;padding:10px 6px;border-radius:12px;border:2px solid #cbd5e1;background:var(--card);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected="true"].g12{border-color:var(--g12);color:var(--g12);box-shadow:inset 0 -4px 0 var(--g12)}
-.tabs button[aria-selected="true"].g34{border-color:var(--g34);color:var(--g34);box-shadow:inset 0 -4px 0 var(--g34)}
+.tabs button{flex:1;font:inherit;font-weight:900;font-size:1rem;padding:11px 6px;border-radius:14px;border:0;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs button[aria-selected="true"].g12{background:var(--g12);color:#fff}
+.tabs button[aria-selected="true"].g34{background:var(--g34);color:#fff}
 .panel{display:none}.panel.on{display:block}
-.card{display:block;background:var(--card);border:1px solid #e2e8f0;border-right:6px solid var(--c);border-radius:14px;padding:12px 14px;margin:10px 0;color:inherit;text-decoration:none}
-a.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card b{font-size:1.08rem}.card small{display:block;color:var(--mut)}
-.card .go{float:left;font-weight:900;color:var(--c)}
-.soon{opacity:.75;border-right-style:dashed}
-.box{background:var(--card);border:1px solid #e2e8f0;border-right:6px solid var(--edge);border-radius:14px;padding:12px 16px;margin:16px 0}
-.box h2{font-size:1.1rem;margin:0 0 6px}
-.box ul{margin:4px 0;padding-inline-start:20px}
-.note{font-size:.85rem;color:var(--mut)}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin:10px 0;color:inherit;text-decoration:none;box-shadow:0 2px 10px rgba(30,27,75,.07);border-inline-start:7px solid var(--c)}
+a.card:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(30,27,75,.12)}
+.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff;background:var(--c)}
+.card b{font-size:1.05rem}.card small{display:block;color:var(--mut);line-height:1.6}
+.card .tag{display:inline-block;font-size:.75rem;font-weight:800;border-radius:99px;padding:0 8px;margin-inline-start:6px;background:#fef3c7;color:#92400e;vertical-align:middle}
+.card .tag.new{background:#fce7f3;color:#9d174d}
+.soon{opacity:.75;border-inline-start-style:dashed}
+.sep{margin:18px 4px 4px;font-weight:900;color:var(--c)}
 .axes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.axes div{border:1px solid #e2e8f0;border-radius:10px;padding:6px 10px;font-size:.92rem}
-@media (max-width:420px){.axes{grid-template-columns:1fr}header h1{font-size:1.35rem}}
+.axes div{border-radius:12px;padding:8px 10px;font-size:.93rem}
+.a1{background:#fef3c7}.a2{background:#dcfce7}.a3{background:#dbeafe}.a4{background:#fce7f3}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+.steps li{background:#f5f3ff;border-radius:99px;padding:2px 12px;font-weight:700;font-size:.92rem}
+@media (max-width:420px){.axes{grid-template-columns:1fr}.guide .go{display:none}}
 </style>
 </head>
 <body>
@@ -38,56 +50,74 @@ a.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
 <header>
   <div class="school">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة · الأستاذ يوسفي السوفي</div>
   <h1>🥇 أولمبياد الرياضيات</h1>
-  <p>للتلاميذ المتفوقين: مسائل غير مألوفة تحتاج تفكيرا لا حفظا.</p>
+  <p>للتلاميذ المتفوقين: مسائل غير مألوفة تحتاج تفكيرا لا حفظا ✨</p>
 </header>
 
+<a class="guide" href="dalil.html"><span class="ic">🧭</span><span><b>دليل المتسابق</b><small>خطة الحل، صندوق الاستراتيجيات، عندما تتعثر، دور الأستاذ والتلميذ</small></span><span class="go">اقرأ ←</span></a>
+
 <nav class="tabs" role="tablist">
-  <button type="button" class="g12" role="tab" aria-selected="true" data-p="p12">السنة الأولى والثانية</button>
-  <button type="button" class="g34" role="tab" aria-selected="false" data-p="p34">السنة الثالثة والرابعة</button>
+  <button type="button" class="g12" role="tab" aria-selected="true" data-p="p12">🟢 الأولى والثانية</button>
+  <button type="button" class="g34" role="tab" aria-selected="false" data-p="p34">🔵 الثالثة والرابعة</button>
 </nav>
 
 <section class="panel on" id="p12" style="--c:var(--g12)">
-  <a class="card" href="g12/tadrib-01.html" style="--c:var(--g12)"><span class="go">ابدأ ←</span><b>التدريب الأول</b><small>4 مسائل /20: الحساب الذكي، القسمة والبواقي، الهندسة، المنطق والعدّ</small></a>
-  <a class="card" href="g12/tadrib-02.html" style="--c:var(--g12)"><span class="go">ابدأ ←</span><b>التدريب الثاني</b><small>على نمط المسابقات، 4 مسائل /20: الحساب الذكي، القواسم، الهندسة، المنطق والعدّ</small></a>
-  <a class="card" href="g12/tadrib-03.html" style="--c:var(--g12)"><span class="go">ابدأ ←</span><b>التدريب الثالث</b><small>على نمط المسابقات، 4 مسائل /20: الكسور، البواقي، المحيط والمساحة، أسوأ الحالات</small></a>
-  <div class="card soon" style="--c:var(--g12)"><b>مواضيع سابقة</b><small>قريبا: مواضيع من إعداد الأستاذ</small></div>
+  <div class="sep">🌱 تدريبات الانطلاق</div>
+  <a class="card" href="g12/tadrib-01.html"><span class="num">1</span><span><b>التدريب الأول</b><small>الحساب الذكي، القسمة والبواقي، الهندسة، المنطق والعدّ</small></span></a>
+  <a class="card" href="g12/tadrib-02.html"><span class="num">2</span><span><b>التدريب الثاني</b><small>الحساب الذكي، القواسم، الهندسة، المنطق والعدّ</small></span></a>
+  <a class="card" href="g12/tadrib-03.html"><span class="num">3</span><span><b>التدريب الثالث</b><small>الكسور، البواقي، المحيط والمساحة، أسوأ الحالات</small></span></a>
+  <div class="sep">🔥 من نمط المسابقات السابقة</div>
+  <a class="card" href="g12/tadrib-04.html"><span class="num">4</span><span><b>التدريب الرابع</b><span class="tag new">جديد</span><small>الأزواج، قابلية القسمة على 4 و9، مساحة المثلث، أسوأ الحالات</small></span></a>
+  <a class="card" href="g12/tadrib-05.html"><span class="num">5</span><span><b>التدريب الخامس</b><span class="tag new">جديد</span><small>سلسلة الأعداد، الأرقام والقسمة، الجزء الملوّن، تلوين رقعة الشطرنج</small></span></a>
+  <a class="card" href="g12/tadrib-06.html"><span class="num">6</span><span><b>التدريب السادس</b><span class="tag new">جديد</span><small>رقم الآحاد، العدد المقلوب، الزوايا والتوازي، الميزان</small></span></a>
+  <a class="card" href="g12/tadrib-07.html"><span class="num">7</span><span><b>التدريب السابع</b><span class="tag new">جديد</span><small>القطار والنفق، الزوجي والفردي، نصف المساحة، مبدأ الأدراج</small></span></a>
+  <div class="card soon"><span class="num">⏳</span><span><b>مواضيع سابقة</b><small>قريبا: مواضيع من إعداد الأستاذ</small></span></div>
 </section>
 
 <section class="panel" id="p34" style="--c:var(--g34)">
-  <a class="card" href="g34/tadrib-01.html" style="--c:var(--g34)"><span class="go">ابدأ ←</span><b>التدريب الأول</b><small>4 مسائل /20: الجبر والحساب، الحسابيات، الهندسة، المنطق والتركيب</small></a>
-  <a class="card" href="g34/tadrib-02.html" style="--c:var(--g34)"><span class="go">ابدأ ←</span><b>التدريب الثاني</b><small>على نمط المسابقات، 4 مسائل /20: المتطابقات، PGCD، فيثاغورس وطالس، التركيب</small></a>
-  <a class="card" href="g34/tadrib-03.html" style="--c:var(--g34)"><span class="go">ابدأ ←</span><b>التدريب الثالث</b><small>على نمط المسابقات، 4 مسائل /20: القوى، رقم الآحاد، الدائرة المحيطة، مبدأ الأدراج</small></a>
-  <div class="card soon" style="--c:var(--g34)"><b>مواضيع سابقة</b><small>قريبا: مواضيع من إعداد الأستاذ</small></div>
+  <div class="sep">🌱 تدريبات الانطلاق</div>
+  <a class="card" href="g34/tadrib-01.html"><span class="num">1</span><span><b>التدريب الأول</b><small>الجبر والحساب، الحسابيات، الهندسة، المنطق والتركيب</small></span></a>
+  <a class="card" href="g34/tadrib-02.html"><span class="num">2</span><span><b>التدريب الثاني</b><small>المتطابقات، PGCD، فيثاغورس وطالس، التركيب</small></span></a>
+  <a class="card" href="g34/tadrib-03.html"><span class="num">3</span><span><b>التدريب الثالث</b><small>القوى، رقم الآحاد، الدائرة المحيطة، مبدأ الأدراج</small></span></a>
+  <div class="sep">🔥 من نمط المسابقات السابقة</div>
+  <a class="card" href="g34/tadrib-04.html"><span class="num">4</span><span><b>التدريب الرابع</b><span class="tag new">جديد</span><small>المتطابقات، معادلة بعددين، الارتفاع في المثلث القائم، مبدأ الأقصى</small></span></a>
+  <a class="card" href="g34/tadrib-05.html"><span class="num">5</span><span><b>التدريب الخامس</b><span class="tag new">جديد</span><small>الجذور، PGCD لعددين كبيرين، نقطة داخل المستطيل، الأدراج في المعلم</small></span></a>
+  <a class="card" href="g34/tadrib-06.html"><span class="num">6</span><span><b>التدريب السادس</b><span class="tag new">جديد</span><small>حساب ذكي بالجذر، معادلة بعددين، التصغير والمساحة، الكسور المصرية</small></span></a>
+  <a class="card" href="g34/tadrib-07.html"><span class="num">7</span><span><b>التدريب السابع</b><span class="tag new">جديد</span><small>عدد غير ناطق، كسر لا يُختزل، المماسان، مركز الثقل</small></span></a>
+  <div class="card soon"><span class="num">⏳</span><span><b>مواضيع سابقة</b><small>قريبا: مواضيع من إعداد الأستاذ</small></span></div>
 </section>
 
-<div class="box">
-  <h2>كيف تتدرب؟</h2>
+<div class="box" style="--c:var(--sun)">
+  <h2>🚀 كيف تتدرب؟</h2>
   <ul>
-    <li>حلّ المسألة في كراسك أولا، دون آلة حاسبة.</li>
+    <li>حلّ المسألة في كراسك أولا، دون آلة حاسبة، واتبع خطة الحل:</li>
+  </ul>
+  <ol class="steps"><li>1 أفهم</li><li>2 أجرّب حالة صغيرة</li><li>3 أختار أداة</li><li>4 أنفّذ وأكتب</li><li>5 أتحقق</li></ol>
+  <ul>
     <li>إن توقفت، اطلب التلميح الأول ثم الثاني، ولا تفتح الحل مباشرة.</li>
     <li>بعد الحل، اقرأ «الطريقة:» و«الاستنتاج:» في الإجابة النموذجية، فالطريقة أهم من الرقم.</li>
+    <li>اكتب كل فكرة جديدة في «دفتر الحيل والأخطاء» (انظر دليل المتسابق).</li>
   </ul>
 </div>
 
-<div class="box">
-  <h2>محاور المسائل</h2>
+<div class="box" style="--c:var(--pink)">
+  <h2>🧩 محاور المسائل</h2>
   <div class="axes">
-    <div>🔢 <b>الحساب والجبر</b>: حساب ذكي، قوى، متطابقات</div>
-    <div>➗ <b>الحسابيات</b>: قابلية القسمة، البواقي، القواسم</div>
-    <div>📐 <b>الهندسة</b>: مساحات، محيطات، خواص الأشكال</div>
-    <div>🧩 <b>المنطق والعدّ</b>: العدّ المنظم، مبدأ الأدراج</div>
+    <div class="a1">🔢 <b>الحساب والجبر</b>: حساب ذكي، قوى، متطابقات</div>
+    <div class="a2">➗ <b>الحسابيات</b>: قابلية القسمة، البواقي، القواسم</div>
+    <div class="a3">📐 <b>الهندسة</b>: مساحات، زوايا، خواص الأشكال</div>
+    <div class="a4">🧠 <b>المنطق والعدّ</b>: العدّ المنظم، مبدأ الأدراج، الثوابت</div>
   </div>
 </div>
 
-<div class="box">
-  <h2>الأولمبياد الجزائرية للرياضيات</h2>
+<div class="box" style="--c:var(--g34)">
+  <h2>🇩🇿 الأولمبياد الجزائرية للرياضيات</h2>
   <ul>
     <li>تنظمها وزارة التربية الوطنية، وتشارك فيها المؤسسات العمومية والخاصة ومدارس أشبال الأمة.</li>
     <li>يشارك فيها التلاميذ ذوو المعدل المرتفع في الرياضيات في الفصل الأول (في طبعة 2026: 18 من 20 فما فوق).</li>
     <li>تدوم التصفية 4 ساعات، من 8:30 إلى 12:30.</li>
     <li>المستويات مجموعتان، ولكل مجموعة موضوعها: السنة الأولى مع الثانية، والسنة الثالثة مع الرابعة.</li>
   </ul>
-  <p class="note">المواعيد والشروط تُعلنها الوزارة كل سنة، فتابع إعلانات مؤسستك.</p>
+  <p class="note">المواعيد والشروط تُعلنها الوزارة كل سنة، فتابع إعلانات مؤسستك. مسائل التدريبات 4 إلى 7 مكيّفة من نمط المسابقات السابقة، وقد تحققنا من حلولها.</p>
 </div>
 </div>
 <script>
