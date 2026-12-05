@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلسلة الشهادة الرابعة - السنة الرابعة متوسط - المقطع الخامس: وضعيات الدوال في مواضيع 2007-2013</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #0f766e;
+            --primary-light: #eff6ff;
+            --accent: #fbbf24;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --dark: #0f172a;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+
+        html, body {
+            background-color: var(--bg);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            width: 100%;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+            color: #ffffff;
+            padding: 20px 12px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        header .school-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #fef08a;
+            margin-bottom: 6px;
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 6px 0;
+            color: #ffffff;
+        }
+
+        header .sub-info {
+            font-size: 0.92rem;
+            opacity: 0.95;
+            background: rgba(255, 255, 255, 0.14);
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(6px);
+            border-bottom: 2px solid var(--border);
+            padding: 8px 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .sticky-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .score-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .stars-badge {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #f59e0b;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .sound-btn {
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .progress-wrap {
+            flex: 1;
+            min-width: 110px;
+            max-width: 240px;
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #0f766e, #15803d);
+            width: 0%;
+            height: 100%;
+            transition: width 0.35s ease;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 18px auto 0 auto;
+            padding: 0 10px;
+        }
+
+        .exercise-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-light);
+            padding: 10px 12px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .card-header h2 {
+            font-size: 1.08rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .pts-badge {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 3px 10px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .context-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 0.96rem;
+        }
+
+        .math {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 700;
+            background: #e2e8f0;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin: 0 2px;
+            color: #0f172a;
+        }
+
+        .q-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+            background: #ffffff;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .q-box.solved {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+
+        .q-box.failed {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        .q-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-meta {
+            font-size: 0.78rem;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .answer-area {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-line {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 170px;
+            padding: 9px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            direction: ltr;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .sym-toolbar {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 4px;
+        }
+
+        .sym-btn {
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            direction: ltr;
+            unicode-bidi: isolate;
+            user-select: none;
+        }
+
+        .sym-btn { flex: 1 1 0; min-width: 0; padding: 6px 0; text-align: center; }
+
+        .sym-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .sym-btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-check {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-check:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-check:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        @keyframes shakeField {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .shake {
+            animation: shakeField 0.35s ease;
+            border-color: var(--danger) !important;
+        }
+
+        .feedback-box {
+            margin-top: 10px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .feedback-box.success {
+            display: block;
+            background: var(--success-bg);
+            color: var(--success);
+            border-right: 4px solid var(--success);
+        }
+
+        .feedback-box.hint {
+            display: block;
+            background: var(--warning-bg);
+            color: var(--warning);
+            border-right: 4px solid var(--warning);
+        }
+
+        .feedback-box.fail {
+            display: block;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-right: 4px solid var(--danger);
+        }
+
+        .model-solution {
+            margin-top: 12px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-right: 4px solid var(--secondary);
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.93rem;
+        }
+
+        .model-solution h4 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 0.98rem;
+        }
+
+        .sol-line {
+            padding: 3px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .sol-result {
+            margin-top: 6px;
+            font-weight: 800;
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 5px 8px;
+            border-radius: 6px;
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.86rem;
+            background: #ffffff;
+        }
+
+        .rubric-table td .math { white-space: nowrap; }
+        .rubric-table th, .rubric-table td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 8px;
+            text-align: right;
+        }
+
+        .rubric-table th {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 800;
+        }
+
+        .star-burst {
+            display: inline-block;
+            animation: popStars 0.6s ease forwards;
+        }
+
+        @keyframes popStars {
+            0% { transform: scale(0.4); opacity: 0; }
+            60% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            max-width: 420px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 24px 18px;
+            text-align: center;
+            border-top: 6px solid var(--accent);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .modal-score {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+
+        .modal-stars {
+            font-size: 1.4rem;
+            color: #d97706;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .btn-close-modal {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 9px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 420px) {
+            header .school-title { font-size: 0.98rem; }
+            header h1 { font-size: 1.12rem; }
+            .input-line { flex-direction: column; }
+            input[type="text"], .btn-check { width: 100%; }
+        }
+    
+        .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 2px; font-size: .92em; }
+        .fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 1px; }
+        .fr > span:last-child { padding: 1px 3px 0; }
+        .vop { display: inline-block; direction: ltr; unicode-bidi: isolate; font-family: 'Courier New', Courier, monospace; font-weight: 700;
+               background: #e2e8f0; color: #0f172a; border-radius: 6px; padding: 4px 10px; margin: 4px 0; line-height: 1.45; font-size: 1.02rem; }
+        .vop div { font-family: inherit; white-space: pre; text-align: right; direction: ltr; unicode-bidi: bidi-override; }
+        .vop .ln { border-top: 2px solid #0f172a; }
+    
+.bem-intro{margin:0 0 6px;line-height:1.7}
+.bem-data p{margin:3px 0;line-height:1.7}
+.bem-warn{background:#fef9c3;border:1px solid #facc15;border-radius:8px;padding:6px 10px;margin:8px 0 4px;font-size:.92rem}
+.print-btn{margin-top:10px;background:#fff;color:#0f766e;border:2px solid #fde047;border-radius:20px;padding:6px 16px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit}
+#paper .copy{border:1.5px solid #334155;border-radius:8px;padding:5px 9px 5px 80px;margin:0 0 5mm;break-inside:avoid;position:relative}
+#paper .cut{border-top:1.5px dashed #64748b;margin:0 0 4mm;text-align:center;font-size:9pt;color:#64748b;line-height:0}
+#paper .cut span{background:#fff;padding:0 6px}
+#paper .ph{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:9.5pt}
+#paper .pt{text-align:center;font-weight:bold;font-size:12pt;border:1.5px solid #1e3a8a;border-radius:14px;padding:2px 8px;margin:3px auto 4px;width:fit-content;background:#eff6ff}
+#paper .qr{position:absolute;left:8px;top:6px;text-align:center;font-size:7pt;color:#475569;width:66px}
+#paper .qr img{width:58px;height:58px}
+#paper .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+#paper .ex{break-inside:avoid;margin:2px 0}
+#paper .ex h4{margin:3px 0 1px;font-size:10.5pt;background:#e0f2fe;border-radius:6px;padding:1px 6px}
+#paper .ex p,#paper .ex li{margin:1px 0;line-height:1.4}
+#paper svg{max-height:120px;width:auto!important;margin:2px auto!important}
+#paper .math{background:none!important;padding:0!important;font-family:Arial,sans-serif!important}
+#paper .bem-warn{padding:3px 6px;margin:2px 0}
+#paper .bem-data p{margin:0}
+#paper .bem-intro{margin:0}
+#paper .w3{font-size:8.6pt;padding:4px 6px 4px 74px;margin-bottom:3mm}
+#paper .w3 .cols{grid-template-columns:1fr 1fr 1fr;gap:2px 8px}
+#paper .w3 svg{max-height:88px}
+#paper .w3 .ex h4{font-size:8.8pt}
+#paper .w3 .ex p{line-height:1.3}
+#paper .w3 .pt{font-size:10pt;margin:1px auto 2px;padding:1px 8px}
+#paper .one .cols{display:block}
+#paper .one svg{max-height:150px}
+#paper{display:none;direction:rtl;font-family:Arial,"DejaVu Sans",sans-serif;color:#000;font-size:10.5pt;width:192mm}
+@media print{
+ @page{size:A4;margin:8mm 9mm}
+ body>*:not(#paper){display:none!important}
+ html,body{background:#fff!important;padding:0!important;margin:0!important}
+
+ #paper{display:block!important;width:auto}
+}
+
+#paper .copy{font-size:11pt;padding:6px 10px 6px 84px;margin:0}
+#paper .copy .cols{grid-template-columns:1fr 1fr;gap:4px 14px}
+#paper .copy.flow{font-size:12pt}
+#paper .copy.flow .cols{display:block}
+#paper .copy.flow .ex{margin:0 0 4mm}
+#paper .copy.flow svg{max-height:170px}
+#paper .ex h4{font-size:11.5pt}
+#solpaper{display:none;direction:rtl;font-family:Arial,"DejaVu Sans",sans-serif;color:#000;font-size:10.5pt}
+#solpaper .sxs{columns:2;column-gap:7mm;column-rule:1px solid #cbd5e1}
+#solpaper .sx{margin:0 0 2mm}
+#solpaper h4{break-after:avoid}
+#solpaper h4{margin:2px 0;font-size:11pt;background:#dcfce7;border-radius:6px;padding:1px 6px}
+#solpaper .ph{display:flex;justify-content:space-between;font-weight:bold;font-size:9.5pt}
+#solpaper .pt{text-align:center;font-weight:bold;font-size:12pt;border:1.5px solid #166534;border-radius:14px;padding:2px 8px;margin:3px auto 6px;width:fit-content;background:#f0fdf4}
+#solpaper .sq{margin:2px 0 4px;break-inside:avoid;text-align:right}
+#solpaper .sq p{margin:1px 0;line-height:1.4;text-align:right}
+#solpaper .sq p *{text-align:right}
+#solpaper table{border-collapse:collapse;margin:2px 0 3px;font-size:9.5pt}
+#solpaper td,#solpaper th{border:1px solid #64748b;padding:1px 6px}
+#solpaper .math{background:none!important;padding:0!important;font-family:Arial,sans-serif!important}
+/* 2026-11-07 shape of his model «فرض الفصل الأول» papers: title box, red underlined headings, one column, figure on the left */
+#paper .copy{border:none;border-radius:0;padding:0 0 0 0}
+#paper .copy .cols,#paper .copy.flow .cols{display:block}
+#paper .ttl{border:1.5px solid #1e293b;border-radius:6px;text-align:center;font-weight:bold;font-size:13pt;padding:5px 8px;margin:4px 0 6px 82px}
+#paper .copy .ph{padding-left:82px}
+#paper .qr{top:0;left:0}
+#paper .ex{margin:0 0 3mm;overflow:hidden;border:none!important;box-shadow:none!important;background:none!important;padding:0!important;border-radius:0!important}
+#paper .ex h4,#solpaper h4{background:none!important;color:#b91c1c;text-decoration:underline;font-size:12.5pt;padding:0;margin:4px 0 3px}
+#paper .ex .fig{float:left;width:40%;margin:0 0 2px 12px}
+#paper .ex .fig svg{max-width:100%!important;max-height:190px;margin:0 auto!important}
+#paper .ex p{line-height:1.55}
+#paper .bem-warn{background:none;border:none;padding:0;font-size:10pt}
+#paper .foot{text-align:center;font-size:8pt;color:#475569;border-top:1px solid #cbd5e1;margin-top:3mm;padding-top:1mm;clear:both}
+#solpaper .ttl{border:1.5px solid #1e293b;border-radius:6px;text-align:center;font-weight:bold;font-size:13pt;padding:4px 8px;margin:4px 0 6px}
+.sol-btn{display:none}
+.sol-wait{margin-top:6px;font-size:.85rem;color:#64748b}
+@media print{
+ body.psol>*:not(#solpaper){display:none!important}
+ body.psol #solpaper{display:block!important}
+ body.psol #paper{display:none!important}
+}
+.vc{position:relative;display:inline-block;padding-top:.32em;line-height:1}.vc::before{content:"";position:absolute;top:.12em;left:.05em;right:.12em;border-top:1.4px solid currentColor}.vc::after{content:"";position:absolute;top:-.02em;right:.06em;width:.26em;height:.26em;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}</style>
+</head>
+<body>
+
+    <header>
+        <div class="school-title">متوسطة محمد العربي بن مهيدي، بلدية وادي فراغة، ولاية قالمة — الأستاذ: يوسفي السوفي</div>
+        <h1>سلسلة الشهادة الرابعة التفاعلي في الرياضيات</h1>
+        <div class="sub-info">المستوى: السنة الرابعة متوسط | المقطع الخامس: جملة معادلتين والدوال الخطية والتآلفية | وضعيات الدوال في مواضيع 2007-2013 | 5 تمارين على 20 (الآلة الحاسبة مسموح بها)<br>حلّ في الكراس ثم تحقق هنا (الآلة الحاسبة مسموح بها)</div>
+        <button class="print-btn" onclick="document.body.classList.remove('psol');window.print()">🖨️ النسخة الورقية للطباعة</button> <button class="print-btn sol-btn" onclick="printSol()">🖨️ النسخة الورقية للحل</button><div class="sol-wait"></div>
+    </header>
+
+    <div class="sticky-bar">
+        <div class="sticky-inner">
+            <div class="stat-group">
+                <span class="score-badge">العلامة: <span class="math" id="scoreVal" style="background:transparent;color:#fff;padding:0;">0 / 20</span></span>
+                <span class="stars-badge">⭐ <span class="math" id="starsVal" style="background:transparent;color:#b45309;padding:0;">0</span></span>
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()" title="تشغيل/كتم الصوت">🔊</button>
+            </div>
+            <div class="progress-wrap" title="شريط التقدم">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="exercisesRoot"></div>
+
+    <div class="modal-overlay" id="finalModal">
+        <div class="modal-card">
+            <h3 id="finalTitle">🎉 أحسنت! أتممت جميع الأسئلة</h3>
+            <p>لقد أنهيت سلسلة الشهادة الرابعة</p>
+            <div class="modal-score" id="finalScoreText">0 / 20</div>
+            <div class="modal-stars" id="finalStarsText">⭐ 0 نجمة</div>
+            <button type="button" class="btn-close-modal" onclick="document.getElementById('finalModal').style.display='none'">مراجعة إجاباتي</button>
+        </div>
+    </div>
+
+    <script>
+        let soundEnabled = true;
+        let totalScore = 0;
+        let totalStars = 0;
+        let completedQuestions = 0;
+        let totalQuestionsCount = 0;
+
+        const attemptsLeft = {};
+        const questionEarned = {};
+        const questionLocked = {};
+
+        const symbols1AM = ["x", "(", ")", ";", "−", ",", "/", "⌫"];
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'success') {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.18);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.setValueAtTime(180, ctx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        const exercises = [
+ {
+  "id": 1,
+  "pts": 4,
+  "title": "التمرين 1: تسعيرتا سيارات الأجرة (2007)",
+  "context": "<span style=\"color:#0f766e;font-size:.9em\">(شهادة التعليم المتوسط 2007، الوضعية الإدماجية، مكيّف: التمثيل البياني والقراءة البيانية عُوّضا بحسابات)</span><br>تقترح شركة لسيارات الأجرة التسعيرتين:<br>– التسعيرة الأولى: <span class=\"math\">15 DA</span> للكيلومتر الواحد لغير المنخرطين.<br>– التسعيرة الثانية: <span class=\"math\">12 DA</span> للكيلومتر مع مشاركة شهرية قدرها <span class=\"math\">900 DA</span>.<br><span class=\"math\">x</span> عدد الكيلومترات، <span class=\"math\">y₁ = 15x</span> و<span class=\"math\">y₂ = 12x + 900</span>.",
+  "questions": [
+   {
+    "qId": "1-1",
+    "text": "1) ما المبلغ حسب التسعيرة الأولى لمسافة <span class=\"math\">60 km</span> (بـ DA)؟",
+    "exact": [
+     "900"
+    ],
+    "partial": [
+     "1620",
+     "720"
+    ],
+    "h1": "<span class=\"math\">15 × 60</span>.",
+    "h2": "عوّض <span class=\"math\">x</span> بـ <span class=\"math\">60</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">y₁ = 15 × 60</span>",
+     "النتيجة: <span class=\"math\">900 DA</span>",
+     "<b>الاستنتاج:</b> المبلغ <span class=\"math\">900 DA</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "1-2",
+    "text": "2) دفع زبون <span class=\"math\">5100 DA</span> حسب التسعيرة الأولى. ما المسافة المقطوعة (بـ km)؟",
+    "exact": [
+     "340"
+    ],
+    "partial": [
+     "350",
+     "425"
+    ],
+    "h1": "حل <span class=\"math\">15x = 5100</span>.",
+    "h2": "<span class=\"math\">5100 ÷ 15</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">15x = 5100</span>",
+     "النتيجة: <span class=\"math\">x = 340</span>",
+     "<b>الاستنتاج:</b> المسافة <span class=\"math\">340 km</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "1-3",
+    "text": "3) دفع زبون <span class=\"math\">3060 DA</span> حسب التسعيرة الثانية. ما المسافة المقطوعة (بـ km)؟",
+    "exact": [
+     "180"
+    ],
+    "partial": [
+     "255",
+     "204"
+    ],
+    "h1": "حل <span class=\"math\">12x + 900 = 3060</span>.",
+    "h2": "<span class=\"math\">12x = 2160</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">12x + 900 = 3060</span>",
+     "<span class=\"math\">12x = 2160</span>",
+     "النتيجة: <span class=\"math\">x = 180</span>",
+     "<b>الاستنتاج:</b> المسافة <span class=\"math\">180 km</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "1-4",
+    "text": "4) حل المتراجحة <span class=\"math\">15x &gt; 12x + 900</span>: اكتب الحل على الشكل <span class=\"math\">x &gt; …</span>",
+    "exact": [
+     "x > 300",
+     "x>300",
+     "300 < x",
+     "300<x"
+    ],
+    "partial": [
+     "x < 300",
+     "x<300",
+     "x > 100",
+     "x>100",
+     "300"
+    ],
+    "h1": "<span class=\"math\">15x − 12x &gt; 900</span>.",
+    "h2": "<span class=\"math\">3x &gt; 900</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين. نضرب أو نقسم طرفي متراجحة على عدد موجب فلا يتغير اتجاهها.",
+     "<span class=\"math\">3x &gt; 900</span>",
+     "<span class=\"math\">x &gt; 300</span>",
+     "النتيجة: <span class=\"math\">x &gt; 300</span>: التسعيرة الثانية أفضل لأكثر من <span class=\"math\">300 km</span>",
+     "<b>الاستنتاج:</b> التسعيرة الثانية أفضل حين تزيد المسافة عن <span class=\"math\">300 km</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "pts": 4,
+  "title": "التمرين 2: الخزان والمسبح (2009)",
+  "context": "<span style=\"color:#0f766e;font-size:.9em\">(شهادة التعليم المتوسط 2009، الوضعية الإدماجية، مكيّف: التمثيل البياني عُوّض بحل المعادلة)</span><br>خزان ماء على شكل أسطوانة دورانية نصف قطر قاعدتها <span class=\"math\">5 m</span> وارتفاعها <span class=\"math\">4 m</span>، لتزويد مسبح على شكل متوازي مستطيلات أبعاده <span class=\"math\">20 m</span> ، <span class=\"math\">6 m</span> و<span class=\"math\">2 m</span> (نأخذ <span class=\"math\">π = 3,14</span>).<br>الخزان مملوء تماما والمسبح فارغ، وتدفق الماء <span class=\"math\">12 m³</span> في الساعة.<br><span class=\"math\">f(x) = 314 − 12x</span> كمية الماء الباقية في الخزان و<span class=\"math\">g(x) = 12x</span> كمية الماء في المسبح بعد <span class=\"math\">x</span> ساعة.",
+  "questions": [
+   {
+    "qId": "2-1",
+    "text": "1) احسب سعة الخزان (بـ m³).",
+    "exact": [
+     "314"
+    ],
+    "partial": [
+     "62.8",
+     "1256",
+     "240"
+    ],
+    "h1": "حجم الأسطوانة = <span class=\"math\">π × r² × h</span>.",
+    "h2": "<span class=\"math\">3,14 × 25 × 4</span>.",
+    "steps": [
+     "<b>الطريقة:</b> حجم أسطوانة دورانية: <span class=\"math\">V = π × r² × h</span>.",
+     "<span class=\"math\">V = 3,14 × 5² × 4 = 3,14 × 100</span>",
+     "النتيجة: <span class=\"math\">314 m³</span>",
+     "<b>الاستنتاج:</b> سعة الخزان <span class=\"math\">314 m³</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "2-2",
+    "text": "2) احسب كمية الماء الباقية في الخزان بعد <span class=\"math\">3</span> ساعات (بـ m³).",
+    "exact": [
+     "278"
+    ],
+    "partial": [
+     "36",
+     "302"
+    ],
+    "h1": "احسب <span class=\"math\">f(3)</span>.",
+    "h2": "<span class=\"math\">314 − 36</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">f(3) = 314 − 12 × 3 = 314 − 36</span>",
+     "النتيجة: <span class=\"math\">278 m³</span>",
+     "<b>الاستنتاج:</b> يبقى <span class=\"math\">278 m³</span> في الخزان، وفي المسبح <span class=\"math\">36 m³</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "2-3",
+    "text": "3) جد الوقت المستغرق لملء المسبح (بالساعات).",
+    "exact": [
+     "20"
+    ],
+    "partial": [
+     "240",
+     "26,2"
+    ],
+    "h1": "سعة المسبح <span class=\"math\">20 × 6 × 2 = 240 m³</span>.",
+    "h2": "حل <span class=\"math\">12x = 240</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "سعة المسبح: <span class=\"math\">20 × 6 × 2 = 240 m³</span>",
+     "<span class=\"math\">12x = 240</span>",
+     "النتيجة: <span class=\"math\">x = 20</span>",
+     "<b>الاستنتاج:</b> يمتلئ المسبح في <span class=\"math\">20</span> ساعة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "2-4",
+    "text": "4) حل المعادلة <span class=\"math\">f(x) = g(x)</span> (دوّر الحل إلى <span class=\"math\">0,1</span>).",
+    "exact": [
+     "13,1"
+    ],
+    "partial": [
+     "13",
+     "13,08",
+     "26,2"
+    ],
+    "h1": "<span class=\"math\">314 − 12x = 12x</span>.",
+    "h2": "<span class=\"math\">24x = 314</span>.",
+    "steps": [
+     "<b>الطريقة:</b> نقطة تقاطع تمثيلي <span class=\"math\">f</span> و<span class=\"math\">g</span>: فاصلتها حل المعادلة <span class=\"math\">f(x) = g(x)</span>، وترتيبها <span class=\"math\">f</span> لهذه الفاصلة.",
+     "<span class=\"math\">314 = 24x</span>",
+     "<span class=\"math\">x = 314 ÷ 24 ≈ 13,08</span>",
+     "النتيجة: <span class=\"math\">x ≈ 13,1</span>",
+     "<b>الاستنتاج:</b> بعد <span class=\"math\">13,1</span> ساعة تقريبا تتساوى كمية الماء في الخزان والمسبح."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "pts": 4,
+  "title": "التمرين 3: صيغ تسديد المكالمات (2011)",
+  "context": "<span style=\"color:#0f766e;font-size:.9em\">(شهادة التعليم المتوسط 2011، الوضعية الإدماجية، مكيّف: التمثيل البياني والقراءة البيانية عُوّضا بحل معادلة ومتراجحة)</span><br>تقترح وكالة تجارية للاتصالات الهاتفية للتسديد الشهري الصيغ:<br>– الصيغة (أ): <span class=\"math\">11 DA</span> للدقيقة.<br>– الصيغة (ب): اشتراك شهري <span class=\"math\">600 DA</span> و<span class=\"math\">5 DA</span> للدقيقة.<br>– الصيغة (ج): اشتراك شهري <span class=\"math\">1200 DA</span> و<span class=\"math\">3 DA</span> للدقيقة.<br><span class=\"math\">x</span> المدة بالدقائق.",
+  "questions": [
+   {
+    "qId": "3-1",
+    "text": "1) احسب تكلفة مكالمات مدتها <span class=\"math\">100</span> دقيقة حسب الصيغة (ج) (بـ DA).",
+    "exact": [
+     "1500"
+    ],
+    "partial": [
+     "1100",
+     "300"
+    ],
+    "h1": "<span class=\"math\">1200 + 3 × 100</span>.",
+    "h2": "عوّض <span class=\"math\">x</span> بـ <span class=\"math\">100</span> في <span class=\"math\">3x + 1200</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">y = 3x + 1200</span>",
+     "<span class=\"math\">3 × 100 + 1200 = 1500</span>",
+     "النتيجة: <span class=\"math\">1500 DA</span>",
+     "<b>الاستنتاج:</b> التكلفة <span class=\"math\">1500 DA</span>."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "3-2",
+    "text": "2) من أجل <span class=\"math\">100</span> دقيقة، أي صيغتين لهما نفس التكلفة مع التعليل؟<br>✍️ علّل في كراسك، ثم اكتب <span class=\"math\">1</span> (أ) و(ب)، <span class=\"math\">2</span> (ب) و(ج)، أو <span class=\"math\">3</span> (أ) و(ج).",
+    "exact": [
+     "1"
+    ],
+    "partial": [
+     "2",
+     "3"
+    ],
+    "h1": "احسب التكاليف الثلاث.",
+    "h2": "<span class=\"math\">1100</span> ، <span class=\"math\">1100</span> و<span class=\"math\">1500</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.",
+     "(أ): <span class=\"math\">11 × 100 = 1100 DA</span>",
+     "(ب): <span class=\"math\">600 + 500 = 1100 DA</span>",
+     "(ج): <span class=\"math\">1500 DA</span>",
+     "النتيجة: (أ) و(ب) (<span class=\"math\">1</span>)",
+     "<b>الاستنتاج:</b> الصيغتان (أ) و(ب) متساويتان (<span class=\"math\">1100 DA</span>)."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "3-3",
+    "text": "3) من أجل كم دقيقة تتساوى تكلفتا الصيغتين (ب) و(ج)؟",
+    "exact": [
+     "300"
+    ],
+    "partial": [
+     "100",
+     "600"
+    ],
+    "h1": "حل <span class=\"math\">5x + 600 = 3x + 1200</span>.",
+    "h2": "<span class=\"math\">2x = 600</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.",
+     "<span class=\"math\">5x + 600 = 3x + 1200</span>",
+     "<span class=\"math\">2x = 600</span>",
+     "النتيجة: <span class=\"math\">x = 300</span>",
+     "<b>الاستنتاج:</b> تتساوى (ب) و(ج) من أجل <span class=\"math\">300</span> دقيقة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "3-4",
+    "text": "4) الصيغة (ب) هي الأقل تكلفة بين <span class=\"math\">100</span> و<span class=\"math\">300</span> دقيقة. ما أكبر مدة (عدد طبيعي من الدقائق) تكون فيها (ب) الأقل تكلفة؟",
+    "exact": [
+     "299"
+    ],
+    "partial": [
+     "300",
+     "101"
+    ],
+    "h1": "(ب) أقل من (ج): <span class=\"math\">5x + 600 &lt; 3x + 1200</span>.",
+    "h2": "<span class=\"math\">x &lt; 300</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.",
+     "(ب) أقل من (أ): <span class=\"math\">x &gt; 100</span>",
+     "(ب) أقل من (ج): <span class=\"math\">x &lt; 300</span>",
+     "النتيجة: أكبر مدة <span class=\"math\">299</span> دقيقة",
+     "<b>الاستنتاج:</b> الصيغة (ب) هي الأقل تكلفة من <span class=\"math\">101</span> إلى <span class=\"math\">299</span> دقيقة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "pts": 4,
+  "title": "التمرين 4: صيغتا اقتناء الجريدة (2012)",
+  "context": "<span style=\"color:#0f766e;font-size:.9em\">(شهادة التعليم المتوسط 2012، الوضعية الإدماجية، مكيّف: التمثيل البياني والقراءة البيانية عُوّضا بحسابات)</span><br>يقترح مدير صحيفة يومية على زبائنه صيغتين لاقتناء الجريدة:<br>– الصيغة الأولى: ثمن الجريدة <span class=\"math\">10 DA</span>.<br>– الصيغة الثانية: ثمن الجريدة <span class=\"math\">8 DA</span> مع اشتراك قدره <span class=\"math\">500 DA</span>.<br><span class=\"math\">x</span> عدد الجرائد المشتراة، <span class=\"math\">f(x) = 10x</span> و<span class=\"math\">g(x) = 8x + 500</span>.",
+  "questions": [
+   {
+    "qId": "4-1",
+    "text": "1) دفع زبون <span class=\"math\">3300 DA</span> حسب الصيغة الثانية. كم جريدة اشترى؟",
+    "exact": [
+     "350"
+    ],
+    "partial": [
+     "330",
+     "412.5"
+    ],
+    "h1": "حل <span class=\"math\">8x + 500 = 3300</span>.",
+    "h2": "<span class=\"math\">8x = 2800</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">8x + 500 = 3300</span>",
+     "<span class=\"math\">8x = 2800</span>",
+     "النتيجة: <span class=\"math\">x = 350</span>",
+     "<b>الاستنتاج:</b> اشترى <span class=\"math\">350</span> جريدة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "4-2",
+    "text": "2) حل المعادلة <span class=\"math\">f(x) = g(x)</span>.",
+    "exact": [
+     "250"
+    ],
+    "partial": [
+     "2500",
+     "50"
+    ],
+    "h1": "<span class=\"math\">10x = 8x + 500</span>.",
+    "h2": "<span class=\"math\">2x = 500</span>.",
+    "steps": [
+     "<b>الطريقة:</b> نقطة تقاطع تمثيلي <span class=\"math\">f</span> و<span class=\"math\">g</span>: فاصلتها حل المعادلة <span class=\"math\">f(x) = g(x)</span>، وترتيبها <span class=\"math\">f</span> لهذه الفاصلة.",
+     "<span class=\"math\">10x = 8x + 500</span>",
+     "<span class=\"math\">2x = 500</span>",
+     "النتيجة: <span class=\"math\">x = 250</span>",
+     "<b>الاستنتاج:</b> من أجل <span class=\"math\">250</span> جريدة تتساوى الصيغتان (<span class=\"math\">2500 DA</span>)."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "4-3",
+    "text": "3) ما الصيغة الأفضل عند اقتناء <span class=\"math\">150</span> جريدة مع التعليل؟<br>✍️ علّل في كراسك، ثم اكتب <span class=\"math\">1</span> الأولى أو <span class=\"math\">2</span> الثانية.",
+    "exact": [
+     "1"
+    ],
+    "partial": [
+     "2"
+    ],
+    "h1": "قارن <span class=\"math\">f(150)</span> و<span class=\"math\">g(150)</span>.",
+    "h2": "<span class=\"math\">1500</span> مقابل <span class=\"math\">1700</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.",
+     "<span class=\"math\">f(150) = 1500 DA</span>",
+     "<span class=\"math\">g(150) = 1200 + 500 = 1700 DA</span>",
+     "النتيجة: الأولى (<span class=\"math\">1</span>)",
+     "<b>الاستنتاج:</b> الصيغة الأولى أفضل لـ <span class=\"math\">150</span> جريدة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "4-4",
+    "text": "4) ما الصيغة الأفضل عند اقتناء <span class=\"math\">270</span> جريدة مع التعليل؟<br>✍️ علّل في كراسك، ثم اكتب <span class=\"math\">1</span> الأولى أو <span class=\"math\">2</span> الثانية.",
+    "exact": [
+     "2"
+    ],
+    "partial": [
+     "1"
+    ],
+    "h1": "<span class=\"math\">270 &gt; 250</span>.",
+    "h2": "<span class=\"math\">2700</span> مقابل <span class=\"math\">2660</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.",
+     "<span class=\"math\">f(270) = 2700 DA</span>",
+     "<span class=\"math\">g(270) = 2160 + 500 = 2660 DA</span>",
+     "النتيجة: الثانية (<span class=\"math\">2</span>)",
+     "<b>الاستنتاج:</b> الصيغة الثانية أفضل لـ <span class=\"math\">270</span> جريدة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "pts": 4,
+  "title": "التمرين 5: كراء سيارة لحفل زفاف (2013)",
+  "context": "<span style=\"color:#0f766e;font-size:.9em\">(شهادة التعليم المتوسط 2013، الوضعية الإدماجية، مكيّف: التمثيل البياني والجدول عُوّضا بحسابات)</span><br>قررت عائلة كراء سيارة، فقدّمت لها ثلاث وكالات العروض:<br>– الوكالة الأولى: <span class=\"math\">4000 DA</span> لليوم الواحد.<br>– الوكالة الثانية: <span class=\"math\">3000 DA</span> لليوم الواحد يضاف إليه ضمان غير مسترجع قدره <span class=\"math\">1000 DA</span>.<br>– الوكالة الثالثة: <span class=\"math\">16000 DA</span> لمدة لا تتجاوز أسبوعا.<br><span class=\"math\">x</span> عدد الأيام: <span class=\"math\">f(x) = 4000x</span> ، <span class=\"math\">g(x) = 3000x + 1000</span> ، <span class=\"math\">h(x) = 16000</span>.",
+  "questions": [
+   {
+    "qId": "5-1",
+    "text": "1) ما تكلفة كراء السيارة لمدة <span class=\"math\">7</span> أيام عند الوكالة الثانية (بـ DA)؟",
+    "exact": [
+     "22000"
+    ],
+    "partial": [
+     "21000",
+     "28000",
+     "16000"
+    ],
+    "h1": "<span class=\"math\">3000 × 7 + 1000</span>.",
+    "h2": "عوّض <span class=\"math\">x</span> بـ <span class=\"math\">7</span>.",
+    "steps": [
+     "<b>الطريقة:</b> صورة <span class=\"math\">x</span> بالدالة <span class=\"math\">f</span> هي <span class=\"math\">f(x)</span>: نعوّض <span class=\"math\">x</span> بقيمته. السابقة: نحل المعادلة <span class=\"math\">f(x) = y</span>.",
+     "<span class=\"math\">g(7) = 21000 + 1000</span>",
+     "النتيجة: <span class=\"math\">22000 DA</span>",
+     "<b>الاستنتاج:</b> التكلفة <span class=\"math\">22000 DA</span> (والأولى <span class=\"math\">28000 DA</span>، والثالثة <span class=\"math\">16000 DA</span>)."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "5-2",
+    "text": "2) حل المعادلة <span class=\"math\">g(x) = h(x)</span>.",
+    "exact": [
+     "5"
+    ],
+    "partial": [
+     "4",
+     "15000"
+    ],
+    "h1": "<span class=\"math\">3000x + 1000 = 16000</span>.",
+    "h2": "<span class=\"math\">3000x = 15000</span>.",
+    "steps": [
+     "<b>الطريقة:</b> نقطة تقاطع تمثيلي <span class=\"math\">f</span> و<span class=\"math\">g</span>: فاصلتها حل المعادلة <span class=\"math\">f(x) = g(x)</span>، وترتيبها <span class=\"math\">f</span> لهذه الفاصلة.",
+     "<span class=\"math\">3000x + 1000 = 16000</span>",
+     "<span class=\"math\">3000x = 15000</span>",
+     "النتيجة: <span class=\"math\">x = 5</span>",
+     "<b>الاستنتاج:</b> من أجل <span class=\"math\">5</span> أيام تتساوى تكلفتا الوكالتين الثانية والثالثة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "5-3",
+    "text": "3) حل المعادلة <span class=\"math\">f(x) = h(x)</span>.",
+    "exact": [
+     "4"
+    ],
+    "partial": [
+     "5",
+     "1"
+    ],
+    "h1": "<span class=\"math\">4000x = 16000</span>.",
+    "h2": "<span class=\"math\">16000 ÷ 4000</span>.",
+    "steps": [
+     "<b>الطريقة:</b> نقطة تقاطع تمثيلي <span class=\"math\">f</span> و<span class=\"math\">g</span>: فاصلتها حل المعادلة <span class=\"math\">f(x) = g(x)</span>، وترتيبها <span class=\"math\">f</span> لهذه الفاصلة.",
+     "<span class=\"math\">4000x = 16000</span>",
+     "النتيجة: <span class=\"math\">x = 4</span>",
+     "<b>الاستنتاج:</b> من أجل <span class=\"math\">4</span> أيام تتساوى تكلفتا الوكالتين الأولى والثالثة."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   },
+   {
+    "qId": "5-4",
+    "text": "4) ما الوكالة الأنسب لكراء السيارة <span class=\"math\">3</span> أيام مع التعليل؟<br>✍️ علّل في كراسك، ثم اكتب <span class=\"math\">1</span> الأولى، <span class=\"math\">2</span> الثانية، أو <span class=\"math\">3</span> الثالثة.",
+    "exact": [
+     "2"
+    ],
+    "partial": [
+     "1",
+     "3"
+    ],
+    "h1": "احسب التكاليف الثلاث لـ <span class=\"math\">x = 3</span>.",
+    "h2": "<span class=\"math\">12000</span> ، <span class=\"math\">10000</span> و<span class=\"math\">16000</span>.",
+    "steps": [
+     "<b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.",
+     "الأولى: <span class=\"math\">12000 DA</span>",
+     "الثانية: <span class=\"math\">9000 + 1000 = 10000 DA</span>",
+     "الثالثة: <span class=\"math\">16000 DA</span>",
+     "النتيجة: الثانية (<span class=\"math\">2</span>)",
+     "<b>الاستنتاج:</b> الوكالة الثانية هي الأنسب لـ <span class=\"math\">3</span> أيام."
+    ],
+    "rubric": [
+     {
+      "step": "النتيجة",
+      "mark": "1"
+     }
+    ],
+    "pts": 1,
+    "partialZero": true
+   }
+  ]
+ }
+];
+
+        function exercisesCount() { return exercises.reduce((a, e) => a + e.questions.length, 0); }
+
+        function renderApp() {
+            totalQuestionsCount = exercisesCount();
+            const root = document.getElementById('exercisesRoot');
+            root.innerHTML = '';
+
+            exercises.forEach(ex => {
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+
+                let questionsHtml = '';
+                ex.questions.forEach(q => {
+                    attemptsLeft[q.qId] = 3;
+                    questionEarned[q.qId] = 0;
+                    questionLocked[q.qId] = false;
+
+                    let symHtml = '';
+                    symbols1AM.forEach(s => {
+                        symHtml += `<button type="button" class="sym-btn" onclick="pressSym('${q.qId}', '${s}')">${s}</button>`;
+                    });
+
+                    let stepsHtml = '';
+                    q.steps.forEach((st, idx) => {
+                        const isLast = (idx === q.steps.length - 1);
+                        stepsHtml += `<div class="${isLast ? 'sol-result' : 'sol-line'}">${st}</div>`;
+                    });
+
+                    let rubricRows = '';
+                    q.rubric.forEach(r => {
+                        rubricRows += `<tr><td>${r.step}</td><td><span class="math">${r.mark} ن</span></td></tr>`;
+                    });
+
+                    questionsHtml += `
+                        <div class="q-box" id="qbox-${q.qId}">
+                            <div class="q-title">
+                                <span>${q.text}</span>
+                                <span class="q-meta" id="meta-${q.qId}">المحاولات: <span class="math">3</span> | النقاط: <span class="math">${String(q.pts).replace('.', ',')}</span></span>
+                            </div>
+                            <div class="answer-area">
+                                <div class="input-line">
+                                    <input type="text" id="in-${q.qId}" placeholder="اكتب إجابتك هنا" autocomplete="off">
+                                    <button type="button" class="btn-check" id="btn-${q.qId}" onclick="checkAns(${ex.id}, '${q.qId}')">تحقق من الإجابة</button>
+                                </div>
+                                <div class="sym-toolbar">${symHtml}</div>
+                            </div>
+                            <div class="feedback-box" id="fb-${q.qId}"></div>
+                            <div class="model-solution" id="sol-${q.qId}">
+                                <h4>✔ الإجابة النموذجية المفصلة:</h4>
+                                ${stepsHtml}
+                                <table class="rubric-table">
+                                    <thead>
+                                        <tr><th>مراحل الحل (سلم التنقيط)</th><th>النقطة</th></tr>
+                                    </thead>
+                                    <tbody>${rubricRows}</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2>${ex.title}</h2>
+                        <span class="pts-badge"><span class="math">${String(ex.pts).replace('.', ',')}</span> ${ex.pts === 1 ? 'نقطة' : 'نقاط'}</span>
+                    </div>
+                    <div class="context-box">${ex.context}</div>
+                    ${questionsHtml}
+                `;
+                root.appendChild(card);
+            });
+        }
+
+        function pressSym(qId, sym) {
+            const inp = document.getElementById(`in-${qId}`);
+            if (!inp || inp.disabled) return;
+            if (sym === '⌫') {
+                inp.value = inp.value.slice(0, -1);
+            } else {
+                inp.value += sym;
+            }
+            inp.focus();
+        }
+
+        function normalizeInput(raw) {
+            if (!raw) return '';
+            const arDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+            let s = raw.toString().trim();
+            for (let i = 0; i < 10; i++) {
+                s = s.replace(new RegExp(arDigits[i], 'g'), i);
+            }
+            s = s.replace(/\s+/g, '');
+            s = s.replace(/^[a-zA-Z]\s*=/i, '');
+            s = s.replace(/،/g, ',').replace(/\./g, ',');
+            s = s.replace(/\*/g, '×').replace(/(\d)[xX](?=\d)/g, '$1×').replace(/[−–]/g, '-');
+            s = s.replace(/(da|دج|دينار|أوراق|ورقة|عشرة|عشرات|وحدة|متر|درجة|°c|c°|°|cm²|m²|m2|cm|m|kg|لتر|l)$/i, '');
+            s = s.replace(/-\((\d+\/\d+)\)/g, '-$1').replace(/\((-?\d+(?:,\d+)?)\)/g, '$1').replace(/^\((.*)\)$/, '$1').replace(/^\+(?=\d)/, '');
+            s = s.replace(/(\d),(\d*?)0+(?=$|[^\d])/g, (m, a, b) => b ? a + ',' + b : a);
+            return s.toLowerCase();
+        }
+
+        function updateHeaderStats() {
+            const formattedScore = String(Math.round(totalScore * 100) / 100).replace('.', ',');
+            document.getElementById('scoreVal').innerText = `${formattedScore} / 20`;
+            document.getElementById('starsVal').innerText = totalStars;
+            const pct = Math.min(100, Math.round((completedQuestions / totalQuestionsCount) * 100));
+            document.getElementById('progressBar').style.width = pct + '%';
+
+            if (completedQuestions === totalQuestionsCount) {
+                setTimeout(() => {
+                    document.getElementById('finalScoreText').innerText = `${formattedScore} / 20`;
+                    document.getElementById('finalTitle').innerText = totalScore >= 10 ? '🎉 أحسنت! أتممت جميع الأسئلة' : '💪 أتممت السلسلة! راجع الإجابات النموذجية وأعد المحاولة';
+                    document.getElementById('finalStarsText').innerText = `⭐ ${totalStars} نجمة`;
+                    document.getElementById('finalModal').style.display = 'flex';
+                }, 600);
+            }
+        }
+
+        function triggerShake(qId) {
+            const inp = document.getElementById(`in-${qId}`);
+            inp.classList.remove('shake');
+            void inp.offsetWidth;
+            inp.classList.add('shake');
+        }
+
+        const FBMSG = {"ok": ["أحسنت! تركيزك أوصلك إلى الجواب الصحيح.", "ممتاز! أخذت وقتك وفكّرت جيدا، وهذه هي النتيجة.", "برافو! التأنّي في الحساب يصنع النجاح.", "رائع! جهدك يستحق هذه النجوم.", "إجابة صحيحة! واصل بنفس الهدوء والتركيز.", "أحسنت! من يقرأ السؤال جيدا يصل إلى الحل.", "عمل متقن! الدقة أهم من السرعة، وأنت أثبتّ ذلك.", "بارك الله فيك! تقدّم خطوة بخطوة كما فعلت الآن."], "w1": ["لا بأس، الخطأ جزء من التعلّم. أعد قراءة السؤال بهدوء.", "تمهّل قليلا: كلما أسرعت قلّ تركيزك. خذ وقتك.", "محاولة جيدة! راجع حسابك خطوة بخطوة.", "كل خطأ يعلّمنا شيئا جديدا. ركّز وحاول مرة أخرى.", "لا تستعجل. اقرأ المعطيات من جديد ثم فكّر.", "أنت قريب. أعطِ هذا السؤال الوقت الذي يحتاجه.", "الخطأ ليس فشلا بل خطوة نحو الفهم. حاول مجددا.", "هدّئ السرعة وزِد التركيز، وستجد الطريق."], "w2": ["محاولة أخيرة: اكتب الحساب على ورقة قبل أن تجيب.", "لا تيأس! التركيز يأتي مع الهدوء. اقرأ التلميح جيدا.", "السرعة والتركيز لا يجتمعان: تمهّل في هذه المحاولة الأخيرة.", "ابذل جهدا إضافيا صغيرا، فالحل قريب منك.", "راجع كل خطوة على حدة، ولا تتسرّع.", "كل العلماء أخطؤوا قبل أن ينجحوا. ركّز في هذه المحاولة."], "fail": ["لا بأس، فكلّ خطأ درسٌ يقرّبك من النجاح. اقرأ الإجابة النموذجية وسلم التنقيط بتمعّن.", "تعلّمنا شيئا جديدا اليوم! تأمّل خطوات الحل، وأعد التمرين غدا بهدوء.", "لا بأس، الفهم يحتاج وقتا وجهدا. راجع الحل خطوة بخطوة.", "المهم أن نفهم لماذا أخطأنا. اقرأ الحل، ثم حاول إعادته وحدك على ورقة.", "الصبر والتركيز مفتاحا النجاح. راجع الحل وستنجح في المرة القادمة."]};
+        function fbPick(kind, qId) { const a = FBMSG[kind]; const p = String(qId).split('-'); const n = (+p[0]) * 3 + (+p[1] || 0) + kind.length; return a[n % a.length]; }
+        function checkAns(exId, qId) {
+            if (questionLocked[qId]) return;
+            const ex = exercises.find(e => e.id === exId);
+            const q = ex.questions.find(item => item.qId === qId);
+            const inp = document.getElementById(`in-${qId}`);
+            const fb = document.getElementById(`fb-${qId}`);
+            const val = normalizeInput(inp.value);
+
+            if (!val) {
+                triggerShake(qId);
+                fb.className = 'feedback-box hint';
+                fb.innerHTML = 'يرجى كتابة إجابتك أولاً في الخانة قبل الضغط على زر التحقق.';
+                return;
+            }
+
+            const isExactMatch = q.exact.some(ans => normalizeInput(ans) === val);
+            if (isExactMatch) {
+                const rem = attemptsLeft[qId];
+                const starsAwarded = (rem === 3) ? 3 : (rem === 2 ? 2 : 1);
+                const starIcons = '⭐'.repeat(starsAwarded);
+
+                const prevPts = questionEarned[qId] || 0;
+                totalScore += (q.pts - prevPts);
+                questionEarned[qId] = q.pts;
+                totalStars += starsAwarded;
+                questionLocked[qId] = true;
+                completedQuestions++;
+
+                playTone('success');
+                document.getElementById(`qbox-${qId}`).classList.add('solved');
+                inp.disabled = true;
+                document.getElementById(`btn-${qId}`).disabled = true;
+
+                fb.className = 'feedback-box success';
+                fb.innerHTML = `<span class="star-burst">${starIcons}</span> ${fbPick('ok', qId)} نلت العلامة الكاملة (<span class="math">${String(q.pts).replace('.', ',')} ن</span>).`;
+                flyStars(fb, 18);
+                document.getElementById(`sol-${qId}`).style.display = 'block';
+                updateHeaderStats();
+                return;
+            }
+
+            const isPartialMatch = q.partial && q.partial.some(ans => normalizeInput(ans) === val);
+            if (isPartialMatch) {
+                if (q.partialZero) { handleWrongAttempt(q, q.partialMsg); return; }
+                const halfPts = Math.round((q.pts / 2) * 100) / 100;
+                const prevPts = questionEarned[qId] || 0;
+                if (halfPts > prevPts) {
+                    totalScore += (halfPts - prevPts);
+                    questionEarned[qId] = halfPts;
+                }
+                handleWrongAttempt(q, `${q.partialMsg} (حصلت على نصف العلامة <span class="math">${String(halfPts).replace('.', ',')} ن</span>، صحّح الشكل لتنال العلامة الكاملة).`);
+                updateHeaderStats();
+                return;
+            }
+
+            handleWrongAttempt(q, null);
+        }
+
+        function handleWrongAttempt(q, customReason) {
+            const qId = q.qId;
+            attemptsLeft[qId]--;
+            const rem = attemptsLeft[qId];
+            const inp = document.getElementById(`in-${qId}`);
+            const fb = document.getElementById(`fb-${qId}`);
+
+            playTone('error');
+            triggerShake(qId);
+            document.getElementById(`meta-${qId}`).innerHTML = `المحاولات: <span class="math">${rem}</span> | النقاط: <span class="math">${String(q.pts).replace('.', ',')}</span>`;
+
+            if (rem === 2) {
+                fb.className = 'feedback-box hint';
+                fb.innerHTML = `${customReason ? customReason + '<br>' : fbPick('w1', qId) + '<br>'}<strong>💡 التلميح 1:</strong> ${q.h1}`;
+                flyStars(fb, 9, ['⭐','💡','✨']);
+            } else if (rem === 1) {
+                fb.className = 'feedback-box hint';
+                fb.innerHTML = `${customReason ? customReason + '<br>' : fbPick('w2', qId) + '<br>'}<strong>💡 التلميح 2:</strong> ${q.h2}`;
+                flyStars(fb, 9, ['⭐','💡','✨']);
+            } else {
+                questionLocked[qId] = true;
+                completedQuestions++;
+                inp.disabled = true;
+                document.getElementById(`btn-${qId}`).disabled = true;
+                document.getElementById(`qbox-${qId}`).classList.add('failed');
+
+                fb.className = 'feedback-box fail';
+                fb.innerHTML = (questionEarned[qId] > 0 ? `احتفظت بنصف العلامة (<span class="math">${String(questionEarned[qId]).replace('.', ',')} ن</span>) لأن إجابتك كانت قريبة.<br>` : '') + '🌟 ' + fbPick('fail', qId);
+                document.getElementById(`sol-${qId}`).style.display = 'block';
+                updateHeaderStats();
+            }
+        }
+
+        window.onload = renderApp;
+    </script>
+<!-- flyStars: نجوم متطايرة -->
+<style>.fly-star{position:fixed;z-index:70;font-size:1.45rem;pointer-events:none;animation:flystar 1s ease-out forwards}
+@keyframes flystar{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(220deg);opacity:0}}</style>
+<script>function flyStars(el, n, icons){ try{ icons = icons || ['⭐','✨','🌟']; const r = el.getBoundingClientRect(), x = r.left + r.width/2, y = Math.max(r.top, 0) + 20;
+ for (let i = 0; i < n; i++){ const s = document.createElement('span'); s.className = 'fly-star'; s.textContent = icons[i % icons.length];
+  const a = Math.random()*2*Math.PI, d = 60 + Math.random()*90; s.style.left = x + 'px'; s.style.top = y + 'px';
+  s.style.setProperty('--dx', Math.cos(a)*d + 'px'); s.style.setProperty('--dy', Math.sin(a)*d - 40 + 'px');
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1050); } }catch(e){} }</script>
+<div id="paper"><div class="copy flow" data-pages="0"><div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMMAAADDAQAAAAAXBJgHAAACdklEQVR4nMWYTY7UMBSE68WR3DsHcQC3xDkmaY7CPQaSxi3NsUjDCbiBvWMzkrPCljIpFt2IDTNi0fPwJouS9Sp65c8/Qvx9pOYZAbixUkVEqkibcJYpVZEpiUh76zrPKi2GGclubx7f/fjpWthzj0TgpOagAaUFsEyoJn0cdncyoUp3+zovK9XkE7hhjLX51zm3UtrLh52J0n9/3NuyvP2g6qCBcAXg1mTnpU3LwU2wzJoOziJ79DhhObgQwQ4QkUnNAUiSRRgiZxei5XVENQdlYIjoHckNY8SQAQiDmoMGX/E0FEki1eST57EbWe5k1exCBuzmyNK7EHnO8HZ2il3g5ibP2QVyditKDxPthlGxC98y0k5S3e+wTH4nrPuiSWVwc6u3MwwhJO0GwyKaa4FnrijCEO12gdEYAdUczIAnuYLk6jFkQ/SqDphN/I0CQzKbaGenxwOQDCwDV88N9yiSDcuQ9dYCimQTyXwPO2MkgDEW1S6UHvDoXYiQjEsSqckDlIErOLvJ88zpDyJV14KhJQPtlQzwGHR5kMfIzZEQBqKHOg82wPPMyRe4EC2zudjQywEuP72Cm2PEkO+hujc2GDI8JD/EapIM/NIZLu+z3jkRJEMEYFjgJpB5pHIOSBK9m8DZrb70GIlekcpNle4owBIoh6VNOzgRYFE9pZEskg3t7Ei7ucCiyYPL3Rl3HVL9hKPUA5Beo86zCspARpKkZYYvvQss0MwBKC1qgye53JkkP8nuNeq8rNgZgD1KFbADLJNeEq8Ku4e462HoPgMo7PTvzsuK2uC4r2O+PiJo7gtAgQuxCCePgSvsBqOWRPnvb2m/AEhmrTkPIT8BAAAAAElFTkSuQmCC" alt="QR"><br>امسح للتصحيح</div><div class="ph"><span>متوسطة محمد العربي بن مهيدي — وادي فراغة، قالمة</span><span>السنة الرابعة متوسط</span></div><div class="ttl">سلسلة الشهادة الرابعة في مادة الرياضيات للسنة الرابعة متوسط</div><div class="ph"><span>الاسم واللقب: ........................</span><span>القسم: ........</span></div><div class="cols"><div class="ex"><h4>التمرين الأول (4 ن): تسعيرتا سيارات الأجرة (2007)</h4><span style="color:#0f766e;font-size:.9em">(شهادة التعليم المتوسط 2007، الوضعية الإدماجية، مكيّف: التمثيل البياني والقراءة البيانية عُوّضا بحسابات)</span><br>تقترح شركة لسيارات الأجرة التسعيرتين:<br>– التسعيرة الأولى: <span class="math">15 DA</span> للكيلومتر الواحد لغير المنخرطين.<br>– التسعيرة الثانية: <span class="math">12 DA</span> للكيلومتر مع مشاركة شهرية قدرها <span class="math">900 DA</span>.<br><span class="math">x</span> عدد الكيلومترات، <span class="math">y₁ = 15x</span> و<span class="math">y₂ = 12x + 900</span>.<p>1) ما المبلغ حسب التسعيرة الأولى لمسافة <span class="math">60 km</span> (بـ DA)؟</p><p>2) دفع زبون <span class="math">5100 DA</span> حسب التسعيرة الأولى. ما المسافة المقطوعة (بـ km)؟</p><p>3) دفع زبون <span class="math">3060 DA</span> حسب التسعيرة الثانية. ما المسافة المقطوعة (بـ km)؟</p><p>4) حل المتراجحة <span class="math">15x &gt; 12x + 900</span>: اكتب الحل على الشكل <span class="math">x &gt; …</span></p></div><div class="ex"><h4>التمرين الثاني (4 ن): الخزان والمسبح (2009)</h4><span style="color:#0f766e;font-size:.9em">(شهادة التعليم المتوسط 2009، الوضعية الإدماجية، مكيّف: التمثيل البياني عُوّض بحل المعادلة)</span><br>خزان ماء على شكل أسطوانة دورانية نصف قطر قاعدتها <span class="math">5 m</span> وارتفاعها <span class="math">4 m</span>، لتزويد مسبح على شكل متوازي مستطيلات أبعاده <span class="math">20 m</span> ، <span class="math">6 m</span> و<span class="math">2 m</span> (نأخذ <span class="math">π = 3,14</span>).<br>الخزان مملوء تماما والمسبح فارغ، وتدفق الماء <span class="math">12 m³</span> في الساعة.<br><span class="math">f(x) = 314 − 12x</span> كمية الماء الباقية في الخزان و<span class="math">g(x) = 12x</span> كمية الماء في المسبح بعد <span class="math">x</span> ساعة.<p>1) احسب سعة الخزان (بـ m³).</p><p>2) احسب كمية الماء الباقية في الخزان بعد <span class="math">3</span> ساعات (بـ m³).</p><p>3) جد الوقت المستغرق لملء المسبح (بالساعات).</p><p>4) حل المعادلة <span class="math">f(x) = g(x)</span> (دوّر الحل إلى <span class="math">0,1</span>).</p></div><div class="ex"><h4>التمرين الثالث (4 ن): صيغ تسديد المكالمات (2011)</h4><span style="color:#0f766e;font-size:.9em">(شهادة التعليم المتوسط 2011، الوضعية الإدماجية، مكيّف: التمثيل البياني والقراءة البيانية عُوّضا بحل معادلة ومتراجحة)</span><br>تقترح وكالة تجارية للاتصالات الهاتفية للتسديد الشهري الصيغ:<br>– الصيغة (أ): <span class="math">11 DA</span> للدقيقة.<br>– الصيغة (ب): اشتراك شهري <span class="math">600 DA</span> و<span class="math">5 DA</span> للدقيقة.<br>– الصيغة (ج): اشتراك شهري <span class="math">1200 DA</span> و<span class="math">3 DA</span> للدقيقة.<br><span class="math">x</span> المدة بالدقائق.<p>1) احسب تكلفة مكالمات مدتها <span class="math">100</span> دقيقة حسب الصيغة (ج) (بـ DA).</p><p>2) من أجل <span class="math">100</span> دقيقة، أي صيغتين لهما نفس التكلفة مع التعليل؟</p><p>3) من أجل كم دقيقة تتساوى تكلفتا الصيغتين (ب) و(ج)؟</p><p>4) الصيغة (ب) هي الأقل تكلفة بين <span class="math">100</span> و<span class="math">300</span> دقيقة. ما أكبر مدة (عدد طبيعي من الدقائق) تكون فيها (ب) الأقل تكلفة؟</p></div><div class="ex"><h4>التمرين الرابع (4 ن): صيغتا اقتناء الجريدة (2012)</h4><span style="color:#0f766e;font-size:.9em">(شهادة التعليم المتوسط 2012، الوضعية الإدماجية، مكيّف: التمثيل البياني والقراءة البيانية عُوّضا بحسابات)</span><br>يقترح مدير صحيفة يومية على زبائنه صيغتين لاقتناء الجريدة:<br>– الصيغة الأولى: ثمن الجريدة <span class="math">10 DA</span>.<br>– الصيغة الثانية: ثمن الجريدة <span class="math">8 DA</span> مع اشتراك قدره <span class="math">500 DA</span>.<br><span class="math">x</span> عدد الجرائد المشتراة، <span class="math">f(x) = 10x</span> و<span class="math">g(x) = 8x + 500</span>.<p>1) دفع زبون <span class="math">3300 DA</span> حسب الصيغة الثانية. كم جريدة اشترى؟</p><p>2) حل المعادلة <span class="math">f(x) = g(x)</span>.</p><p>3) ما الصيغة الأفضل عند اقتناء <span class="math">150</span> جريدة مع التعليل؟</p><p>4) ما الصيغة الأفضل عند اقتناء <span class="math">270</span> جريدة مع التعليل؟</p></div><div class="ex"><h4>التمرين الخامس (4 ن): كراء سيارة لحفل زفاف (2013)</h4><span style="color:#0f766e;font-size:.9em">(شهادة التعليم المتوسط 2013، الوضعية الإدماجية، مكيّف: التمثيل البياني والجدول عُوّضا بحسابات)</span><br>قررت عائلة كراء سيارة، فقدّمت لها ثلاث وكالات العروض:<br>– الوكالة الأولى: <span class="math">4000 DA</span> لليوم الواحد.<br>– الوكالة الثانية: <span class="math">3000 DA</span> لليوم الواحد يضاف إليه ضمان غير مسترجع قدره <span class="math">1000 DA</span>.<br>– الوكالة الثالثة: <span class="math">16000 DA</span> لمدة لا تتجاوز أسبوعا.<br><span class="math">x</span> عدد الأيام: <span class="math">f(x) = 4000x</span> ، <span class="math">g(x) = 3000x + 1000</span> ، <span class="math">h(x) = 16000</span>.<p>1) ما تكلفة كراء السيارة لمدة <span class="math">7</span> أيام عند الوكالة الثانية (بـ DA)؟</p><p>2) حل المعادلة <span class="math">g(x) = h(x)</span>.</p><p>3) حل المعادلة <span class="math">f(x) = h(x)</span>.</p><p>4) ما الوكالة الأنسب لكراء السيارة <span class="math">3</span> أيام مع التعليل؟</p></div></div><div class="foot">بالتوفيق</div></div></div><script>(function(){function fit(){var pp=document.getElementById('paper');if(!pp)return;var c=pp.querySelector('.copy');var n=+(c&&c.getAttribute('data-pages'));if(!n)return;
+var st=pp.getAttribute('style');pp.setAttribute('style','display:block;position:absolute;visibility:hidden;top:0;right:0;width:192mm');c.style.zoom=1;
+var mm=document.createElement('div');mm.style.height=(n*279-6)+'mm';pp.appendChild(mm);var lim=mm.getBoundingClientRect().height;pp.removeChild(mm);
+var lo=0.45,hi=1.3,k;c.style.zoom=hi;if(c.getBoundingClientRect().height<=lim)lo=hi;else for(k=0;k<10;k++){var m=(lo+hi)/2;c.style.zoom=m;if(c.getBoundingClientRect().height<=lim)lo=m;else hi=m}
+c.style.zoom=lo;if(st===null)pp.removeAttribute('style');else pp.setAttribute('style',st)}
+window.addEventListener('load',fit);window.addEventListener('beforeprint',fit)})();</script><div id="solpaper"><div class="ph"><span>متوسطة محمد العربي بن مهيدي — وادي فراغة، قالمة</span><span>السنة الرابعة متوسط</span></div><div class="ttl">الحل النموذجي وسلم التنقيط — سلسلة الشهادة الرابعة — السنة الرابعة متوسط</div><div class="sxs"><div class="sx"><h4>التمرين الأول (4 ن): تسعيرتا سيارات الأجرة (2007)</h4><div class="sq"><p><b>1) ما المبلغ حسب التسعيرة الأولى لمسافة <span class="math">60 km</span> (بـ DA)؟</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">y₁ = 15 × 60</span></p><p>النتيجة: <span class="math">900 DA</span></p><p><b>الاستنتاج:</b> المبلغ <span class="math">900 DA</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>2) دفع زبون <span class="math">5100 DA</span> حسب التسعيرة الأولى. ما المسافة المقطوعة (بـ km)؟</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">15x = 5100</span></p><p>النتيجة: <span class="math">x = 340</span></p><p><b>الاستنتاج:</b> المسافة <span class="math">340 km</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>3) دفع زبون <span class="math">3060 DA</span> حسب التسعيرة الثانية. ما المسافة المقطوعة (بـ km)؟</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">12x + 900 = 3060</span></p><p><span class="math">12x = 2160</span></p><p>النتيجة: <span class="math">x = 180</span></p><p><b>الاستنتاج:</b> المسافة <span class="math">180 km</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>4) حل المتراجحة <span class="math">15x &gt; 12x + 900</span>: اكتب الحل على الشكل <span class="math">x &gt; …</span></b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين. نضرب أو نقسم طرفي متراجحة على عدد موجب فلا يتغير اتجاهها.</p><p><span class="math">3x &gt; 900</span></p><p><span class="math">x &gt; 300</span></p><p>النتيجة: <span class="math">x &gt; 300</span>: التسعيرة الثانية أفضل لأكثر من <span class="math">300 km</span></p><p><b>الاستنتاج:</b> التسعيرة الثانية أفضل حين تزيد المسافة عن <span class="math">300 km</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div></div><div class="sx"><h4>التمرين الثاني (4 ن): الخزان والمسبح (2009)</h4><div class="sq"><p><b>1) احسب سعة الخزان (بـ m³).</b></p><p><b>الطريقة:</b> حجم أسطوانة دورانية: <span class="math">V = π × r² × h</span>.</p><p><span class="math">V = 3,14 × 5² × 4 = 3,14 × 100</span></p><p>النتيجة: <span class="math">314 m³</span></p><p><b>الاستنتاج:</b> سعة الخزان <span class="math">314 m³</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>2) احسب كمية الماء الباقية في الخزان بعد <span class="math">3</span> ساعات (بـ m³).</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">f(3) = 314 − 12 × 3 = 314 − 36</span></p><p>النتيجة: <span class="math">278 m³</span></p><p><b>الاستنتاج:</b> يبقى <span class="math">278 m³</span> في الخزان، وفي المسبح <span class="math">36 m³</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>3) جد الوقت المستغرق لملء المسبح (بالساعات).</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p>سعة المسبح: <span class="math">20 × 6 × 2 = 240 m³</span></p><p><span class="math">12x = 240</span></p><p>النتيجة: <span class="math">x = 20</span></p><p><b>الاستنتاج:</b> يمتلئ المسبح في <span class="math">20</span> ساعة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>4) حل المعادلة <span class="math">f(x) = g(x)</span> (دوّر الحل إلى <span class="math">0,1</span>).</b></p><p><b>الطريقة:</b> نقطة تقاطع تمثيلي <span class="math">f</span> و<span class="math">g</span>: فاصلتها حل المعادلة <span class="math">f(x) = g(x)</span>، وترتيبها <span class="math">f</span> لهذه الفاصلة.</p><p><span class="math">314 = 24x</span></p><p><span class="math">x = 314 ÷ 24 ≈ 13,08</span></p><p>النتيجة: <span class="math">x ≈ 13,1</span></p><p><b>الاستنتاج:</b> بعد <span class="math">13,1</span> ساعة تقريبا تتساوى كمية الماء في الخزان والمسبح.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div></div><div class="sx"><h4>التمرين الثالث (4 ن): صيغ تسديد المكالمات (2011)</h4><div class="sq"><p><b>1) احسب تكلفة مكالمات مدتها <span class="math">100</span> دقيقة حسب الصيغة (ج) (بـ DA).</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">y = 3x + 1200</span></p><p><span class="math">3 × 100 + 1200 = 1500</span></p><p>النتيجة: <span class="math">1500 DA</span></p><p><b>الاستنتاج:</b> التكلفة <span class="math">1500 DA</span>.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>2) من أجل <span class="math">100</span> دقيقة، أي صيغتين لهما نفس التكلفة مع التعليل؟</b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.</p><p>(أ): <span class="math">11 × 100 = 1100 DA</span></p><p>(ب): <span class="math">600 + 500 = 1100 DA</span></p><p>(ج): <span class="math">1500 DA</span></p><p>النتيجة: (أ) و(ب) (<span class="math">1</span>)</p><p><b>الاستنتاج:</b> الصيغتان (أ) و(ب) متساويتان (<span class="math">1100 DA</span>).</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>3) من أجل كم دقيقة تتساوى تكلفتا الصيغتين (ب) و(ج)؟</b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.</p><p><span class="math">5x + 600 = 3x + 1200</span></p><p><span class="math">2x = 600</span></p><p>النتيجة: <span class="math">x = 300</span></p><p><b>الاستنتاج:</b> تتساوى (ب) و(ج) من أجل <span class="math">300</span> دقيقة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>4) الصيغة (ب) هي الأقل تكلفة بين <span class="math">100</span> و<span class="math">300</span> دقيقة. ما أكبر مدة (عدد طبيعي من الدقائق) تكون فيها (ب) الأقل تكلفة؟</b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.</p><p>(ب) أقل من (أ): <span class="math">x &gt; 100</span></p><p>(ب) أقل من (ج): <span class="math">x &lt; 300</span></p><p>النتيجة: أكبر مدة <span class="math">299</span> دقيقة</p><p><b>الاستنتاج:</b> الصيغة (ب) هي الأقل تكلفة من <span class="math">101</span> إلى <span class="math">299</span> دقيقة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div></div><div class="sx"><h4>التمرين الرابع (4 ن): صيغتا اقتناء الجريدة (2012)</h4><div class="sq"><p><b>1) دفع زبون <span class="math">3300 DA</span> حسب الصيغة الثانية. كم جريدة اشترى؟</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">8x + 500 = 3300</span></p><p><span class="math">8x = 2800</span></p><p>النتيجة: <span class="math">x = 350</span></p><p><b>الاستنتاج:</b> اشترى <span class="math">350</span> جريدة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>2) حل المعادلة <span class="math">f(x) = g(x)</span>.</b></p><p><b>الطريقة:</b> نقطة تقاطع تمثيلي <span class="math">f</span> و<span class="math">g</span>: فاصلتها حل المعادلة <span class="math">f(x) = g(x)</span>، وترتيبها <span class="math">f</span> لهذه الفاصلة.</p><p><span class="math">10x = 8x + 500</span></p><p><span class="math">2x = 500</span></p><p>النتيجة: <span class="math">x = 250</span></p><p><b>الاستنتاج:</b> من أجل <span class="math">250</span> جريدة تتساوى الصيغتان (<span class="math">2500 DA</span>).</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>3) ما الصيغة الأفضل عند اقتناء <span class="math">150</span> جريدة مع التعليل؟</b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.</p><p><span class="math">f(150) = 1500 DA</span></p><p><span class="math">g(150) = 1200 + 500 = 1700 DA</span></p><p>النتيجة: الأولى (<span class="math">1</span>)</p><p><b>الاستنتاج:</b> الصيغة الأولى أفضل لـ <span class="math">150</span> جريدة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>4) ما الصيغة الأفضل عند اقتناء <span class="math">270</span> جريدة مع التعليل؟</b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.</p><p><span class="math">f(270) = 2700 DA</span></p><p><span class="math">g(270) = 2160 + 500 = 2660 DA</span></p><p>النتيجة: الثانية (<span class="math">2</span>)</p><p><b>الاستنتاج:</b> الصيغة الثانية أفضل لـ <span class="math">270</span> جريدة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div></div><div class="sx"><h4>التمرين الخامس (4 ن): كراء سيارة لحفل زفاف (2013)</h4><div class="sq"><p><b>1) ما تكلفة كراء السيارة لمدة <span class="math">7</span> أيام عند الوكالة الثانية (بـ DA)؟</b></p><p><b>الطريقة:</b> صورة <span class="math">x</span> بالدالة <span class="math">f</span> هي <span class="math">f(x)</span>: نعوّض <span class="math">x</span> بقيمته. السابقة: نحل المعادلة <span class="math">f(x) = y</span>.</p><p><span class="math">g(7) = 21000 + 1000</span></p><p>النتيجة: <span class="math">22000 DA</span></p><p><b>الاستنتاج:</b> التكلفة <span class="math">22000 DA</span> (والأولى <span class="math">28000 DA</span>، والثالثة <span class="math">16000 DA</span>).</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>2) حل المعادلة <span class="math">g(x) = h(x)</span>.</b></p><p><b>الطريقة:</b> نقطة تقاطع تمثيلي <span class="math">f</span> و<span class="math">g</span>: فاصلتها حل المعادلة <span class="math">f(x) = g(x)</span>، وترتيبها <span class="math">f</span> لهذه الفاصلة.</p><p><span class="math">3000x + 1000 = 16000</span></p><p><span class="math">3000x = 15000</span></p><p>النتيجة: <span class="math">x = 5</span></p><p><b>الاستنتاج:</b> من أجل <span class="math">5</span> أيام تتساوى تكلفتا الوكالتين الثانية والثالثة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>3) حل المعادلة <span class="math">f(x) = h(x)</span>.</b></p><p><b>الطريقة:</b> نقطة تقاطع تمثيلي <span class="math">f</span> و<span class="math">g</span>: فاصلتها حل المعادلة <span class="math">f(x) = g(x)</span>، وترتيبها <span class="math">f</span> لهذه الفاصلة.</p><p><span class="math">4000x = 16000</span></p><p>النتيجة: <span class="math">x = 4</span></p><p><b>الاستنتاج:</b> من أجل <span class="math">4</span> أيام تتساوى تكلفتا الوكالتين الأولى والثالثة.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div><div class="sq"><p><b>4) ما الوكالة الأنسب لكراء السيارة <span class="math">3</span> أيام مع التعليل؟</b></p><p><b>الطريقة:</b> للمقارنة بين عرضين: نحسب المبلغ بكل عرض، أو نحل المعادلة (أو المتراجحة) التي تساوي (أو تقارن) العبارتين.</p><p>الأولى: <span class="math">12000 DA</span></p><p>الثانية: <span class="math">9000 + 1000 = 10000 DA</span></p><p>الثالثة: <span class="math">16000 DA</span></p><p>النتيجة: الثانية (<span class="math">2</span>)</p><p><b>الاستنتاج:</b> الوكالة الثانية هي الأنسب لـ <span class="math">3</span> أيام.</p><table><tr><th>سلم التنقيط</th><th>ن</th></tr><tr><td>النتيجة</td><td>1</td></tr></table></div></div></div></div><script>(function(){var K='open:'+location.pathname,t=Date.now(),D=30*60000;try{var v=+localStorage.getItem(K);if(v&&v<=t)t=v;else localStorage.setItem(K,t)}catch(e){}
+function tick(){var b=document.querySelector('.sol-btn'),w=document.querySelector('.sol-wait');if(!b)return;var r=t+D-Date.now();
+if(r<=0){b.style.display='inline-block';if(w)w.style.display='none';return}if(w)w.textContent='📄 النسخة الورقية للحل تظهر بعد '+Math.ceil(r/60000)+' دقيقة';setTimeout(tick,20000)}
+window.printSol=function(){document.body.classList.add('psol');window.print()};window.addEventListener('afterprint',function(){document.body.classList.remove('psol')});
+window.addEventListener('load',tick)})();</script><!--/paper-->
+</body>
+</html>
