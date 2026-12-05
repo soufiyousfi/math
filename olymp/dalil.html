@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المتسابق - أولمبياد الرياضيات</title>
+<meta name="description" content="دليل المتسابق في أولمبياد الرياضيات للتعليم المتوسط: خطة الحل في خمس خطوات، صندوق الاستراتيجيات، كيف تتغلب على الإحباط، دور التلميذ ودور الأستاذ أمام السؤال، دفتر الحيل والأخطاء.">
+<style>
+:root{--ink:#1e1b4b;--mut:#475569;--sun:#f59e0b;--pink:#ec4899;--vio:#7c3aed;--g12:#059669;--g34:#2563eb;--bg:#fff7ed;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff7ed 0,#fdf4ff 55%,#eff6ff 100%);color:var(--ink);font-family:'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.8;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#f59e0b 0%,#ec4899 50%,#7c3aed 100%);color:#fff;border-radius:22px;padding:18px 18px 20px;text-align:center;box-shadow:0 8px 24px rgba(124,58,237,.25)}
+header h1{margin:4px 0;font-size:1.75rem;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+header p{margin:4px 0;font-weight:600}
+.school{font-size:.85rem;opacity:.95}
+.back{display:inline-block;margin-top:8px;background:rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:4px 14px}
+h2{font-size:1.2rem;margin:0 0 8px}
+.box{background:var(--card);border-radius:18px;padding:14px 16px;margin:16px 0;box-shadow:0 3px 14px rgba(30,27,75,.08);border-top:6px solid var(--c,var(--vio))}
+.box ul,.box ol{margin:4px 0;padding-inline-start:22px}
+.note{font-size:.88rem;color:var(--mut)}
+@media (max-width:420px){header h1{font-size:1.4rem}}
+
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.toc a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:800;color:#fff;border-radius:12px;padding:8px 6px;background:var(--c)}
+.plan{list-style:none;padding:0;margin:0;counter-reset:s}
+.plan li{position:relative;padding:10px 12px 10px 12px;padding-inline-start:56px;margin:8px 0;border-radius:14px;background:var(--bgc)}
+.plan li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:10px;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--dot)}
+.plan b{display:block}.plan i{font-style:normal;color:var(--mut);font-size:.92rem}
+.s1{--bgc:#fef3c7;--dot:#d97706}.s2{--bgc:#dcfce7;--dot:#059669}.s3{--bgc:#dbeafe;--dot:#2563eb}.s4{--bgc:#f3e8ff;--dot:#7c3aed}.s5{--bgc:#fce7f3;--dot:#db2777}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{border-radius:14px;padding:10px 12px;background:#f8fafc;border:2px solid #e2e8f0}
+.tool b{display:block;font-size:1rem}.tool small{color:var(--mut);display:block;line-height:1.6}
+.tool em{font-style:normal;display:block;font-size:.85rem;color:#7c3aed;font-weight:700}
+.say{display:grid;gap:8px}
+.say div{border-radius:14px;padding:8px 12px}
+.no{background:#fee2e2}.yes{background:#dcfce7}
+.table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.table th{font-size:.9rem;color:#fff;background:var(--vio);padding:6px}
+.table th:first-child{border-radius:0 10px 10px 0}.table th:last-child{border-radius:10px 0 0 10px}
+.table td{background:#f8fafc;padding:8px;vertical-align:top;font-size:.93rem}
+.table td:first-child{font-weight:800;background:#ede9fe;border-radius:0 10px 10px 0;width:22%}
+.table td:last-child{border-radius:10px 0 0 10px}
+.q{display:inline-block;background:#fff7ed;border:1px dashed #f59e0b;border-radius:10px;padding:2px 10px;margin:3px 0}
+.nb{border:2px dashed #7c3aed;border-radius:14px;padding:10px 12px;background:#faf5ff}
+.nb div{border-bottom:1px solid #e9d5ff;padding:4px 0}
+.cta{display:block;text-align:center;margin:18px 0;padding:12px;border-radius:16px;color:#fff;font-weight:900;text-decoration:none;background:linear-gradient(135deg,#059669,#2563eb)}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.table td:first-child{width:28%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="school">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة · الأستاذ يوسفي السوفي</div>
+  <h1>🧭 دليل المتسابق</h1>
+  <p>كيف أفكّر أمام مسألة لم أرَ مثلها من قبل؟</p>
+  <a class="back" href="index.html">→ العودة إلى الأولمبياد</a>
+</header>
+
+<nav class="toc">
+  <a href="#khitta" style="--c:#d97706">🗺️ خطة الحل</a>
+  <a href="#adawat" style="--c:#059669">🧰 الاستراتيجيات</a>
+  <a href="#ihbat" style="--c:#db2777">💪 عندما أتعثر</a>
+  <a href="#adwar" style="--c:#7c3aed">👩‍🏫 التلميذ والأستاذ</a>
+  <a href="#daftar" style="--c:#2563eb">📒 دفتر الحيل</a>
+</nav>
+
+<section class="box" id="khitta" style="--c:#d97706">
+  <h2>🗺️ خطة الحل في خمس خطوات</h2>
+  <ol class="plan">
+    <li class="s1"><b>أفهم المسألة</b>أقرؤها مرتين، وأسطّر المعطيات والمطلوب، وأرسم شكلا إن أمكن.<br><i>أسأل نفسي: ماذا أعرف؟ ماذا أريد؟ هل هناك معطى زائد؟</i></li>
+    <li class="s2"><b>أجرّب حالة صغيرة</b>إذا كان العدد كبيرا (<bdi dir="ltr">2026</bdi> مثلا)، أجرّب <bdi dir="ltr">2</bdi> أو <bdi dir="ltr">3</bdi> أو <bdi dir="ltr">4</bdi> وأبحث عن نمط يتكرر.<br><i>المسائل الكبيرة تُحلّ غالبا بفكرة صغيرة.</i></li>
+    <li class="s3"><b>أختار أداة</b>أبحث في «صندوق الاستراتيجيات» أسفله: الأزواج؟ أسوأ الحالات؟ الرسم؟ الطرح من الكل؟<br><i>هل رأيت مسألة تشبهها؟ ماذا استعملت فيها؟</i></li>
+    <li class="s4"><b>أنفّذ وأكتب</b>أكتب «الطريقة:» ثم كل خطوة في سطر، ثم «الاستنتاج:». الحل الذي لا يُقرأ لا يُنقَّط.<br><i>كل خطوة تحتاج سببا: «لأنّ…».</i></li>
+    <li class="s5"><b>أتحقق</b>أعوّض النتيجة في المعطيات، وأسأل: هل الجواب معقول؟ هل نسيت حالة؟<br><i>مثال: إذا وجدت طول قطار سالبا، فهناك خطأ.</i></li>
+  </ol>
+</section>
+
+<section class="box" id="adawat" style="--c:#059669">
+  <h2>🧰 صندوق الاستراتيجيات</h2>
+  <div class="grid">
+    <div class="tool"><b>🔍 الحالة الصغيرة</b><small>جرّب أعدادا صغيرة لتكتشف النمط، ثم عمّم.</small><em>التدريب 4 و6 (رقم الآحاد)</em></div>
+    <div class="tool"><b>🤝 الأزواج</b><small>اجمع الأول مع الأخير، أو كل عدد مع الذي يليه.</small><em>مجموع <bdi dir="ltr">2 + 4 + … + 100</bdi></em></div>
+    <div class="tool"><b>🧦 أسوأ الحالات (الأدراج)</b><small>إذا وضعنا أشياء أكثر من الأدراج، فدرج يحتوي شيئين على الأقل.</small><em>الكرات الملونة، النقاط في المثلث</em></div>
+    <div class="tool"><b>⚖️ الثابت</b><small>ابحث عن شيء لا يتغير مهما فعلت (زوجية المجموع، الفرق بين عمرين).</small><em>الأعداد على السبورة</em></div>
+    <div class="tool"><b>🎨 التلوين</b><small>لوّن الشكل بلونين وعُدّ كل لون.</small><em>رقعة الشطرنج والدومينو</em></div>
+    <div class="tool"><b>✂️ الطرح من الكل</b><small>إذا صعب حساب جزء، احسب الكل وانزع ما حوله.</small><em>المثلث داخل المربع</em></div>
+    <div class="tool"><b>📏 الخط المساعد</b><small>ارسم موازيا أو عمودا أو قطرا جديدا.</small><em>الزاوية بين متوازيين</em></div>
+    <div class="tool"><b>🔄 البرهان بالخلف</b><small>افرض العكس، وتابع حتى تصل إلى تناقض.</small><em>العشرون تلميذا</em></div>
+  </div>
+</section>
+
+<section class="box" id="ihbat" style="--c:#db2777">
+  <h2>💪 عندما أتعثر: كيف أواجه الإحباط؟</h2>
+  <p>مسائل الأولمبياد صُنعت لتكون صعبة. أن تتوقف أمامها أمر طبيعي جدا، حتى عند الأبطال. المهم ماذا تفعل بعد ذلك.</p>
+  <div class="say">
+    <div class="no">❌ «أنا لا أفهم الرياضيات»</div>
+    <div class="yes">✅ «لم أجد الفكرة <b>بعد</b>. سأجرّب طريقة أخرى.»</div>
+    <div class="no">❌ «هذه المسألة مستحيلة»</div>
+    <div class="yes">✅ «سأبدأ بحالة صغيرة وأرى ماذا يحدث.»</div>
+    <div class="no">❌ «أخطأت، إذن أنا فاشل»</div>
+    <div class="yes">✅ «كلّ خطأ درسٌ يقرّبني من النجاح. سأكتبه في دفتري.»</div>
+  </div>
+  <h2 style="margin-top:14px">🛟 خطة الإنقاذ (حين تتوقف أكثر من 10 دقائق)</h2>
+  <ol>
+    <li>تنفّس بهدوء، واكتب ما تعرفه، ولو كان قليلا.</li>
+    <li>ارسم شكلا أو جدولا أو جرّب مثالا بالأرقام.</li>
+    <li>غيّر الاستراتيجية: خذ أداة أخرى من الصندوق.</li>
+    <li>اطلب تلميحا واحدا فقط، ثم حاول من جديد.</li>
+    <li>إن بقيت متوقفا، انتقل إلى مسألة أخرى وعد إليها لاحقا.</li>
+  </ol>
+  <p class="note">💡 في المسابقة، الحل الجزئي المكتوب جيدا يأخذ نقاطا. لا تترك ورقتك فارغة أبدا.</p>
+</section>
+
+<section class="box" id="adwar" style="--c:#7c3aed">
+  <h2>👩‍🏫 التلميذ والأستاذ أمام السؤال</h2>
+  <p class="note">حصة تدريب نموذجية (90 دقيقة) لمسألة واحدة أو مسألتين:</p>
+  <table class="table">
+    <tr><th>المرحلة</th><th>ما يفعله التلميذ</th><th>ما يفعله الأستاذ</th></tr>
+    <tr><td>🔎 الاستكشاف<br><small>10 د</small></td><td>يقرأ، يسطّر الشروط، يرسم.</td><td>يمنع الحساب العشوائي، ويسأل: «ما المعطيات؟ ما المطلوب؟»</td></tr>
+    <tr><td>🧪 التجريب<br><small>15 د</small></td><td>يجرّب حالات صغيرة ويكتب ما يلاحظ.</td><td>يعطي تلميحات متدرجة بأسئلة، لا بالجواب.</td></tr>
+    <tr><td>🧠 البرهان<br><small>30 د</small></td><td>يختار أداة ويبني الحل خطوة خطوة.</td><td>يتجول بين الكراريس، وينبّه إلى الثغرات: «لماذا هذا صحيح؟»</td></tr>
+    <tr><td>✍️ التحرير<br><small>20 د</small></td><td>يكتب الحل كاملا: الطريقة، الخطوات، الاستنتاج.</td><td>ينقّط بسلم واضح، ويقدّر الحلول الجزئية.</td></tr>
+    <tr><td>📒 الحيل<br><small>15 د</small></td><td>يدوّن الفكرة الجديدة وخطأه في دفتره.</td><td>يعرض حلولا مختلفة لنفس المسألة.</td></tr>
+  </table>
+  <h2 style="margin-top:12px">❓ أسئلة يطرحها الأستاذ بدل إعطاء الحل</h2>
+  <div><span class="q">ماذا تعرف؟ وماذا تريد؟</span> <span class="q">هل جرّبت عددا صغيرا؟</span> <span class="q">هل رأيت مسألة تشبهها؟</span> <span class="q">ارسم الشكل، ماذا تلاحظ؟</span> <span class="q">ما الذي لا يتغير هنا؟</span> <span class="q">ما أسوأ حالة ممكنة؟</span> <span class="q">كيف تتأكد أن جوابك صحيح؟</span></div>
+  <h2 style="margin-top:12px">🙋 أسئلة يطرحها التلميذ على نفسه</h2>
+  <ul>
+    <li>هل استعملت كل المعطيات؟ (وإن لم أستعمل معطى، فقد يكون زائدا).</li>
+    <li>هل كتبت سبب كل خطوة؟</li>
+    <li>هل يمكن أن يكون هناك حل آخر أو حالة نسيتها؟</li>
+  </ul>
+</section>
+
+<section class="box" id="daftar" style="--c:#2563eb">
+  <h2>📒 دفتر الحيل والأخطاء</h2>
+  <p>خصّص دفترا صغيرا. بعد كل مسألة، اكتب ثلاثة أسطر:</p>
+  <div class="nb">
+    <div>🗂️ <b>المسألة:</b> ………… (التدريب، رقم المسألة)</div>
+    <div>💡 <b>الحيلة:</b> ………… (مثال: «أجمع الأعداد أزواجا»)</div>
+    <div>⚠️ <b>خطئي:</b> ………… (مثال: «نسيت أن <bdi dir="ltr">6</bdi> لا تُكتب مرتين في قواسم <bdi dir="ltr">36</bdi>»)</div>
+  </div>
+  <p class="note">راجع دفترك قبل كل تدريب جديد: الحيلة التي تكتبها بيدك لا تنساها.</p>
+</section>
+
+<a class="cta" href="index.html">🚀 ابدأ التدريب الآن</a>
+</div>
+</body>
+</html>
