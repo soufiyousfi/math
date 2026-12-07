@@ -53,7 +53,7 @@ function block(src, start, open, close) {
 let pages = 0, qs = 0, changed = 0;
 for (const f of htmlFiles(ROOT)) {
   const src = fs.readFileSync(f, "utf8");
-  const ie = src.indexOf("const exercises"), inorm = src.indexOf("function normalizeInput");
+  const ie = src.search(/const exercises\s*=/), inorm = src.indexOf("function normalizeInput");   /* exact name: a page with its own `exercisesData` (e.g. a fahm page with a lab) has another engine */
   if (ie < 0 || inorm < 0) continue;
   const rel = path.relative(ROOT, f);
   let exercises, pageNorm;
