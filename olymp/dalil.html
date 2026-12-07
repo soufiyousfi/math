@@ -44,6 +44,21 @@ h2{font-size:1.2rem;margin:0 0 8px}
 .q{display:inline-block;background:#fff7ed;border:1px dashed #f59e0b;border-radius:10px;padding:2px 10px;margin:3px 0}
 .nb{border:2px dashed #7c3aed;border-radius:14px;padding:10px 12px;background:#faf5ff}
 .nb div{border-bottom:1px solid #e9d5ff;padding:4px 0}
+.tool .when{display:block;margin:4px 0 2px;font-size:.9rem;background:#fef3c7;border-radius:8px;padding:2px 8px}
+.tool .ex{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tool .ex a,.tool .ex span{font-size:.8rem;font-weight:800;text-decoration:none;color:#fff;border-radius:99px;padding:1px 10px;background:var(--g12)}
+.tool .ex a.g34{background:var(--g34)}
+.tool .ex span{background:#94a3b8}
+.lvl{font-size:.75rem;font-weight:800;color:#fff;background:var(--g34);border-radius:99px;padding:0 8px;margin-inline-start:6px;vertical-align:middle}
+.quiz .qq{background:#f8fafc;border-radius:14px;padding:10px 12px;margin:8px 0;border:2px solid #e2e8f0}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quiz button{font:inherit;font-weight:800;font-size:.9rem;border:2px solid #c4b5fd;background:#fff;color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
+.quiz button.ok{background:#dcfce7;border-color:#059669}.quiz button.bad{background:#fee2e2;border-color:#dc2626}
+.quiz .fb{margin-top:6px;font-size:.92rem;min-height:1.2em}
+details.more{margin-top:8px}
+details.more summary{cursor:pointer;font-weight:900;color:var(--vio);background:#ede9fe;border-radius:12px;padding:6px 12px;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{margin-bottom:8px}
 .cta{display:block;text-align:center;margin:18px 0;padding:12px;border-radius:16px;color:#fff;font-weight:900;text-decoration:none;background:linear-gradient(135deg,#059669,#2563eb)}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.table td:first-child{width:28%}}
 </style>
@@ -62,6 +77,7 @@ h2{font-size:1.2rem;margin:0 0 8px}
   <a href="#adawat" style="--c:#059669">🧰 الاستراتيجيات</a>
   <a href="#ihbat" style="--c:#db2777">💪 عندما أتعثر</a>
   <a href="#adwar" style="--c:#7c3aed">👩‍🏫 التلميذ والأستاذ</a>
+  <a href="#ikhtar" style="--c:#f59e0b">🎯 اختر الأداة</a>
   <a href="#daftar" style="--c:#2563eb">📒 دفتر الحيل</a>
 </nav>
 
@@ -69,8 +85,8 @@ h2{font-size:1.2rem;margin:0 0 8px}
   <h2>🗺️ خطة الحل في خمس خطوات</h2>
   <ol class="plan">
     <li class="s1"><b>أفهم المسألة</b>أقرؤها مرتين، وأسطّر المعطيات والمطلوب، وأرسم شكلا إن أمكن.<br><i>أسأل نفسي: ماذا أعرف؟ ماذا أريد؟ هل هناك معطى زائد؟</i></li>
-    <li class="s2"><b>أجرّب حالة صغيرة</b>إذا كان العدد كبيرا (<bdi dir="ltr">2026</bdi> مثلا)، أجرّب <bdi dir="ltr">2</bdi> أو <bdi dir="ltr">3</bdi> أو <bdi dir="ltr">4</bdi> وأبحث عن نمط يتكرر.<br><i>المسائل الكبيرة تُحلّ غالبا بفكرة صغيرة.</i></li>
-    <li class="s3"><b>أختار أداة</b>أبحث في «صندوق الاستراتيجيات» أسفله: الأزواج؟ أسوأ الحالات؟ الرسم؟ الطرح من الكل؟<br><i>هل رأيت مسألة تشبهها؟ ماذا استعملت فيها؟</i></li>
+    <li class="s2"><b>أجرّب حالة صغيرة</b>إذا كان العدد كبيرا (<bdi dir="ltr">2026</bdi> مثلا)، أجرّب <bdi dir="ltr">2</bdi> أو <bdi dir="ltr">3</bdi> أو <bdi dir="ltr">4</bdi> وأبحث عن نمط يتكرر.<br><i>المسائل الكبيرة تُحلّ غالبا بفكرة صغيرة. لكن النمط الذي أراه فرضية فقط: أشرح لماذا يستمر.</i></li>
+    <li class="s3"><b>أختار أداة</b>أقرأ سطر «متى؟» في بطاقات «صندوق الاستراتيجيات» أسفله، وأختار الأداة التي تشبه علامتُها مسألتي.<br><i>هل رأيت مسألة تشبهها؟ ماذا استعملت فيها؟</i></li>
     <li class="s4"><b>أنفّذ وأكتب</b>أكتب «الطريقة:» ثم كل خطوة في سطر، ثم «الاستنتاج:». الحل الذي لا يُقرأ لا يُنقَّط.<br><i>كل خطوة تحتاج سببا: «لأنّ…».</i></li>
     <li class="s5"><b>أتحقق</b>أعوّض النتيجة في المعطيات، وأسأل: هل الجواب معقول؟ هل نسيت حالة؟<br><i>مثال: إذا وجدت طول قطار سالبا، فهناك خطأ.</i></li>
   </ol>
@@ -78,15 +94,38 @@ h2{font-size:1.2rem;margin:0 0 8px}
 
 <section class="box" id="adawat" style="--c:#059669">
   <h2>🧰 صندوق الاستراتيجيات</h2>
+  <p class="note">في كل بطاقة: <b>متى؟</b> العلامة التي تراها في نص المسألة، ثم <b>ماذا أفعل؟</b> ثم أمثلة من التدريبات (🟢 الأولى والثانية · 🔵 الثالثة والرابعة).</p>
   <div class="grid">
-    <div class="tool"><b>🔍 الحالة الصغيرة</b><small>جرّب أعدادا صغيرة لتكتشف النمط، ثم عمّم.</small><em>التدريب 4 و6 (رقم الآحاد)</em></div>
-    <div class="tool"><b>🤝 الأزواج</b><small>اجمع الأول مع الأخير، أو كل عدد مع الذي يليه.</small><em>مجموع <bdi dir="ltr">2 + 4 + … + 100</bdi></em></div>
-    <div class="tool"><b>🧦 أسوأ الحالات (الأدراج)</b><small>إذا وضعنا أشياء أكثر من الأدراج، فدرج يحتوي شيئين على الأقل.</small><em>الكرات الملونة، النقاط في المثلث</em></div>
-    <div class="tool"><b>⚖️ الثابت</b><small>ابحث عن شيء لا يتغير مهما فعلت (زوجية المجموع، الفرق بين عمرين).</small><em>الأعداد على السبورة</em></div>
-    <div class="tool"><b>🎨 التلوين</b><small>لوّن الشكل بلونين وعُدّ كل لون.</small><em>رقعة الشطرنج والدومينو</em></div>
-    <div class="tool"><b>✂️ الطرح من الكل</b><small>إذا صعب حساب جزء، احسب الكل وانزع ما حوله.</small><em>المثلث داخل المربع</em></div>
-    <div class="tool"><b>📏 الخط المساعد</b><small>ارسم موازيا أو عمودا أو قطرا جديدا.</small><em>الزاوية بين متوازيين</em></div>
-    <div class="tool"><b>🔄 البرهان بالخلف</b><small>افرض العكس، وتابع حتى تصل إلى تناقض.</small><em>العشرون تلميذا</em></div>
+    <div class="tool"><b>🔁 النمط والدورية</b><span class="when">متى؟ عدد كبير جدا أو قوة كبيرة (<bdi dir="ltr">2026</bdi>).</span><small>أحسب الحالات الأولى، أجد الدورة، ثم أشرح لماذا تتكرر.</small><div class="ex"><a href="g12/tadrib-06.html">رقم الآحاد · التدريب 6</a><a class="g34" href="g34/tadrib-01.html">آحاد القوى · التدريب 1</a></div></div>
+    <div class="tool"><b>🤝 الأزواج</b><span class="when">متى؟ مجموع طويل لأعداد منتظمة.</span><small>الأول مع الأخير: <bdi dir="ltr">2 + 4 + … + 100</bdi>. أو كل عدد مع الذي يليه: <bdi dir="ltr">2 − 1 + 4 − 3 + …</bdi></small><div class="ex"><a href="g12/tadrib-02.html">الأول مع الأخير · التدريب 2</a><a href="g12/tadrib-04.html">زوجي − فردي · التدريب 4</a></div></div>
+    <div class="tool"><b>↩️ العمل العكسي</b><span class="when">متى؟ أعرف النتيجة النهائية وأبحث عن البداية.</span><small>أبدأ من النهاية وأعكس كل عملية: الضرب يصير قسمة، والجمع يصير طرحا.</small><div class="ex"><span>فكّرت في عدد، ضربته في <bdi dir="ltr">3</bdi> ثم أضفت <bdi dir="ltr">5</bdi> فوجدت <bdi dir="ltr">26</bdi>: <bdi dir="ltr">(26 − 5) ÷ 3 = 7</bdi></span></div></div>
+    <div class="tool"><b>📋 الحصر المنظّم</b><span class="when">متى؟ «كم عددا…؟» أو «كم طريقة…؟» والحالات قليلة.</span><small>أرتّب الحالات في جدول أو قائمة (حسب رقم العشرات مثلا) حتى لا أنسى حالة ولا أكرّرها.</small><div class="ex"><a href="g12/tadrib-01.html">العدّ المنظم · التدريب 1</a><a class="g34" href="g34/tadrib-03.html">حسب رقم المئات · التدريب 3</a></div></div>
+    <div class="tool"><b>🔤 سمِّ المجهول</b><span class="when">متى؟ علاقات بين كميات مجهولة (أعمار، أرقام، أثمان).</span><small>أسمّي المجهول <bdi dir="ltr">x</bdi>، أترجم كل جملة إلى علاقة، ثم أحلّ المعادلة.</small><div class="ex"><a href="g12/tadrib-02.html">الأعمار · التدريب 2</a><a href="g12/tadrib-06.html">المجموع والفرق · التدريب 6</a></div></div>
+    <div class="tool"><b>🧦 أسوأ الحالات + 1 (الأدراج)</b><span class="when">متى؟ «ما أقل عدد يضمن…؟» أو «أثبت أنه يوجد حتما…».</span><small>أتخيّل أسوأ حظ ممكن دون تحقق الشرط، ثم أضيف <bdi dir="ltr">1</bdi>. الأدراج: أشياء أكثر من الأدراج ← درج فيه شيئان على الأقل.</small><div class="ex"><a href="g12/tadrib-04.html">الكرات الملونة · التدريب 4</a><a href="g12/tadrib-07.html">النقاط في المثلث · التدريب 7</a><a class="g34" href="g34/tadrib-03.html">الأشهر · التدريب 3</a></div></div>
+    <div class="tool"><b>⚖️ الثابت</b><span class="when">متى؟ «هل يمكن الوصول إلى…؟» والجواب يبدو «لا».</span><small>أبحث عن شيء لا يتغير مهما فعلت: زوجية المجموع، الفرق بين عمرين.</small><div class="ex"><a href="g12/tadrib-07.html">الأعداد على السبورة · التدريب 7</a></div></div>
+    <div class="tool"><b>🎨 التلوين</b><span class="when">متى؟ تغطية رقعة أو شكل بقطع.</span><small>ألوّن الشكل بلونين وأعدّ كل لون: ماذا تغطي كل قطعة؟</small><div class="ex"><a href="g12/tadrib-05.html">رقعة الشطرنج والدومينو · التدريب 5</a></div></div>
+    <div class="tool"><b>✂️ الطرح من الكل والخط المساعد</b><span class="when">متى؟ شكل مائل أو جزء صعب الحساب، أو زاوية بين مستقيمين.</span><small>أحسب الكل وأنزع ما حوله (مثلثات قائمة، مستطيلات)، أو أرسم موازيا أو عمودا أو قطرا جديدا.</small><div class="ex"><a href="g12/tadrib-05.html">المثلث داخل المربع · التدريب 5</a><a href="g12/tadrib-06.html">الزاوية بين متوازيين · التدريب 6</a><a class="g34" href="g34/tadrib-01.html">المساحة المطلوبة · التدريب 1</a></div></div>
+    <div class="tool"><b>🔄 البرهان بالخلف <span class="lvl">3م–4م</span></b><span class="when">متى؟ «أثبت أنه لا يوجد…» أو «هل يمكن أن تكون كلها مختلفة؟».</span><small>أفرض العكس، وأتابع حتى أصل إلى تناقض.</small><div class="ex"><a class="g34" href="g34/tadrib-04.html">العشرون تلميذا · التدريب 4</a></div></div>
+  </div>
+</section>
+
+<section class="box quiz" id="ikhtar" style="--c:#f59e0b">
+  <h2>🎯 اختبر نفسك: اختر الأداة (دقيقة واحدة)</h2>
+  <p class="note">لا تحلّ المسألة. اقرأها واختر الأداة المناسبة فقط.</p>
+  <div class="qq" data-ok="1" data-fb="✅ «ما أقل عدد يضمن…؟» علامة أسوأ الحالات: أسوأ حظ <bdi dir='ltr'>3</bdi> جوارب مختلفة الألوان، ثم <bdi dir='ltr'>+1</bdi> فالجواب <bdi dir='ltr'>4</bdi>.">
+    <b>1)</b> في درج جوارب حمراء وزرقاء وخضراء. ما أقل عدد نسحبه في الظلام لنضمن جوربين من اللون نفسه؟
+    <div class="opts"><button type="button">🤝 الأزواج</button><button type="button">🧦 أسوأ الحالات + 1</button><button type="button">🎨 التلوين</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="qq" data-ok="0" data-fb="✅ قوة كبيرة جدا: علامة النمط والدورية. أرقام آحاد قوى <bdi dir='ltr'>7</bdi> تتكرر كل <bdi dir='ltr'>4</bdi>.">
+    <b>2)</b> ما رقم آحاد العدد <bdi dir="ltr">7<sup>2026</sup></bdi>؟
+    <div class="opts"><button type="button">🔁 النمط والدورية</button><button type="button">🔄 البرهان بالخلف</button><button type="button">📋 الحصر المنظّم</button></div>
+    <div class="fb"></div>
+  </div>
+  <div class="qq" data-ok="2" data-fb="✅ نعرف النهاية ونبحث عن البداية: العمل العكسي. <bdi dir='ltr'>(50 + 30) ÷ 2 = 40</bdi> دينارا.">
+    <b>3)</b> ضاعف علي ماله، ثم أنفق <bdi dir="ltr">30</bdi> دينارا، فبقي معه <bdi dir="ltr">50</bdi> دينارا. كم كان معه في البداية؟
+    <div class="opts"><button type="button">⚖️ الثابت</button><button type="button">✂️ الطرح من الكل</button><button type="button">↩️ العمل العكسي</button></div>
+    <div class="fb"></div>
   </div>
 </section>
 
@@ -114,6 +153,8 @@ h2{font-size:1.2rem;margin:0 0 8px}
 
 <section class="box" id="adwar" style="--c:#7c3aed">
   <h2>👩‍🏫 التلميذ والأستاذ أمام السؤال</h2>
+  <details class="more" id="adwar-more">
+  <summary>▾ ركن الأستاذ والمدرّب: حصة 90 دقيقة وأسئلة التوجيه</summary>
   <p class="note">حصة تدريب نموذجية (90 دقيقة) لمسألة واحدة أو مسألتين:</p>
   <table class="table">
     <tr><th>المرحلة</th><th>ما يفعله التلميذ</th><th>ما يفعله الأستاذ</th></tr>
@@ -125,9 +166,10 @@ h2{font-size:1.2rem;margin:0 0 8px}
   </table>
   <h2 style="margin-top:12px">❓ أسئلة يطرحها الأستاذ بدل إعطاء الحل</h2>
   <div><span class="q">ماذا تعرف؟ وماذا تريد؟</span> <span class="q">هل جرّبت عددا صغيرا؟</span> <span class="q">هل رأيت مسألة تشبهها؟</span> <span class="q">ارسم الشكل، ماذا تلاحظ؟</span> <span class="q">ما الذي لا يتغير هنا؟</span> <span class="q">ما أسوأ حالة ممكنة؟</span> <span class="q">كيف تتأكد أن جوابك صحيح؟</span></div>
+  </details>
   <h2 style="margin-top:12px">🙋 أسئلة يطرحها التلميذ على نفسه</h2>
   <ul>
-    <li>هل استعملت كل المعطيات؟ (وإن لم أستعمل معطى، فقد يكون زائدا).</li>
+    <li>هل استعملت كل المعطيات؟ إن بقي معطى لم أستعمله، أبحث أولا عن ثغرة في حلي.</li>
     <li>هل كتبت سبب كل خطوة؟</li>
     <li>هل يمكن أن يكون هناك حل آخر أو حالة نسيتها؟</li>
   </ul>
@@ -146,5 +188,15 @@ h2{font-size:1.2rem;margin:0 0 8px}
 
 <a class="cta" href="index.html">🚀 ابدأ التدريب الآن</a>
 </div>
+<script>
+document.querySelectorAll('.quiz .qq').forEach(function(q){
+  var ok=+q.dataset.ok, bs=q.querySelectorAll('button'), fb=q.querySelector('.fb');
+  bs.forEach(function(b,i){b.addEventListener('click',function(){
+    bs.forEach(function(x){x.classList.remove('ok','bad')});
+    if(i===ok){b.classList.add('ok');fb.innerHTML=q.dataset.fb;}
+    else{b.classList.add('bad');fb.textContent='❌ ليس بعد. اقرأ سطر «متى؟» في البطاقات وحاول مرة أخرى.';}
+  });});
+});
+</script>
 </body>
 </html>
