@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل المتسابق - أولمبياد الرياضيات</title>
-<meta name="description" content="دليل المتسابق في أولمبياد الرياضيات للتعليم المتوسط: خطة الحل في خمس خطوات، صندوق الاستراتيجيات، كيف تتغلب على الإحباط، دور التلميذ ودور الأستاذ أمام السؤال، دفتر الحيل والأخطاء.">
+<meta name="description" content="دليل المتسابق في أولمبياد الرياضيات للتعليم المتوسط: خطة الحل في خمس خطوات، صندوق الاستراتيجيات، سبع طرق للتعلم النشط (العصف الذهني الصامت، المحاولة قبل الشرح، مقارنة الحلول، اكتشاف الخطأ، الخلط والتباعد، تأليف المسائل)، كيف تتغلب على الإحباط، حصة تدريب نموذجية للأستاذ، دفتر الحيل والأخطاء.">
 <style>
 :root{--ink:#1e1b4b;--mut:#475569;--sun:#f59e0b;--pink:#ec4899;--vio:#7c3aed;--g12:#059669;--g34:#2563eb;--bg:#fff7ed;--card:#fff}
 *{box-sizing:border-box}
@@ -59,6 +59,12 @@ details.more{margin-top:8px}
 details.more summary{cursor:pointer;font-weight:900;color:var(--vio);background:#ede9fe;border-radius:12px;padding:6px 12px;list-style:none}
 details.more summary::-webkit-details-marker{display:none}
 details.more[open] summary{margin-bottom:8px}
+.act{border-radius:14px;padding:10px 12px;background:#f8fafc;border:2px solid #e2e8f0;border-inline-start:6px solid var(--ac,#7c3aed)}
+.act b{display:block;font-size:1rem}.act p{margin:4px 0;font-size:.93rem}
+.act .why{display:block;font-size:.85rem;color:var(--mut);line-height:1.6;margin-top:4px}
+.ev{display:inline-block;font-size:.72rem;font-weight:800;border-radius:99px;padding:0 8px;margin-inline-start:4px;vertical-align:middle}
+.ev.s{background:#dcfce7;color:#166534}.ev.m{background:#fef3c7;color:#92400e}.ev.w{background:#e2e8f0;color:#334155}
+.refs{font-size:.8rem;color:var(--mut);line-height:1.6}.refs li{margin:2px 0}.refs a{color:var(--vio)}
 .cta{display:block;text-align:center;margin:18px 0;padding:12px;border-radius:16px;color:#fff;font-weight:900;text-decoration:none;background:linear-gradient(135deg,#059669,#2563eb)}
 @media (max-width:520px){.grid{grid-template-columns:1fr}.table td:first-child{width:28%}}
 </style>
@@ -75,6 +81,7 @@ details.more[open] summary{margin-bottom:8px}
 <nav class="toc">
   <a href="#khitta" style="--c:#d97706">🗺️ خطة الحل</a>
   <a href="#adawat" style="--c:#059669">🧰 الاستراتيجيات</a>
+  <a href="#nashit" style="--c:#0891b2">🤝 كيف نتدرّب؟</a>
   <a href="#ihbat" style="--c:#db2777">💪 عندما أتعثر</a>
   <a href="#adwar" style="--c:#7c3aed">👩‍🏫 التلميذ والأستاذ</a>
   <a href="#ikhtar" style="--c:#f59e0b">🎯 اختر الأداة</a>
@@ -86,7 +93,7 @@ details.more[open] summary{margin-bottom:8px}
   <ol class="plan">
     <li class="s1"><b>أفهم المسألة</b>أقرؤها مرتين، وأسطّر المعطيات والمطلوب، وأرسم شكلا إن أمكن.<br><i>أسأل نفسي: ماذا أعرف؟ ماذا أريد؟ هل هناك معطى زائد؟</i></li>
     <li class="s2"><b>أجرّب حالة صغيرة</b>إذا كان العدد كبيرا (<bdi dir="ltr">2026</bdi> مثلا)، أجرّب <bdi dir="ltr">2</bdi> أو <bdi dir="ltr">3</bdi> أو <bdi dir="ltr">4</bdi> وأبحث عن نمط يتكرر.<br><i>المسائل الكبيرة تُحلّ غالبا بفكرة صغيرة. لكن النمط الذي أراه فرضية فقط: أشرح لماذا يستمر.</i></li>
-    <li class="s3"><b>أختار أداة</b>أقرأ سطر «متى؟» في بطاقات «صندوق الاستراتيجيات» أسفله، وأختار الأداة التي تشبه علامتُها مسألتي.<br><i>هل رأيت مسألة تشبهها؟ ماذا استعملت فيها؟</i></li>
+    <li class="s3"><b>أكتب أفكاري ثم أختار أداة</b>قبل أن أبدأ، أكتب وحدي فكرتين أو ثلاثا (أداة، رسم، حالة صغيرة) دون أن أحكم عليها. ثم أقرأ سطر «متى؟» في بطاقات «صندوق الاستراتيجيات» أسفله، وأختار الأداة التي تشبه علامتُها مسألتي.<br><i>هل رأيت مسألة تشبهها؟ ماذا استعملت فيها؟</i></li>
     <li class="s4"><b>أنفّذ وأكتب</b>أكتب «الطريقة:» ثم كل خطوة في سطر، ثم «الاستنتاج:». الحل الذي لا يُقرأ لا يُنقَّط.<br><i>كل خطوة تحتاج سببا: «لأنّ…».</i></li>
     <li class="s5"><b>أتحقق</b>أعوّض النتيجة في المعطيات، وأسأل: هل الجواب معقول؟ هل نسيت حالة؟<br><i>مثال: إذا وجدت طول قطار سالبا، فهناك خطأ.</i></li>
   </ol>
@@ -129,6 +136,20 @@ details.more[open] summary{margin-bottom:8px}
   </div>
 </section>
 
+<section class="box" id="nashit" style="--c:#0891b2">
+  <h2>🤝 كيف نتدرّب؟ سبع طرق للتعلّم النشط</h2>
+  <p class="note">طرق نستعملها في حصص التدريب، ويمكنك استعمال أغلبها وحدك في البيت. الشارة تقول ماذا يقول البحث العلمي عن كل طريقة: <span class="ev s">دليل قوي</span> <span class="ev m">دليل متوسط</span> <span class="ev w">دليل أولي</span></p>
+  <div class="grid">
+    <div class="act" style="--ac:#0891b2"><b>✍️ العصف الذهني الصامت <span class="ev s">دليل قوي</span></b><p>3 دقائق: يكتب كل واحد وحده كل أفكار الحل التي تخطر له، دون أن يحكم عليها. ثم تدور الورقة في فوج من 3: يضيف كل واحد فكرة على أفكار زميله. في الأخير نختار معا الفكرة الأقوى.</p><span class="why">لماذا صامت؟ في العصف بالكلام يتكلم واحد وينتظر الآخرون، فتضيع أفكارهم. الكتابة وحدك أولا تعطي أفكارا أكثر وأجدد.</span></div>
+    <div class="act" style="--ac:#7c3aed"><b>🧠 فكّر، زاوج، شارك <span class="ev w">دليل أولي</span></b><p>أفكّر وحدي 5 دقائق، ثم أقارن مع زميلي: ماذا وجدت؟ وماذا وجدتَ؟ ثم نشرح للفوج ما اتفقنا عليه.</p><span class="why">كل تلميذ يفكّر، لا المتفوق وحده. الدراسات إيجابية لكنها صغيرة.</span></div>
+    <div class="act" style="--ac:#db2777"><b>🧗 أحاول قبل الشرح <span class="ev s">دليل قوي</span></b><p>أحاول مسألة جديدة قبل أن يشرحها الأستاذ، حتى لو لم أصل إلى الحل. أكتب كل محاولاتي، ثم أقارنها بالحل في الأخير.</p><span class="why">المحاولة، حتى الفاشلة، تحضّر عقلك لفهم الحل. لكن الشرح في النهاية ضروري: المحاولة وحدها لا تكفي.</span></div>
+    <div class="act" style="--ac:#059669"><b>⚖️ أقارن حلّين <span class="ev s">دليل قوي</span></b><p>أضع حلّين مختلفين لنفس المسألة جنبا إلى جنب، وأسأل: ما المشترك؟ أيّهما أقصر؟ متى أختار هذا ومتى ذاك؟</p><span class="why">المقارنة تعلّمك اختيار الطريقة المناسبة. 🟢 الأولى والثانية: قارنوا حلّين لمسألة تعرفونها جيدا.</span></div>
+    <div class="act" style="--ac:#dc2626"><b>🔍 أكتشف الخطأ <span class="ev m">دليل متوسط</span></b><p>حلّ فيه خطأ مقصود: أجد الخطأ، ثم أشرح كتابيا لماذا هو خطأ، ثم أصحّحه.</p><span class="why">الشرح هو المهم: من يجد الخطأ دون أن يشرحه يستفيد أقل. الفائدة تظهر بعد أيام أكثر من يوم الحصة.</span></div>
+    <div class="act" style="--ac:#2563eb"><b>🔀 أخلط وأعود بعد أيام <span class="ev s">دليل قوي</span></b><p>لا أحلّ خمس مسائل من النوع نفسه متتالية. أخلط المحاور (حساب، هندسة، عدّ…)، وأعود إلى مسألة قديمة بعد أسبوع وأحلّها دون النظر إلى الحل.</p><span class="why">الخلط يبدو أصعب، لكنه يعلّمك اختيار الأداة كما في يوم المسابقة، حيث لا يقول لك أحد «هذه مسألة أدراج».</span></div>
+    <div class="act" style="--ac:#f59e0b"><b>✏️ أؤلّف مسألتي <span class="ev w">دليل أولي</span></b><p>بعد الحل، أغيّر شرطا: «ماذا لو كان <bdi dir="ltr">2027</bdi> بدل <bdi dir="ltr">2026</bdi>؟» أو أؤلّف مسألة أسهل وأخرى أصعب، وأعطيها لزميلي.</p><span class="why">من يؤلّف مسألة يفهم لماذا يعمل الحل. نتائج مشجعة مع التلاميذ المتفوقين، لكن الدراسات قليلة.</span></div>
+  </div>
+</section>
+
 <section class="box" id="ihbat" style="--c:#db2777">
   <h2>💪 عندما أتعثر: كيف أواجه الإحباط؟</h2>
   <p>مسائل الأولمبياد صُنعت لتكون صعبة. أن تتوقف أمامها أمر طبيعي جدا، حتى عند الأبطال. المهم ماذا تفعل بعد ذلك.</p>
@@ -144,7 +165,7 @@ details.more[open] summary{margin-bottom:8px}
   <ol>
     <li>تنفّس بهدوء، واكتب ما تعرفه، ولو كان قليلا.</li>
     <li>ارسم شكلا أو جدولا أو جرّب مثالا بالأرقام.</li>
-    <li>غيّر الاستراتيجية: خذ أداة أخرى من الصندوق.</li>
+    <li>اكتب فكرتين جديدتين دون أن تحكم عليهما، ثم خذ أداة أخرى من الصندوق.</li>
     <li>اطلب تلميحا واحدا فقط، ثم حاول من جديد.</li>
     <li>إن بقيت متوقفا، انتقل إلى مسألة أخرى وعد إليها لاحقا.</li>
   </ol>
@@ -154,18 +175,30 @@ details.more[open] summary{margin-bottom:8px}
 <section class="box" id="adwar" style="--c:#7c3aed">
   <h2>👩‍🏫 التلميذ والأستاذ أمام السؤال</h2>
   <details class="more" id="adwar-more">
-  <summary>▾ ركن الأستاذ والمدرّب: حصة 90 دقيقة وأسئلة التوجيه</summary>
-  <p class="note">حصة تدريب نموذجية (90 دقيقة) لمسألة واحدة أو مسألتين:</p>
+  <summary>▾ ركن الأستاذ والمدرّب: حصة 90 دقيقة بالتعلّم النشط وأسئلة التوجيه</summary>
+  <p class="note">حصة تدريب نموذجية (90 دقيقة) حول «مسألة اليوم»: مسألة جديدة صعبة بما يكفي ليتعثّر أغلب التلاميذ في المحاولة الأولى، مع أفواج من 3 تلاميذ.</p>
   <table class="table">
     <tr><th>المرحلة</th><th>ما يفعله التلميذ</th><th>ما يفعله الأستاذ</th></tr>
-    <tr><td>🔎 الاستكشاف<br><small>10 د</small></td><td>يقرأ، يسطّر الشروط، يرسم.</td><td>يمنع الحساب العشوائي، ويسأل: «ما المعطيات؟ ما المطلوب؟»</td></tr>
-    <tr><td>🧪 التجريب<br><small>15 د</small></td><td>يجرّب حالات صغيرة ويكتب ما يلاحظ.</td><td>يعطي تلميحات متدرجة بأسئلة، لا بالجواب.</td></tr>
-    <tr><td>🧠 البرهان<br><small>30 د</small></td><td>يختار أداة ويبني الحل خطوة خطوة.</td><td>يتجول بين الكراريس، وينبّه إلى الثغرات: «لماذا هذا صحيح؟»</td></tr>
-    <tr><td>✍️ التحرير<br><small>20 د</small></td><td>يكتب الحل كاملا: الطريقة، الخطوات، الاستنتاج.</td><td>ينقّط بسلم واضح، ويقدّر الحلول الجزئية.</td></tr>
-    <tr><td>📒 الحيل<br><small>15 د</small></td><td>يدوّن الفكرة الجديدة وخطأه في دفتره.</td><td>يعرض حلولا مختلفة لنفس المسألة.</td></tr>
+    <tr><td>🔀 الاسترجاع المختلط<br><small>10 د</small></td><td>يحلّ 3 مسائل قصيرة من تدريبات سابقة، وحده ودون الحلول، ويسمّي الأداة قبل الحساب.</td><td>يختار المسائل من 3 محاور مختلفة، لا من درس اليوم (مثل اختبار «اختر الأداة»).</td></tr>
+    <tr><td>✍️ العصف الصامت<br><small>10 د</small></td><td>يقرأ مسألة اليوم، ويكتب وحده 3 أفكار للحل، ثم تدور الورقة في فوجه ويضيف كل واحد فكرة.</td><td>يمنع الحكم على الأفكار في هذه المرحلة، ويجمعها على السبورة دون تصحيح.</td></tr>
+    <tr><td>🧗 المحاولة<br><small>25 د</small></td><td>يفكّر وحده 5 دقائق، ثم يعمل مع زميله أو فوجه، ويكتب كل محاولاته ولو فشلت.</td><td>يتجوّل ويسجّل الحلول المختلفة، الصحيحة والخاطئة. يعطي تلميحا بسؤال فقط، ولا يعطي الطريقة.</td></tr>
+    <tr><td>⚖️ المقارنة والترسيخ<br><small>20 د</small></td><td>يقارن حلولا معروضة جنبا إلى جنب: ما المشترك؟ أين الخطأ؟ أيّها أقصر؟</td><td>يختار 2 أو 3 حلول ويرتّبها (من محاولة غير مكتملة إلى الحل الأنيق)، ثم يلخّص الفكرة الأساسية بنفسه. هذه الخطوة ضرورية.</td></tr>
+    <tr><td>🔍 الخطأ أو ✏️ التأليف<br><small>15 د</small></td><td>يحلّل حلا فيه خطأ مقصود ويشرح الخطأ كتابيا، أو يغيّر شرطا في المسألة ويؤلّف مسألة جديدة.</td><td>يحضّر الحل الخاطئ من أخطاء التلاميذ الشائعة، ويطلب سبب الخطأ لا مكانه فقط.</td></tr>
+    <tr><td>📒 الدفتر<br><small>10 د</small></td><td>يكتب الحيلة وخطأه في «دفتر الحيل والأخطاء»، ويكتب الحل النهائي محرّرا.</td><td>يختار مسألة من اليوم ليعيدها في استرجاع حصة بعد أسبوع.</td></tr>
   </table>
+  <p class="note">⚠️ تنبيهات: (1) المحاولة قبل الشرح لا تنفع دون ترسيخ في النهاية. (2) مقارنة طرق الحل تفيد من يعرف طريقة واحدة على الأقل. مع الأولى والثانية، قارن حلّين لمسألة مألوفة أولا. (3) التلاميذ يجدون الخلط والتباعد أصعب ويظنونه أقل فائدة، فاشرح لهم لماذا نعمل به.</p>
   <h2 style="margin-top:12px">❓ أسئلة يطرحها الأستاذ بدل إعطاء الحل</h2>
-  <div><span class="q">ماذا تعرف؟ وماذا تريد؟</span> <span class="q">هل جرّبت عددا صغيرا؟</span> <span class="q">هل رأيت مسألة تشبهها؟</span> <span class="q">ارسم الشكل، ماذا تلاحظ؟</span> <span class="q">ما الذي لا يتغير هنا؟</span> <span class="q">ما أسوأ حالة ممكنة؟</span> <span class="q">كيف تتأكد أن جوابك صحيح؟</span></div>
+  <div><span class="q">ماذا تعرف؟ وماذا تريد؟</span> <span class="q">هل جرّبت عددا صغيرا؟</span> <span class="q">هل رأيت مسألة تشبهها؟</span> <span class="q">ارسم الشكل، ماذا تلاحظ؟</span> <span class="q">ما الذي لا يتغير هنا؟</span> <span class="q">ما أسوأ حالة ممكنة؟</span> <span class="q">كيف تتأكد أن جوابك صحيح؟</span> <span class="q">ما الفرق بين حلّك وحلّ زميلك؟</span> <span class="q">لماذا هذا الحل خاطئ؟</span></div>
+  <h2 style="margin-top:12px">📚 من أين جاءت هذه الطرق؟</h2>
+  <ul class="refs">
+    <li>العصف الصامت: الأفواج التي يكتب أفرادها وحدهم تنتج أفكارا أكثر وأجدد من العصف بالكلام · <bdi dir="ltr">Putman &amp; Paulus 2009</bdi>؛ <bdi dir="ltr">Rietzschel et al. 2005</bdi>؛ <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:ab21259d-6e08-4c02-a3e4-cf9b6a9438bd/">Stroebe et al. 2010</a></bdi> (أغلب التجارب على الراشدين).</li>
+    <li>المحاولة قبل الشرح: تحليل بعدي لـ 53 دراسة، أثر متوسط لصالحها · <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:dfb3808e-1da8-4eef-a4c3-0bad9b91c8e3/">Sinha &amp; Kapur 2021</a></bdi>؛ <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:c3af4101-9f74-4428-a56f-d16b142be8a7/">Kapur 2014</a></bdi>.</li>
+    <li>مقارنة الحلول: تجارب على تلاميذ السنة 7 و8 · <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:7007c8ee-ad38-4401-abe4-acee101db605/">Rittle-Johnson &amp; Star 2007</a></bdi>؛ <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:9e0d83b0-c9f8-47a8-a62b-0acf4a342eae/">Rittle-Johnson et al. 2009</a></bdi> (دور المعرفة المسبقة).</li>
+    <li>الأمثلة الخاطئة: أثر ضعيف في المتوسط، أقوى مع شرح الخطأ وفي الاختبار المؤجل · <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:2dffb9b9-2828-4f69-a1dd-e96cb053c9c5/">Alemdağ et al. 2025</a></bdi>؛ <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:1a4bc6e9-1be6-49ef-98eb-5e1740a2a565/">Adams et al. 2014</a></bdi>.</li>
+    <li>الخلط والتباعد: تجربة على 54 قسما من السنة 7، وتحليل بعدي في أقسام حقيقية · <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:ea207fc6-ed59-4aef-84a6-9596d1e5cb59/">Rohrer et al. 2020</a></bdi>؛ <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:08a94097-7a5b-468e-b319-4fa0764eadcb/">Ruitenburg et al. 2026</a></bdi>.</li>
+    <li>تأليف المسائل: دراسات صغيرة مع متفوقين · <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:f5741019-35c7-443f-ad97-8c2eb48c37f5/">Ayvaz et al. 2021</a></bdi>؛ <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:ec4095f1-a2e9-44a5-8aab-53fdf23f4d9a/">Cai 2022</a></bdi>.</li>
+    <li>فكّر، زاوج، شارك: دراسات شبه تجريبية صغيرة · <bdi dir="ltr"><a href="https://consensus.app/papers/details/w:fff2ab11-8613-48a1-9758-74b16f27a20c/">Assuah et al. 2022</a></bdi>.</li>
+  </ul>
   </details>
   <h2 style="margin-top:12px">🙋 أسئلة يطرحها التلميذ على نفسه</h2>
   <ul>
