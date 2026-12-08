@@ -110,7 +110,19 @@
            mark («7 / 20»): if the mark went up after a check the answer was right, else wrong. Sent (numbers only) when the page
            is hidden: checks, right answers, mark, max, active seconds. Left before any check = unclear; many wrong = hard. */
         var qc = 0, qr = 0, qa = 0, qf = 0, qtot = 0, qlast = "";
-        setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 120000) qtot += 15; }, 15000);
+        /* 2026-12-08 fix (stats 1–8 Dec: «مرات التحقق» was never above 1 in 341 rows, while marks kept rising):
+           phones often RELOAD the page when the pupil switches to another app (calculator, Facebook…) and comes back,
+           and each reload started the counts again from 0. Now the counts of this page are kept in sessionStorage
+           (this tab only, today only, numbers only), so a reload continues them. */
+        var QK = "math-q:" + page, qday = new Date().toDateString();
+        try {
+          var qo = JSON.parse(sessionStorage.getItem(QK) || "null");
+          if (qo && qo.d === qday) { qc = qo.c | 0; qr = qo.r | 0; qa = qo.a | 0; qf = qo.f | 0; qtot = qo.s | 0; }
+        } catch (e) {}
+        var qsave = function () {
+          try { sessionStorage.setItem(QK, JSON.stringify({ d: qday, c: qc, r: qr, a: qa, f: qf, s: qtot })); } catch (e) {}
+        };
+        setInterval(function () { if (document.visibilityState === "visible" && Date.now() - act < 120000) { qtot += 15; qsave(); } }, 15000);
         var MSEL = ["#scoreVal", "#globalScore", "#score", ".score-badge", ".score-pill", ".scorebar .score", ".bar .pill", ".top .pill", ".score", ".sx-mark"];
         var qmark = function () {
           for (var i = 0; i < MSEL.length; i++) {
@@ -124,12 +136,12 @@
         };
         document.addEventListener("click", function (e) {
           var b = e.target && e.target.closest && e.target.closest("button,[role=button],input[type=button],input[type=submit]");
-          if (b && /🏁|النتيجة النهائية/.test(b.textContent || "")) { qf = 1; qc = qc || 1; return; }   /* finished the activity */
+          if (b && /🏁|النتيجة النهائية/.test(b.textContent || "")) { qf = 1; qc = qc || 1; qsave(); return; }   /* finished the activity */
           if (!b || !/تحق/.test(b.textContent || b.value || "")) return;
           if (Date.now() - (qsend.t || 0) < 400) return;     /* the floating bar presses the page's own button: one check */
-          qsend.t = Date.now(); qc++;
+          qsend.t = Date.now(); qc++; qsave();
           var before = qmark();
-          setTimeout(function () { var m = qmark(); if (m && before && m[0] > before[0]) qr++; if (m) qa = 1; }, 600);
+          setTimeout(function () { var m = qmark(); if (m && before && m[0] > before[0]) qr++; if (m) qa = 1; qsave(); }, 600);
         }, true);
         var qsend = function () {
           var m = qmark();
