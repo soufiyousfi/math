@@ -259,17 +259,18 @@ function stats_() {
     res.users.minutes = Math.round(tot / 60);
     res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
     /* stay = active time of ONE device in ONE day. For today / 7 days / all time: how many different devices reached
-       10 minutes, how many reached 20 minutes, and the longest single stay (minutes). */
+       10 minutes, how many reached 20 minutes, the longest single stay, and the total active minutes of everybody. */
     var stay = function (map, onlyToday) {
-      var d10 = {}, d20 = {}, mx = 0;
+      var d10 = {}, d20 = {}, mx = 0, sum = 0;
       Object.keys(map).forEach(function (k) {
         var p = k.split("|"), s = map[k];
         if (onlyToday && p[1] !== today) return;
+        sum += s;
         if (s > mx) mx = s;
         if (s >= 600) d10[p[0]] = 1;
         if (s >= 1200) d20[p[0]] = 1;
       });
-      return { n10: Object.keys(d10).length, n20: Object.keys(d20).length, max: Math.round(mx / 60) };
+      return { n10: Object.keys(d10).length, n20: Object.keys(d20).length, max: Math.round(mx / 60), total: Math.round(sum / 60) };
     };
     res.users.stay = { today: stay(ud, true), week: stay(ud, false), all: stay(udAll, false) };
     /* kept for the older card */
