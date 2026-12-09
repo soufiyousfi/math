@@ -248,24 +248,32 @@ function stats_() {
   /* time: total minutes over 7 days, and average per (device, day) that has some time */
   var tsh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("المدة");
   if (tsh) {
-    var tot = 0, ud = {};
+    var tot = 0, ud = {}, udAll = {};
     tsh.getDataRange().getValues().slice(1).forEach(function (r) {
-      var d = new Date(r[0]);
-      if (now - d > 7 * 864e5) return;
-      var sec = Number(r[3]) || 0; tot += sec;
-      var k = r[2] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd"); ud[k] = (ud[k] || 0) + sec;
+      var d = new Date(r[0]); if (isNaN(d)) return;
+      var sec = Number(r[3]) || 0, k = r[2] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd");
+      udAll[k] = (udAll[k] || 0) + sec;                                  /* all time (since the time sheet began) */
+      if (now - d <= 7 * 864e5) { tot += sec; ud[k] = (ud[k] || 0) + sec; }
     });
     var nd = Object.keys(ud).length;
     res.users.minutes = Math.round(tot / 60);
     res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
-    /* devices that stayed MORE than 10 active minutes in one day (7 days, and today) */
-    var long7 = {}, longT = 0;
-    Object.keys(ud).forEach(function (k) {
-      if (ud[k] < 600) return;
-      long7[k.split("|")[0]] = 1;
-      if (k.split("|")[1] === today) longT++;
-    });
-    res.users.over10 = Object.keys(long7).length; res.users.over10Today = longT;
+    /* stay = active time of ONE device in ONE day. For today / 7 days / all time: how many different devices reached
+       10 minutes, how many reached 20 minutes, and the longest single stay (minutes). */
+    var stay = function (map, onlyToday) {
+      var d10 = {}, d20 = {}, mx = 0;
+      Object.keys(map).forEach(function (k) {
+        var p = k.split("|"), s = map[k];
+        if (onlyToday && p[1] !== today) return;
+        if (s > mx) mx = s;
+        if (s >= 600) d10[p[0]] = 1;
+        if (s >= 1200) d20[p[0]] = 1;
+      });
+      return { n10: Object.keys(d10).length, n20: Object.keys(d20).length, max: Math.round(mx / 60) };
+    };
+    res.users.stay = { today: stay(ud, true), week: stay(ud, false), all: stay(udAll, false) };
+    /* kept for the older card */
+    res.users.over10 = res.users.stay.week.n10; res.users.over10Today = res.users.stay.today.n10;
   }
   res.marks = marks_(now);
   if (res.marks && res.marks.eng) {
