@@ -258,23 +258,28 @@ function stats_() {
     var nd = Object.keys(ud).length;
     res.users.minutes = Math.round(tot / 60);
     res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
-    /* stay = active time of ONE device in ONE day. For today / 7 days / all time: how many different devices reached
-       10 minutes, how many reached 20 minutes, the longest single stay, and the total active minutes of everybody. */
+    /* stay = the TOTAL active time of one device inside a window (today / last 7 days / all time since the time sheet began).
+       For each window: how many different devices reached 10 minutes, how many reached 20, the longest total stay (minutes),
+       and the total active minutes of everybody. */
     var stay = function (map, onlyToday) {
-      var d10 = {}, d20 = {}, mx = 0, sum = 0;
+      var by = {}, sum = 0, mx = 0, n10 = 0, n20 = 0;
       Object.keys(map).forEach(function (k) {
-        var p = k.split("|"), s = map[k];
+        var p = k.split("|");
         if (onlyToday && p[1] !== today) return;
-        sum += s;
-        if (s > mx) mx = s;
-        if (s >= 600) d10[p[0]] = 1;
-        if (s >= 1200) d20[p[0]] = 1;
+        by[p[0]] = (by[p[0]] || 0) + map[k]; sum += map[k];
       });
-      return { n10: Object.keys(d10).length, n20: Object.keys(d20).length, max: Math.round(mx / 60), total: Math.round(sum / 60) };
+      Object.keys(by).forEach(function (u) { if (by[u] > mx) mx = by[u]; if (by[u] >= 600) n10++; if (by[u] >= 1200) n20++; });
+      return { n10: n10, n20: n20, max: Math.round(mx / 60), total: Math.round(sum / 60) };
     };
     res.users.stay = { today: stay(ud, true), week: stay(ud, false), all: stay(udAll, false) };
-    /* kept for the older card */
-    res.users.over10 = res.users.stay.week.n10; res.users.over10Today = res.users.stay.today.n10;
+    /* kept for the older card: devices with 10+ minutes inside ONE day */
+    var long7 = {}, longT = 0;
+    Object.keys(ud).forEach(function (k) {
+      if (ud[k] < 600) return;
+      long7[k.split("|")[0]] = 1;
+      if (k.split("|")[1] === today) longT++;
+    });
+    res.users.over10 = Object.keys(long7).length; res.users.over10Today = longT;
   }
   res.marks = marks_(now);
   if (res.marks && res.marks.eng) {
