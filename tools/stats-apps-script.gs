@@ -248,17 +248,31 @@ function stats_() {
   /* time: total minutes over 7 days, and average per (device, day) that has some time */
   var tsh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("المدة");
   if (tsh) {
-    var tot = 0, ud = {};
+    var tot = 0, ud = {}, udAll = {};
     tsh.getDataRange().getValues().slice(1).forEach(function (r) {
-      var d = new Date(r[0]);
-      if (now - d > 7 * 864e5) return;
-      var sec = Number(r[3]) || 0; tot += sec;
-      var k = r[2] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd"); ud[k] = (ud[k] || 0) + sec;
+      var d = new Date(r[0]); if (isNaN(d)) return;
+      var sec = Number(r[3]) || 0, k = r[2] + "|" + Utilities.formatDate(d, TZ, "yyyy-MM-dd");
+      udAll[k] = (udAll[k] || 0) + sec;                                  /* all time (since the time sheet began) */
+      if (now - d <= 7 * 864e5) { tot += sec; ud[k] = (ud[k] || 0) + sec; }
     });
     var nd = Object.keys(ud).length;
     res.users.minutes = Math.round(tot / 60);
     res.users.perUserDay = nd ? Math.round(tot / 60 / nd) : 0;
-    /* devices that stayed MORE than 10 active minutes in one day (7 days, and today) */
+    /* stay = the TOTAL active time of one device inside a window (today / last 7 days / all time since the time sheet began).
+       For each window: how many different devices reached 10 minutes, how many reached 20, the longest total stay (minutes),
+       and the total active minutes of everybody. */
+    var stay = function (map, onlyToday) {
+      var by = {}, sum = 0, mx = 0, n10 = 0, n20 = 0;
+      Object.keys(map).forEach(function (k) {
+        var p = k.split("|");
+        if (onlyToday && p[1] !== today) return;
+        by[p[0]] = (by[p[0]] || 0) + map[k]; sum += map[k];
+      });
+      Object.keys(by).forEach(function (u) { if (by[u] > mx) mx = by[u]; if (by[u] >= 600) n10++; if (by[u] >= 1200) n20++; });
+      return { n10: n10, n20: n20, max: Math.round(mx / 60), total: Math.round(sum / 60) };
+    };
+    res.users.stay = { today: stay(ud, true), week: stay(ud, false), all: stay(udAll, false) };
+    /* kept for the older card: devices with 10+ minutes inside ONE day */
     var long7 = {}, longT = 0;
     Object.keys(ud).forEach(function (k) {
       if (ud[k] < 600) return;

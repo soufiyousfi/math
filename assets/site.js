@@ -247,7 +247,14 @@
             '<div class="n"><div><b>' + u.today + '</b><span>اليوم</span></div><div><b>' + u.week + '</b><span>7 أيام</span></div><div><b>' + u.month + '</b><span>30 يوما</span></div></div>' +
             '<div style="margin-bottom:6px">🔁 عادوا في يومين مختلفين أو أكثر: <b>' + u.returning + '</b> من ' + u.total + '<br>حسب المستوى (7 أيام): ' + lv +
             (u.minutes != null ? '<br>⏱️ الوقت الفعلي (7 أيام): <b>' + u.minutes + '</b> دقيقة في المجموع · بمعدّل <b>' + u.perUserDay + '</b> دقيقة للمستعمل في اليوم' : "") +
-            (u.over10 != null ? '<br>⏳ بقوا أكثر من 10 دقائق في يوم واحد: <b>' + u.over10 + '</b> (7 أيام) · <b>' + u.over10Today + '</b> اليوم' : "") +
+            (u.stay ? '</div><div style="margin:2px 0 6px"><div style="margin-bottom:3px;color:#94a3b8">⏳ مدة بقاء كل تلميذ (مجموع وقته خلال الفترة):</div>' +
+              '<table style="width:100%;border-collapse:collapse;text-align:center"><tr style="color:#94a3b8"><td></td><td>اليوم</td><td>7 أيام</td><td>المجموع</td></tr>' +
+              [["الوجود الكلي", "total", "t"], ["بقوا 10 دقائق فأكثر", "n10", ""], ["بقوا 20 دقيقة فأكثر", "n20", ""], ["أطول بقاء لتلميذ", "max", " د"]].map(function (r) {
+                return '<tr style="border-top:1px solid #1e293b"><td style="text-align:right;padding:3px 0">' + r[0] + '</td>' + ["today", "week", "all"].map(function (w) {
+                  var v = u.stay[w] ? u.stay[w][r[1]] || 0 : 0;
+                  if (r[2] === "t") return '<td style="white-space:nowrap"><b>' + (v >= 60 ? String(Math.round(v / 6) / 10).replace(".", ",") : v) + '</b> ' + (v >= 60 ? "س" : "د") + '</td>';
+                  return '<td><b>' + v + '</b>' + r[2] + '</td>'; }).join("") + '</tr>'; }).join("") + '</table></div><div style="margin-bottom:6px">'
+             : (u.over10 != null ? '<br>⏳ بقوا أكثر من 10 دقائق في يوم واحد: <b>' + u.over10 + '</b> (7 أيام) · <b>' + u.over10Today + '</b> اليوم' : "")) +
             (u.since ? '<br><small style="color:#94a3b8">العدّ بالأجهزة بدأ يوم ' + esc(u.since) + '</small>' : "") + '</div>' +
             '<div style="margin-bottom:4px;color:#94a3b8">📄 فتح الصفحات:</div>' : "") +
           '<div class="n"><div><b>' + d.today + '</b><span>اليوم</span></div><div><b>' + d.week + '</b><span>7 أيام</span></div><div><b>' + d.total + '</b><span>المجموع</span></div></div>' +
