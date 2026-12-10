@@ -25,6 +25,7 @@
   var css = el("style");
   css.textContent =
     ".px{margin:12px 0 4px;background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--border,#e2e8f0);border-top:4px solid #0e8f8a;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);direction:rtl}" +
+    ".px-qa{display:flex;gap:8px;margin:8px 0 0}.px-qa[hidden],.px-qa button[hidden]{display:none}.px-qa button{flex:1;font:inherit;font-weight:800;font-size:.9rem;padding:9px 6px;border-radius:12px;border:2px solid #0d9488;background:var(--surface,#fff);color:var(--text,#0f172a);cursor:pointer}.px-qa .qa-b{border-color:#f59e0b}" +
     ".px h2{margin:0;font-size:1.05rem}.px .sub{color:var(--muted,#475569);font-size:.85rem}" +
     ".px .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.px .sp{flex:1}" +
     ".px .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;flex-wrap:nowrap}.px .chips button{flex:0 0 auto;font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:5px 11px;border:1.5px solid var(--border,#cbd5e1);background:var(--soft,#f8fafc);color:var(--text,#0f172a);cursor:pointer}" +
@@ -677,8 +678,18 @@
     var host = el("section"); host.id = "practice"; host.hidden = true; host.setAttribute("aria-label", "تمارين لا نهائية");
     var bem = el("section"); bem.id = "bemhub"; bem.hidden = true; bem.setAttribute("aria-label", "ركن الشهادة");
     var levels = $("#levels");
-    if (levels && levels.parentNode) { levels.parentNode.insertBefore(host, levels.nextSibling); levels.parentNode.insertBefore(bem, host.nextSibling); }
+    /* 2026-12-09 (his OK, option 1 «شرط ان تظهر ما تحته جيدا»): the two big cards used to sit between the level buttons and the content and pushed
+       «ماذا تريد اليوم؟» a whole screen down (34% of devices never opened a content page). They now sit AFTER the content, and a row of two short
+       shortcuts under the level buttons keeps them one tap away. */
+    var qa = el("div", "px-qa"), qaP = el("button", "qa-p", "🎲 تمارين لا نهائية"), qaB = el("button", "qa-b", "🎓 تحدي الشهادة");
+    qaP.type = qaB.type = "button"; qa.appendChild(qaP); qa.appendChild(qaB); qa.hidden = true;
+    qaP.onclick = function () { host.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    qaB.onclick = function () { bem.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    var content = $("#content");
+    if (content && content.parentNode) { content.parentNode.insertBefore(host, content.nextSibling); content.parentNode.insertBefore(bem, host.nextSibling); if (levels && levels.parentNode) levels.parentNode.insertBefore(qa, levels.nextSibling); }
+    else if (levels && levels.parentNode) { levels.parentNode.insertBefore(host, levels.nextSibling); levels.parentNode.insertBefore(bem, host.nextSibling); }
     else if (daily && daily.parentNode) { daily.parentNode.insertBefore(host, daily.nextSibling); daily.parentNode.insertBefore(bem, host.nextSibling); }
+    function syncQa() { qaP.hidden = host.hidden; qaB.hidden = bem.hidden; qa.hidden = host.hidden && bem.hidden; }
     var btns = $("footer .btns");
     if (btns) {
       var b1 = el("button", "", "🔁 نقل تقدّمي إلى هاتف آخر"); b1.type = "button"; b1.onclick = function () { openTransfer(); };
@@ -703,6 +714,7 @@
         $(".go1", bem).onclick = function () { var p = $("#bemp"); p.hidden = false; bemChallenge(p); p.scrollIntoView({ block: "start", behavior: "smooth" }); };
         $(".go2", bem).onclick = function () { openReport("4m"); };
       } else bem.hidden = true;
+      syncQa();
     }
     render();
     document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-level]")) setTimeout(render, 40); });

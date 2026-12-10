@@ -3525,7 +3525,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       "#daily .bdg{font-weight:800;color:#c2410c}#daily .mute{font:inherit;border:0;background:none;cursor:pointer;font-size:1rem}" +
       "#daily .shake{animation:dshake .35s}@keyframes dshake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
       "#daily .burst{font-size:1.2rem;letter-spacing:2px}#daily [hidden]{display:none!important}" +
-      "#daily.min{padding:8px 12px;border-top-width:3px}#daily .mini{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700}" +
+      "#daily.tz{cursor:pointer}#daily.tz .more{background:var(--primary,#0f4c81);color:#fff;border-color:transparent}#daily.min{padding:8px 12px;border-top-width:3px}#daily .mini{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;font-weight:700}" +
       "#daily .mini .fire{color:#c2410c}#daily .btns{display:inline-flex;gap:6px;flex-wrap:wrap}#daily .sh,#daily .hide,#daily .more,#daily .tg{font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;border-radius:9px;padding:4px 10px;border:1.5px solid var(--border,#cbd5e1);background:var(--soft,#f8fafc);color:var(--text,#0f172a)}" +
       "#daily a.nx{display:inline-block;font-size:.88rem;font-weight:800;text-decoration:none;border-radius:10px;padding:6px 12px;background:#1e3a8a;color:#fff;margin-top:6px}#daily .mini a.nx{margin-top:0;padding:4px 10px;font-size:.82rem}";
     document.head.appendChild(css);
@@ -3549,6 +3549,21 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       return null;
     }
     function nxHtml(lv) { var n = nextStep(lv); return n ? '<a class="nx" href="' + n.u + '">' + n.t + "</a>" : ""; }
+    /* 2026-12-09 his OK on option 1 («أظن الاختيار الاول أفضل شرط ان تظهر ما تحته جيدا»): visitors thought the platform was ONLY the
+       daily question (34% of devices never opened a content page, 1–9 Dec). Until the pupil taps it, the unanswered question is folded into ONE line
+       so «ماذا تريد اليوم؟» shows on the first screen. The 3-minute challenge starts only when it is opened. The open state is kept for this tab
+       (sessionStorage) so a phone reload in the middle of an answer does not fold it again. */
+    function isOpen(lv) { try { return sessionStorage.getItem("math-daily-open") === today + "|" + lv; } catch (e) { return false; } }
+    function setOpen(lv) { try { sessionStorage.setItem("math-daily-open", today + "|" + lv); } catch (e) {} }
+    function teaser(lv) {
+      var s2 = streakNow(load());
+      host.classList.add("min", "tz");
+      host.innerHTML = '<div class="mini"><span>☀️ سؤال اليوم · ' + LV[lv] + (s2 ? ' · <b class="fire">🔥 ' + s2 + "</b>" : "") +
+        '</span><span class="btns"><button type="button" class="more go">✏️ أجب الآن</button></span></div>';
+      var open = function () { setOpen(lv); host.classList.remove("tz"); render(lv); };
+      host.querySelector(".go").onclick = function (e) { e.stopPropagation(); open(); };
+      host.onclick = open;
+    }
     function mini(lv, rec) {
       var s2 = streakNow(load());
       host.classList.add("min");
@@ -3563,7 +3578,9 @@ body.sx-exam .sx-calc-fab{bottom:74px}
       if (!DAILY[lv]) { host.hidden = true; return; }
       cur = lv; host.hidden = false; clearInterval(timer); host.classList.remove("min");
       var D = load(), key = today + "|" + lv, rec = (D.done || {})[key];
+      host.onclick = null; host.classList.remove("tz");
       if (rec && !full) return mini(lv, rec);
+      if (!rec && !full && !extra && !isOpen(lv)) return teaser(lv);
       if (extra) rec = null;
       var xl = Math.random() < 0.75 && CUR[lv] ? CUR[lv] : DAILY[lv], g = extra ? GEN2[xl[Math.floor(Math.random() * xl.length)]]() : question(lv), left = 3, t0 = Date.now(), st = streakNow(D);
       var numeric = g.ans.every(function (a) { return /^[−-]?\d+(,\d+)?$/.test(a); });
