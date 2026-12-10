@@ -25,7 +25,7 @@
   var css = el("style");
   css.textContent =
     ".px{margin:12px 0 4px;background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--border,#e2e8f0);border-top:4px solid #0e8f8a;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);direction:rtl}" +
-    ".px-qa{display:flex;gap:8px;margin:8px 0 0}.px-qa[hidden],.px-qa button[hidden]{display:none}.px-qa button{flex:1;font:inherit;font-weight:800;font-size:.9rem;padding:9px 6px;border-radius:12px;border:2px solid #0d9488;background:var(--surface,#fff);color:var(--text,#0f172a);cursor:pointer}.px-qa .qa-b{border-color:#f59e0b}" +
+    ".px-qa{display:flex;gap:8px;margin:8px 0 0}.px-qa[hidden],.px-qa button[hidden]{display:none}.px-qa button{flex:1;font:inherit;font-weight:800;font-size:.95rem;line-height:1.25;min-height:46px;padding:9px 6px;border-radius:12px;border:0;background:#0f766e;color:#fff;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}.px-qa .qa-b{background:#b45309}#bemhub .go1{background:#b45309;font-size:1rem;min-height:46px;flex:1 1 100%}#practice .go0{background:#0f766e;font-size:1rem;min-height:46px}.px-qa button:active{transform:translateY(1px);box-shadow:none}" +
     ".px h2{margin:0;font-size:1.05rem}.px .sub{color:var(--muted,#475569);font-size:.85rem}" +
     ".px .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.px .sp{flex:1}" +
     ".px .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;flex-wrap:nowrap}.px .chips button{flex:0 0 auto;font:inherit;font-size:.82rem;font-weight:700;border-radius:999px;padding:5px 11px;border:1.5px solid var(--border,#cbd5e1);background:var(--soft,#f8fafc);color:var(--text,#0f172a);cursor:pointer}" +
@@ -681,10 +681,19 @@
     /* 2026-12-09 (his OK, option 1 «شرط ان تظهر ما تحته جيدا»): the two big cards used to sit between the level buttons and the content and pushed
        «ماذا تريد اليوم؟» a whole screen down (34% of devices never opened a content page). They now sit AFTER the content, and a row of two short
        shortcuts under the level buttons keeps them one tap away. */
-    var qa = el("div", "px-qa"), qaP = el("button", "qa-p", "🎲 تمارين لا نهائية"), qaB = el("button", "qa-b", "🎓 تحدي الشهادة");
+    var qa = el("div", "px-qa"), qaP = el("button", "qa-p", "▶ 🎲 تمارين لا نهائية"), qaB = el("button", "qa-b", "▶ ⚡ تحدي الشهادة");
     qaP.type = qaB.type = "button"; qa.appendChild(qaP); qa.appendChild(qaB); qa.hidden = true;
-    qaP.onclick = function () { host.scrollIntoView({ block: "start", behavior: "smooth" }); };
-    qaB.onclick = function () { bem.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    /* 2026-12-10 his «عند الضغط على الزر يبدأ التلميذ في المحاولة مباشرة وتكون الازرار بزر واضح بلون مناسب»: the shortcut STARTS the attempt
+       (no second tap on «ابدأ التدرّب»), then brings it into view. If it is already open it only scrolls there. */
+    qaP.onclick = function () {
+      var g = host.querySelector(".go0"); if (g) g.click();
+      host.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
+    qaB.onclick = function () {
+      var q = $("#bemp"), g = $(".go1", bem);
+      if (q && q.hidden && g) g.click();            /* shows #bemp, draws the first question and scrolls to it */
+      else bem.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
     var content = $("#content");
     if (content && content.parentNode) { content.parentNode.insertBefore(host, content.nextSibling); content.parentNode.insertBefore(bem, host.nextSibling); if (levels && levels.parentNode) levels.parentNode.insertBefore(qa, levels.nextSibling); }
     else if (levels && levels.parentNode) { levels.parentNode.insertBefore(host, levels.nextSibling); levels.parentNode.insertBefore(bem, host.nextSibling); }
