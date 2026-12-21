@@ -1753,6 +1753,26 @@ body.sx-exam .sx-calc-fab{bottom:74px}
     });
   }
 
+  /* relation questions («أكمل بالرمز المناسب»): the pupil writes < > = ≤ ≥ directly, so the page keypad must carry them
+     (the pages' own keypads differ: some have < > only, some none, and none has = ≤ ≥) */
+  function symbolKeys(q, box, inp) {
+    var REL = ["<", ">", "=", "≤", "≥"], all = (q.exact || []).concat(q.partial || []).map(function (a) { return String(a).trim(); });
+    if (!all.some(function (a) { return REL.indexOf(a) >= 0; })) return;
+    var need = ["<", ">"];
+    if (all.indexOf("≤") >= 0 || all.indexOf("≥") >= 0) need = need.concat(["≤", "≥"]);
+    if (all.indexOf("=") >= 0) need.push("=");
+    var bar = $(".sym-toolbar", box);
+    if (!bar) return;
+    var have = $$(".sym-btn", bar).map(function (b) { return b.textContent.trim(); }), back = $$(".sym-btn", bar).filter(function (b) { return b.textContent.trim() === "⌫"; })[0];
+    need.forEach(function (sy) {
+      if (have.indexOf(sy) >= 0) return;
+      var b = el("button", "sym-btn"); b.textContent = sy;
+      b.type = "button";
+      b.onclick = function () { if (inp.disabled) return; inp.value += sy; inp.focus(); };
+      if (back) bar.insertBefore(b, back); else bar.appendChild(b);
+    });
+  }
+
   function enhanceExercises(data, root) {
     var cards = $$(".exercise-card", root);
     if (!cards.length || cards.length !== data.length) return;
@@ -1773,6 +1793,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         var area = $(".answer-area", box) || inp.parentElement;
         var sit = /وضعية/.test(plain(ex.title || "")), ch = chipsFor(q, sit);
         unitWatch(q, box, inp, sit);
+        symbolKeys(q, box, inp);
         if (ch.length) {
           var row = el("div", "sx-chips");
           ch.forEach(function (c) { row.appendChild(el("span", "sx-chip " + c[1], c[0])); });
