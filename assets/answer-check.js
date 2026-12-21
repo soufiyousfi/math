@@ -15,6 +15,7 @@
   function basic(raw) {
     if (raw == null) return "";
     var s = String(raw).trim();
+    s = s.replace(/<=|=<|⩽|≦/g, "≤").replace(/>=|=>|⩾|≧/g, "≥");     /* ≤ ≥ typed on a plain keyboard */
     s = s.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })   /* Arabic digits */
          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });   /* Persian keyboards */
     s = s.replace(/\s+/g, "");
@@ -32,6 +33,7 @@
     s = s.replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
          .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
          .replace(/[٫]/g, ",").replace(/[*·∙]/g, "×").replace(/[−–—]/g, "-").replace(/\s+/g, "");
+    s = s.replace(/<=|=<|⩽|≦/g, "≤").replace(/>=|=>|⩾|≧/g, "≥");
     var prev;
     do {
       prev = s;
