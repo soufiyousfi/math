@@ -1011,6 +1011,53 @@ body:has(#finalModal[style*="flex"]) .sx-pad-fab,body:has(#finalModal[style*="fl
   }
 
   if (/^olymp\/g/.test(rel)) onReady(function () { setTimeout(genericBar, 700); setTimeout(markChip, 800); });
+  /* 2026-12-31 (Olympiad thread): choice questions on olymp/ pages get the same choice buttons as the level pages */
+  if (/^olymp\/g/.test(rel)) onReady(function () {
+    var data = null;
+    try { if (typeof exercises !== "undefined" && Array.isArray(exercises)) data = exercises; } catch (e) {}
+    if (!data) return;
+    var st = document.createElement("style");
+    st.textContent = ".sx-choices{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}" +
+      ".sx-choice{flex:1 1 140px;font:inherit;font-weight:800;font-size:.98rem;cursor:pointer;border-radius:12px;padding:10px 12px;min-height:48px;" +
+      "border:2px solid #93c5fd;background:#fff;color:#1e3a8a;text-align:center;line-height:1.45}.sx-choice:hover{background:#eff6ff}" +
+      ".sx-choice.picked{border-color:#dc2626;background:#fef2f2;color:#991b1b}.sx-choice.right{border-color:#16a34a;background:#dcfce7;color:#166534}" +
+      ".sx-choice:disabled{cursor:default}.sx-hide{display:none!important}";
+    document.head.appendChild(st);
+    data.forEach(function (ex) {
+      (ex.questions || []).forEach(function (q) {
+        var box = document.getElementById("qbox-" + q.qId), inp = document.getElementById("in-" + q.qId),
+          btn = document.getElementById("btn-" + q.qId);
+        if (!box || !inp || !btn) return;
+        var choices = parseChoices(q);
+        if (!choices) return;
+        var area = box.querySelector(".answer-area") || inp.parentElement;
+        var span = box.querySelector(".q-title > span") || box.querySelector(".q-title");
+        if (span && !Array.isArray(q.choices)) {
+          if (/ثم اكتب/.test(span.innerHTML)) span.innerHTML = span.innerHTML.replace(/ثم اكتب[\s\S]*$/, "ثم اختر الجواب الصحيح:");
+          else span.innerHTML = span.innerHTML.replace(/اكتب\s+1\s[\s\S]*?(?=✍|$)/, "اختر الجواب الصحيح. ");
+        }
+        var wrap = document.createElement("div"); wrap.className = "sx-choices";
+        choices.forEach(function (c, i) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "sx-choice"; b.textContent = c.t;
+          b.onclick = function () {
+            if (inp.disabled) return;
+            inp.value = c.v; btn.click();
+            setTimeout(function () {
+              var solved = box.classList.contains("solved") || q.exact.some(function (a) { return norm(a) === norm(c.v); }) && inp.disabled;
+              b.classList.add(solved ? "right" : "picked");
+              if (inp.disabled) Array.prototype.forEach.call(wrap.children, function (x, j) {
+                x.disabled = true;
+                if (q.exact.some(function (a) { return norm(a) === norm(choices[j].v); })) x.classList.add("right");
+              });
+            }, 60);
+          };
+          wrap.appendChild(b);
+        });
+        area.parentElement.insertBefore(wrap, area);
+        area.classList.add("sx-hide");
+      });
+    });
+  });
 
   var pm = rel.match(/^([1-4]m)\/(?:(t[1-3])\/([a-z0-9]+)|(bem))\//);
   window.__sxGenBank = genBank;
@@ -1706,9 +1753,12 @@ body.sx-exam .sx-calc-fab{bottom:74px}
   function parseChoices(q) {
     if (Array.isArray(q.choices)) return q.choices.map(function (c) { return typeof c === "string" ? { v: c, t: c } : c; });
     var p = plain(q.text), out = [];
-    var k = p.search(/ثم اكتب/);
+    var k = p.search(/ثم اكتب/), skip = 7;
+    /* olympiad pages (2026-12-31): «اكتب 1 إذا … أو 2 إذا … ✍️ علّل في كراسك.» (no «ثم») too; level pages unchanged */
+    if (k < 0 && /^olymp\//.test(rel)) { k = p.search(/اكتب\s+(?=[1-9]\s)/); skip = 5; }
     if (k < 0) return null;
-    var tail = p.slice(k + 7);
+    var tail = p.slice(k + skip);
+    if (skip === 5) tail = tail.split("✍")[0];
     if (/رقم الجواب الصحيح/.test(tail)) {
       var head = p.slice(0, k).split("✍")[0];
       var c = head.lastIndexOf(":");
@@ -1724,6 +1774,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         if (!mm) return;
         var t = (mm[2] || "").trim().replace(/[،؛,]\s*$/, "").replace(/\s+(أو|و)$/, "").replace(/[،؛,]\s*(أو|و)?$/, "").trim();
         t = t.replace(/^(إن|إذا)\s+/, "");
+        if (skip === 5) t = t.replace(/^(كانت|كان)\s+/, "");   /* olympiad wording «1 إذا كان ممكنا» → «ممكنا» */
         out.push({ v: mm[1], t: t });
       });
     }
