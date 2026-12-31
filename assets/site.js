@@ -1754,11 +1754,11 @@ body.sx-exam .sx-calc-fab{bottom:74px}
     if (Array.isArray(q.choices)) return q.choices.map(function (c) { return typeof c === "string" ? { v: c, t: c } : c; });
     var p = plain(q.text), out = [];
     var k = p.search(/ثم اكتب/), skip = 7;
-    /* olympiad pages (2026-12-31): «اكتب 1 إذا … أو 2 إذا … ✍️ علّل في كراسك.» (no «ثم») too; level pages unchanged */
-    if (k < 0 && /^olymp\//.test(rel)) { k = p.search(/اكتب\s+(?=[1-9]\s)/); skip = 5; }
+    /* 2026-12-31: «اكتب 1 إذا … أو 2 إذا … ✍️ علّل في كراسك.» (no «ثم») too, on all pages (olympiad first, then the 33 level questions) */
+    if (k < 0) { k = p.search(/اكتب\s+(?=[1-9]\s)/); skip = 5; }
     if (k < 0) return null;
     var tail = p.slice(k + skip);
-    if (skip === 5) tail = tail.split("✍")[0];
+    if (skip === 5) tail = tail.split("✍")[0].split(/\.\s/)[0];   /* stop at the end of the sentence («أو 2 لا. علّل …») */
     if (/رقم الجواب الصحيح/.test(tail)) {
       var head = p.slice(0, k).split("✍")[0];
       var c = head.lastIndexOf(":");
@@ -1774,7 +1774,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         if (!mm) return;
         var t = (mm[2] || "").trim().replace(/[،؛,]\s*$/, "").replace(/\s+(أو|و)$/, "").replace(/[،؛,]\s*(أو|و)?$/, "").trim();
         t = t.replace(/^(إن|إذا)\s+/, "");
-        if (skip === 5) t = t.replace(/^(كانت|كان)\s+/, "");   /* olympiad wording «1 إذا كان ممكنا» → «ممكنا» */
+        if (skip === 5) t = t.replace(/^(كانت|كان)\s+/, "");   /* wording «1 إذا كان ممكنا» → «ممكنا» */
         out.push({ v: mm[1], t: t });
       });
     }
@@ -1876,6 +1876,9 @@ body.sx-exam .sx-calc-fab{bottom:74px}
           var span = $(".q-title > span", box);
           if (span && /ثم اكتب/.test(span.innerHTML) && !Array.isArray(q.choices))
             span.innerHTML = span.innerHTML.replace(/ثم اكتب[\s\S]*$/, "ثم اختر الجواب الصحيح:");
+          else if (span && !Array.isArray(q.choices) && /اكتب\s+(?:<span[^>]*>)?1(?:<\/span>)?\s/.test(span.innerHTML) &&
+                   plain(span.innerHTML).replace(/^\s*\d+\)\s*/, "").search(/اكتب\s/) > 3)   /* keep a question that IS the «اكتب 1 …» sentence */
+            span.innerHTML = span.innerHTML.replace(/اكتب\s+(?:<span[^>]*>)?1(?:<\/span>)?\s[\s\S]*?(?=✍|$)/, "اختر الجواب الصحيح. ");
           if (span && /رقم الجواب الصحيح/.test(plain(q.text))) {
             var h = span.innerHTML, w = h.indexOf("✍"), c2 = w > 0 ? h.lastIndexOf(":", w) : -1;
             if (c2 > 0) span.innerHTML = h.slice(0, c2).replace(/\s+$/, "") + "؟<br>" + h.slice(w);
