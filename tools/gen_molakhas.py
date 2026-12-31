@@ -68,4 +68,4 @@ for L, secs in D.items():
 <title>ملخص دروس الفصل الأول ({LV[L]})</title><meta name="description" content="ملخص دروس الفصل الأول: القواعد، رسومات، أمثلة محلولة وبراهين بسيطة، قابل للطباعة.">
 <meta property="og:type" content="website"><meta property="og:title" content="ملخص دروس الفصل الأول ({LV[L]})"><meta property="og:image" content="https://soufiyousfi.github.io/math/cover.png">
 <style>{CSS}</style></head><body><header><div class="sc">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div><h1>📄 ملخص دروس الفصل الأول</h1><div>{LV[L]}</div></header>
-<main><div class="pr0"><button onclick="window.print()">🖨️ اطبع الملخص</button><a href="muraja3a.html">🧭 مسار المراجعة</a></div>{b}</main></body></html>''')
+<main><div class="pr0"><button onclick="window.print()">🖨️ اطبع الملخص</button><a href="muraja3a.html">🧭 مسار المراجعة</a><a href="../kharait/index.html">🧠 الخرائط الذهنية</a></div>{b}</main></body></html>''')
