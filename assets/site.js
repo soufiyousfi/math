@@ -1050,6 +1050,27 @@ body:has(#finalModal[style*="flex"]) .sx-pad-fab,body:has(#finalModal[style*="fl
     if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
   })();
 
+  /* ---------- 0i. number pairs inside maths (2026-12-31 review): a «.math» span such as «(2 ; 5)» or «(… ; …)» starts with
+     brackets and digits, so inside an Arabic line it is drawn backwards («(5 ; 2)»). A .math span whose text has NO Arabic letter
+     is isolated left-to-right; spans that hold Arabic words («= الطول × العرض») stay as they are. ---------- */
+  (function () {
+    var AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFC]/;
+    var st = document.createElement("style");
+    st.textContent = ".math.sx-ml{direction:ltr;unicode-bidi:isolate}";
+    (document.head || document.documentElement).appendChild(st);
+    function fix(root) {
+      if (!root || root.nodeType !== 1) return;
+      var l = root.classList && root.classList.contains("math") ? [root] : [];
+      l = l.concat(Array.prototype.slice.call(root.querySelectorAll(".math:not(.sx-ml)")));
+      l.forEach(function (m) { if (!m.classList.contains("sx-ml") && !AR.test(m.textContent) && /[;(]/.test(m.textContent)) m.classList.add("sx-ml"); });
+    }
+    function start() {
+      fix(document.body);
+      try { new MutationObserver(function (ms) { ms.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, fix); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    }
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  })();
+
   /* ---------- 0e. Arabic text inside a left-to-right box (2026-11-22 his remark «الكتابة بالغتين مختلطة لا يفهمها التلميذ»)
      Many pages give buttons, chips and answer lines «direction:ltr» so that maths reads well. When such a box holds an
      Arabic sentence («نرسم [E′F′] طولها EF») the words come out in the wrong order. Here: a ltr box whose own text has
