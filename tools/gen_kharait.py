@@ -5,7 +5,7 @@ import re, html, sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kharait_data import M
 LV = {'1m': 'السنة الأولى متوسط', '2m': 'السنة الثانية متوسط', '3m': 'السنة الثالثة متوسط', '4m': 'السنة الرابعة متوسط'}
-TERM = {'t1': 'الفصل الأول', 't2': 'الفصل الثاني'}
+TERM = {'t1': 'الفصل الأول', 't2': 'الفصل الثاني', 't3': 'الفصل الثالث'}
 COL = ['#1d4ed8', '#b45309', '#15803d', '#be185d', '#7c3aed', '#0e7490']
 SITE = 'https://soufiyousfi.github.io/math/'
 
@@ -122,7 +122,7 @@ def page(L, s):
     url = f'{SITE}{L}/kharait/m{n}.html'
     return (head(title, desc, url) + HDR(f'🧠 الخريطة الذهنية — المقطع {n}', L) +
             f'<main><div class="top"><button onclick="openAllBr()">🔓 افتح/أغلق كل الفروع</button><button onclick="window.print()">🖨️ اطبع الخريطة</button>'
-            f'<a class="alt" href="index.html">🗂️ خرائط المستوى</a><a class="alt" href="../{s["term"]}/molakhas.html">📄 ملخص {TERM[s["term"]]}</a></div>'
+            f'<a class="alt" href="index.html">🗂️ خرائط المستوى</a>' + (f'<a class="alt" href="../{s["term"]}/molakhas.html">📄 ملخص {TERM[s["term"]]}</a>' if os.path.exists(f'{L}/{s["term"]}/molakhas.html') else '') + '</div>'
             f'<p class="hint">اضغط على فرع لترى فكرته ومثاله. في الوسط عنوان المقطع، وكل فرع مورد من موارده.</p>'
             f'<div class="map"><div class="core" style="grid-row:1/span {(len(s["b"]) + 1) // 2}"><b>المقطع {n}</b><span>{mk(t)}</span></div><div class="brs">{"".join(brs)}</div></div>'
             + (f'<section class="links"><h2>🔗 كيف ترتبط الموارد؟</h2><ul>{links}</ul></section>' if links else '') +
@@ -134,7 +134,7 @@ def hub(L, seqs):
     title = f'الخرائط الذهنية لكل مقطع ({LV[L]})'
     desc = 'خريطة ذهنية لكل مقطع: موارد المقطع، فكرة ومثال لكل مورد، والروابط بينها، للمراجعة والطباعة.'
     return (head(title, desc, f'{SITE}{L}/kharait/index.html') + HDR('🧠 الخرائط الذهنية لكل مقطع', L) +
-            f'<main><div class="top"><a class="alt" href="../t1/muraja3a.html">🧭 مراجعة الفصل الأول</a><a class="alt" href="../t2/muraja3a.html">🧭 مراجعة الفصل الثاني</a></div>'
+            '<main><div class="top">' + ''.join(f'<a class="alt" href="../{t}/muraja3a.html">🧭 مراجعة {TERM[t]}</a>' for t in TERM if os.path.exists(f'{L}/{t}/muraja3a.html')) + '</div>'
             f'<p class="hint">اختر مقطعا: تفتح خريطته الذهنية. راجع بها قبل الفرض أو الاختبار، واطبعها في ورقة واحدة.</p><div class="cards">{cards}</div></main></body></html>')
 
 if __name__ == '__main__':
