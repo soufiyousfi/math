@@ -371,7 +371,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
         svg.insertBefore(g, svg.childNodes[3]);
         if (o.seg) S.el("line", { x1: px(o.seg[0]).x, y1: px(o.seg[0]).y, x2: px(o.seg[1]).x, y2: px(o.seg[1]).y, stroke: "#0b4f8a", "stroke-width": 2 }, g);
         fixedPts(svg, o.fixed);
-        hd = handles(svg, api, [{ n: o.n, P: o.start }], function (c) { live.innerHTML = '<span class="v">' + o.n + co(c[0]) + "</span>" + (o.live ? o.live(c[0]) : ""); if (o.segTo) { g.querySelectorAll(".sg").forEach(function (e) { e.remove(); }); var a = px(o.segTo), b = px(c[0]); var l = S.el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#b45309", "stroke-width": 2, "stroke-dasharray": "6 4" }, g); l.setAttribute("class", "sg"); } });
+        hd = handles(svg, api, [{ n: o.n, P: o.start }], function (c) { live.innerHTML = '<span class="v">' + M(o.n + co(c[0])) + "</span>" + (o.live ? o.live(c[0]) : ""); if (o.segTo) { g.querySelectorAll(".sg").forEach(function (e) { e.remove(); }); var a = px(o.segTo), b = px(c[0]); var l = S.el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: "#b45309", "stroke-width": 2, "stroke-dasharray": "6 4" }, g); l.setAttribute("class", "sg"); } });
         return { check: function () { return o.check(hd.cur()[0]); }, solve: function () { hd.set([o.sol]); } };
       },
       h1: o.h1, h2: o.h2, model: o.model, scale: o.scale
@@ -397,8 +397,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
     check: function (P) { if (P.x === -4 && P.y === -2) return true; if (P.x === -4) return M("D") + " تحت " + M("A") + " 👍 لكن ترتيبها غير صحيح."; if (P.y === -2) return M("D") + " على سطر " + M("C") + " 👍 لكن فاصلتها غير صحيحة."; return M("ABCD") + " ليس مستطيلا بعد."; },
     h1: "في المستطيل، " + M("D") + " تحت " + M("A") + " (نفس الفاصلة) وعلى نفس السطر مع " + M("C") + " (نفس الترتيب).",
     h2: "فاصلة " + M("D") + " هي فاصلة " + M("A") + "، وترتيبها هو ترتيب " + M("C") + ".",
-    model: { m: "نقرأ إحداثيي النقط ونستعمل خواص المستطيل.", s: [M("(AD)") + " يوازي محور التراتيب، إذن فاصلة " + M("D") + " = فاصلة " + M("A") + " = −4.", M("(CD)") + " يوازي محور الفواصل، إذن ترتيب " + M("D") + " = ترتيب " + M("C") + " = −2."], c: M("D(−4 ; −2)") + "." },
-    scale: [["فاصلة D", 3], ["ترتيب D", 3], ["الكتابة D(−4 ; −2)", 1]] });
+    model: { m: "نقرأ إحداثيي النقط ونستعمل خواص المستطيل.", s: [M("(AD)") + " يوازي محور التراتيب، إذن فاصلة " + M("D") + " = فاصلة " + M("A") + " = " + M("−4") + ".", M("(CD)") + " يوازي محور الفواصل، إذن ترتيب " + M("D") + " = ترتيب " + M("C") + " = " + M("−2") + "."], c: M("D(−4 ; −2)") + "." },
+    scale: [["فاصلة D", 3], ["ترتيب D", 3], ["الكتابة " + M("D(−4 ; −2)"), 1]] });
 
   S.run({
     key: "1m_m5_maalam_v1",
