@@ -1778,10 +1778,36 @@ body.sx-exam .sx-calc-fab{bottom:74px}
         out.push({ v: mm[1], t: t });
       });
     }
+    /* 2027-01-01: options that hold numbers themselves («1 2، 2 4، 3 8»، «1 القطعة 1، أو 2 القطعة 2»، «3 يُضرب في 4»):
+       read the markers in order 1, 2, 3 … each one after «،» / «؛» / «أو» / «و» (a plain space only if none). Used only when the
+       reading above failed, so questions that already had buttons are not touched. */
+    if ((out.length < 2 || out.some(function (o) { return !o.t; })) && !/رقم الجواب الصحيح/.test(tail)) out = seqChoices(tail);
     if (out.length < 2 || out.some(function (o) { return !o.t; })) return null;
     var vals = out.map(function (o) { return o.v; });
     if (!q.exact.every(function (a) { return vals.indexOf(norm(a)) >= 0 || vals.indexOf(String(a).trim()) >= 0; })) return null;
     return out;
+  }
+
+  function seqChoices(tail) {
+    var t = tail.replace(/^\s+/, ""), res = [], pos = 1, strongOnly = false;
+    if (!/^1\s/.test(t)) return [];
+    for (var k = 2; k <= 9; k++) {
+      var rest = t.slice(pos),
+        strong = new RegExp("(?:[،؛]\\s*(?:أو\\s+|و)?|\\sأو\\s+|\\sو)" + k + "(?:\\s|$)"),
+        weak = new RegExp("\\s" + k + "(?:\\s|$)");
+      var m = strong.exec(rest);
+      if (m) { if (k === 2) strongOnly = true; }
+      else if (!strongOnly) m = weak.exec(rest);   /* «1 X 2 Y» without commas: only if marker 2 was found that way too */
+      if (!m) break;
+      res.push(rest.slice(0, m.index));
+      pos += m.index + m[0].length;
+    }
+    res.push(t.slice(pos));
+    return res.map(function (x, i) {
+      x = x.trim().replace(/[.،؛,]\s*$/, "").replace(/\s+(أو|و)$/, "").trim().replace(/^(إن|إذا)\s+/, "");
+      if (/^(أو|و)?$/.test(x)) x = "";
+      return { v: String(i + 1), t: x };
+    });
   }
 
   function chipsFor(q, sit) {
