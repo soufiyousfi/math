@@ -748,8 +748,8 @@ function renderSearch() {
 }
 function hereItems() { return state.items.filter(i => i.level === state.level && i.term === state.term); }
 function presentSecs(here) { return SECTIONS.filter(([id]) => (!ONLY[id] || ONLY[id].includes(state.level))); }
-const SUMMARY_TERMS = ["t1", "t2"];
-const PATH_TERMS = ["t1", "t2"];      /* terms that have <L>/<t>/muraja3a.html (add "t2", "t3" when built) */   /* terms that have <L>/<t>/molakhas.html */
+const SUMMARY_TERMS = ["t1", "t2", "t3"];
+const PATH_TERMS = ["t1", "t2", "t3"];      /* terms that have <L>/<t>/muraja3a.html (add "t2", "t3" when built) */   /* terms that have <L>/<t>/molakhas.html */
 function renderHub(here) {
   const ORDER = ["fahm", "dars", "series", "fard", "wadjib", "al3ab", "tahaddi", "idmaj", "ikhtibar", "chahada"];
   const secs = presentSecs().slice().sort((a, b) => (!here.some(i => i.section === a[0])) - (!here.some(i => i.section === b[0])) || ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
