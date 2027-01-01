@@ -377,12 +377,32 @@ LESSON_OF = {
         "مقدار بدلالة مقدار آخر": "4m/t2/dars/itqan-m5-maqadir.html",
         "تمثيل بياني لوضعية": "4m/t2/dars/itqan-m5-tamthil.html",
         "النسبة المئوية والمقادير المركبة": "4m/t2/dars/itqan-m5-maqadir.html",
+        "الإنشاء بدوران": "4m/t3/dars/itqan-m6-dawran.html",
+        "خواص الدوران": "4m/t3/dars/itqan-m6-khawas-dawran.html",
+        "الزاوية المركزية والمحيطية": "4m/t3/dars/itqan-m6-zawiya-markaziya.html",
+        "العلاقة بين المحيطية والمركزية": "4m/t3/dars/itqan-m6-muhitiya.html",
+        "المضلعات المنتظمة": "4m/t3/dars/itqan-m6-mudalla3at.html",
+        "الكرة والجلة": "4m/t3/dars/itqan-m6-kura.html",
+        "المقاطع المستوية": "4m/t3/dars/itqan-m6-maqati3.html",
+        "التكبير والتصغير": "4m/t3/dars/itqan-m6-takbir.html",
+        "التكرارات والتواترات": "4m/t3/dars/itqan-m7-mujamma3.html",
+        "المتوسط والوسيط والمدى": "4m/t3/dars/itqan-m7-wasit.html",
     },
 }
 
 # extra lesson-specific search words (the words pupils and teachers say in class, not in the titles), for the
 # search of «🎯 ما درس اليوم؟» and of the home page; the official wording of the lesson's resources is added too
 LESSON_KW = {
+    "4m/t3/dars/itqan-m6-dawran.html": "دوران صورة نقطة بدوران مركز الدوران زاوية الدوران الاتجاه المباشر الاتجاه غير المباشر عقارب الساعة انشاء صورة",
+    "4m/t3/dars/itqan-m6-khawas-dawran.html": "خواص الدوران يحافظ على الاطوال الزوايا الاستقامية المساحات صورة قطعة صورة مثلث",
+    "4m/t3/dars/itqan-m6-zawiya-markaziya.html": "زاوية مركزية زاوية محيطية القوس المحصورة رأس الزاوية الدائرة",
+    "4m/t3/dars/itqan-m6-muhitiya.html": "الزاوية المحيطية نصف الزاوية المركزية زاويتان محيطيتان تحصران نفس القوس متقايستان قطر زاوية قائمة",
+    "4m/t3/dars/itqan-m6-mudalla3at.html": "مضلع منتظم سداسي منتظم مثمن خماسي الزاوية المركزية 360 الدائرة المحيطة مركز المضلع",
+    "4m/t3/dars/itqan-m6-kura.html": "كرة جلة نصف قطر مساحة الكرة حجم الجلة 4πR² دائرة كبرى",
+    "4m/t3/dars/itqan-m6-maqati3.html": "مقطع مستوي مقطع كرة مقطع اسطوانة مقطع هرم مقطع مخروط بلاطة قائمة نصف قطر المقطع فيثاغورس",
+    "4m/t3/dars/itqan-m6-takbir.html": "تكبير تصغير نسبة التكبير k الاطوال المساحات k² الحجوم k³ مجسم مصغر",
+    "4m/t3/dars/itqan-m7-mujamma3.html": "التكرار المجمع الصاعد النازل التواتر المجمع التكرار النسبي المجمع فئات احصاء",
+    "4m/t3/dars/itqan-m7-wasit.html": "المتوسط الوسيط المدى سلسلة احصائية المتوسط المتوازن ترتيب القيم تشتت",
     "2m/t2/dars/itqan-m5-masaha-mutawazi.html": "مساحة متوازي الاضلاع مساحة المعين مساحة المربع القاعدة الارتفاع قطرا المعين",
     "4m/t2/dars/itqan-m5-tamthil.html": "تمثيل بياني دالة تآلفية مستقيم معامل التوجيه الترتيب عند المبدأ يصعد ينزل انشاء المستقيم",
     "4m/t2/dars/itqan-m5-hall-bayani.html": "حل بياني جملة معادلتين نقطة تقاطع مستقيمين تفسير بياني",
