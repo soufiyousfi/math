@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر حجم الهرم والمخروط (الثالثة متوسط)</title>
+<meta name="description" content="اسحب رأس الهرم لتحصل على حجم معطى، وقارن حجم الهرم بحجم متوازي المستطيلات، واحسب حجم مخروط، مع تصحيح فوري.">
+<style>
+:root{--b1:#0b4f8a;--b2:#0e8f8a;--y:#f5c518;--ok:#1e8e3e;--ko:#c62828;--ink:#1d2433;--mut:#5b6474;--bg:#eef3f8;--card:#fff;--line:#d7dee8;--soft:#f6f9fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:19px;line-height:1.75}
+header.top{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;padding:14px 16px 12px;border-bottom:5px solid var(--y)}
+header .school{font-size:13px;opacity:.92}
+header h1{margin:6px 0 2px;font-size:25px;line-height:1.4}
+header .badge{display:inline-block;background:var(--y);color:#3a2c00;border-radius:16px;padding:1px 12px;font-size:15px;font-weight:700;margin-bottom:4px}
+header .sub{font-size:14px;opacity:.95}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.bar .pill{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-weight:700;white-space:nowrap}
+.bar .prog{flex:1;height:10px;background:#e3e9f1;border-radius:6px;overflow:hidden;min-width:60px}
+.bar .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b2),var(--b1));transition:width .4s}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:10px;font-size:18px;padding:2px 8px;cursor:pointer}
+main{max-width:820px;margin:0 auto;padding:14px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--b2);border-radius:16px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 14px rgba(11,79,138,.07)}
+.card>h2{margin:0 0 8px;font-size:21px;color:var(--b1);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card>h2 .tag{font-size:15px;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.card>h2 .pts{margin-inline-start:auto;font-size:14px;background:var(--y);color:#3a2c00;border-radius:12px;padding:1px 10px}
+.card.done{border-top-color:var(--ok)}
+.intro{color:var(--mut);margin:0 0 6px}
+.how{background:#f1fbfa;border:1px dashed var(--b2);border-radius:12px;padding:8px 12px;font-size:16px;margin:8px 0}
+.book{background:#fffbea;border:1px solid #f0dc8c}
+.book .src{font-size:13px;color:#7a6200;margin-top:6px}
+.rule{background:#fff;border-inline-start:4px solid var(--y);padding:6px 10px;margin:8px 0;border-radius:6px}
+.qt{font-weight:600;margin-bottom:6px}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em}
+.mb{direction:ltr;unicode-bidi:isolate;display:block;white-space:nowrap;overflow-x:auto;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:1.12em;margin:4px 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.stage{display:block;width:100%;max-width:470px;height:auto;margin:8px auto;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;direction:ltr}
+.stage text{font-family:"Times New Roman",serif;pointer-events:none}
+.dg{cursor:grab;outline:none}
+.dg.on{cursor:grabbing}
+.dg .hit{fill:transparent}
+.dg:focus-visible .ring{stroke:#f5c518;stroke-width:4}
+.ring{fill:#fff;stroke:var(--b1);stroke-width:2.5}
+.dg.on .ring{fill:#fff6d0}
+.live{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:16px;margin:4px 0;direction:rtl}
+.live .v{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","Times New Roman",serif;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:0 8px;white-space:nowrap}
+.live .v.ok{border-color:var(--ok);background:#e8f6ec}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.tbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 14px;font-size:17px;cursor:pointer;font-family:inherit;min-height:44px}
+.tbtn:active{transform:scale(.97)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:start;font-size:18px;cursor:pointer;font-family:inherit;color:inherit;box-shadow:0 2px 0 #dfe6ef}
+.opt.sel{border-color:var(--b1);background:#eaf3fd}
+.opt.good{border-color:var(--ok);background:#e8f6ec}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ans{width:120px;font-size:22px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;direction:ltr;text-align:center;font-family:"Cambria Math","Times New Roman",serif}
+.ans:focus{outline:none;border-color:var(--b1)}
+.btn{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border:0;border-radius:14px;padding:11px 26px;font-size:19px;box-shadow:0 3px 0 #083a66;font-weight:700;cursor:pointer;font-family:inherit;min-height:48px}
+.btn.sec{background:#fff;color:var(--b1);border:2px solid var(--b1);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+.tries{font-size:14px;color:var(--mut);margin-inline-start:auto}
+.fb{margin-top:8px;border-radius:10px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.hint{background:#fff6e0;border:1px solid #f2d68a}
+.fb.okm{background:#e8f6ec;border:1px solid #9fd5ad}
+.fb.kom{background:#fdecec;border:1px solid #efb1b1}
+.model{margin-top:10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:none}
+.model.show{display:block}
+.model h4{margin:0 0 4px;color:var(--b1);font-size:16px}
+.model p{margin:2px 0}
+table.sc{width:100%;border-collapse:collapse;margin-top:8px;font-size:16px}
+table.sc td,table.sc th{border:1px solid var(--line);padding:4px 8px}
+table.sc th{background:#e4effa}
+table.sc td:last-child{text-align:center;width:70px;font-weight:700}
+.shake{animation:shk .45s}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.toast{position:fixed;top:64px;right:12px;z-index:50;background:#fff;border:2px solid var(--ok);border-radius:12px;padding:8px 14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(-8px);transition:all .3s;max-width:80vw;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast.ko{border-color:#e0a100}
+.fly{position:fixed;z-index:60;pointer-events:none;font-size:22px;animation:fly 1.1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}
+#final{display:none;text-align:center;border-top-color:var(--y)}
+#final.show{display:block}
+#final .big{font-size:34px;font-weight:800;color:var(--b1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px}
+@media (max-width:420px){header h1{font-size:22px}.card{padding:14px 12px}body{font-size:18px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="school">متوسطة محمد العربي بن مهيدي، وادي فراغة، قالمة — الأستاذ: يوسفي السوفي</div>
+  <div class="badge">✋ مختبر الهندسة بالسحب</div>
+  <h1 id="ttl"></h1>
+  <div class="sub" id="sub"></div>
+</header>
+<div class="bar">
+  <span class="pill" id="score">0 / 20</span>
+  <span class="pill" id="stars">⭐ 0</span>
+  <div class="prog" role="progressbar" aria-label="التقدّم"><i id="prog"></i></div>
+  <button type="button" id="snd">🔊</button>
+</div>
+<main id="app"></main>
+<footer>مختبر الهندسة بالسحب — رياضيات المتوسط</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* «مختبر السحب» shared engine (2026-11-18): geometry activities by DRAGGING points in inline SVG.
+   No external library, works offline. Touch + mouse (pointer events) + keyboard (arrows) with ARIA labels.
+   Missions: wrong 1 → hint 1, wrong 2 → hint 2 (often a visual help), wrong 3 → 0 + correct figure + model answer + scoring table.
+   Stars 3/2/1 by try, full mark if right within the 3 tries. Progress on this phone only (localStorage). */
+(function () {
+  var S = window.SAHB = {};
+  var NS = "http://www.w3.org/2000/svg";
+  function $(s, r) { return (r || document).querySelector(s); }
+  S.$ = $;
+  S.el = function (tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+  S.h = function (tag, cls, html, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+  S.svg = function (box, w, h, label) { var s = S.el("svg", { viewBox: "0 0 " + w + " " + h, "class": "stage", width: w, height: h }); if (label) s.setAttribute("aria-label", label); box.appendChild(s); return s; };
+  /* decimal comma, d decimals at most */
+  S.f = function (x, d) { var p = Math.pow(10, d == null ? 2 : d), v = Math.round(x * p) / p; return String(v).replace("-", "−").replace(".", ","); };
+  S.M = function (s) { return '<span class="m">' + s + "</span>"; };
+  S.F = function (a, b) { return '<span class="fr"><span>' + a + "</span><span>" + b + "</span></span>"; };
+  S.ptr = function (svg, e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  /* a draggable handle: big invisible hit circle + visible ring, label for screen readers */
+  S.handle = function (svg, x, y, label, col) {
+    var g = S.el("g", { "class": "dg" }, svg);
+    S.el("circle", { "class": "hit", r: 22, cx: 0, cy: 0 }, g);
+    S.el("circle", { "class": "ring", r: 8, cx: 0, cy: 0, style: col ? "stroke:" + col : "" }, g);
+    S.el("circle", { r: 3, cx: 0, cy: 0, fill: col || "#0b4f8a" }, g);
+    g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    g.setAttribute("aria-label", label || "");
+    return g;
+  };
+  S.place = function (g, x, y) { g.setAttribute("transform", "translate(" + x + " " + y + ")"); };
+  /* o: {get() -> {x,y}, move(x,y), end(), key(dx,dy), raw (no grab offset), disabled(), label, text() -> aria-valuetext} */
+  S.drag = function (svg, el, o) {
+    el.setAttribute("tabindex", "0"); el.setAttribute("role", "slider"); el.classList.add("dg");
+    if (o.label) el.setAttribute("aria-label", o.label);
+    var on = false, off = { x: 0, y: 0 };
+    function txt() { if (o.text) el.setAttribute("aria-valuetext", o.text()); }
+    el.addEventListener("pointerdown", function (e) {
+      if (o.disabled && o.disabled()) return;
+      e.preventDefault(); on = true;
+      try { el.setPointerCapture(e.pointerId); } catch (er) {}
+      el.classList.add("on");
+      var p = S.ptr(svg, e), c = (!o.raw && o.get) ? o.get() : p;
+      off = { x: c.x - p.x, y: c.y - p.y };
+    });
+    el.addEventListener("pointermove", function (e) { if (!on) return; var p = S.ptr(svg, e); o.move(p.x + off.x, p.y + off.y); });
+    function end() { if (!on) return; on = false; el.classList.remove("on"); if (o.end) o.end(); txt(); }
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); el.addEventListener("lostpointercapture", end);
+    el.addEventListener("keydown", function (e) {
+      if (o.disabled && o.disabled()) return;
+      var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      if (o.key) o.key(k[0], k[1]); else { var c = o.get(); o.move(c.x + k[0] * (o.step || 10), c.y + k[1] * (o.step || 10)); }
+      if (o.end) o.end(); txt();
+    });
+    txt();
+    return { refresh: txt };
+  };
+
+
+  /* Latin maths inside Arabic text (book quotes, tables): wrap each run in an LTR box so «[A'B']» or «AB = A'B'» never get mirrored */
+  var RUN = /[A-Za-z(\[][A-Za-z0-9'’()\[\]=+−×÷\/,.°<>≠≤≥ ]*[A-Za-z0-9'’)\]°]|[A-Za-z]/g;
+  function bidi(root) {
+    if (!root || root.nodeType !== 1 || root.closest(".m,.mb,svg,script,style,input,textarea")) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest(".m,.mb,svg,script,style,textarea,.fr") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var list = [], t; while ((t = tw.nextNode())) if (/[A-Za-z]/.test(t.data)) list.push(t);
+    list.forEach(function (t) {
+      var s = t.data, last = 0, out = document.createDocumentFragment(), m, hit = false; RUN.lastIndex = 0;
+      while ((m = RUN.exec(s))) { if (!/[A-Za-z]/.test(m[0])) continue; hit = true; out.appendChild(document.createTextNode(s.slice(last, m.index))); var sp = document.createElement("span"); sp.className = "m"; sp.textContent = m[0].trim(); out.appendChild(sp); if (/ $/.test(m[0])) out.appendChild(document.createTextNode(" ")); last = m.index + m[0].length; }
+      if (!hit) return; out.appendChild(document.createTextNode(s.slice(last))); t.parentNode.replaceChild(out, t);
+    });
+  }
+  S.bidi = bidi;
+  if (window.MutationObserver) new MutationObserver(function (ms) { ms.forEach(function (m) { for (var i = 0; i < m.addedNodes.length; i++) { var n = m.addedNodes[i]; bidi(n.nodeType === 3 ? n.parentElement : n); } }); }).observe(document.documentElement, { childList: true, subtree: true });
+
+  /* ---------- sound, stars, toast ---------- */
+  var mute = false, actx = null;
+  try { mute = localStorage.getItem("sahb-mute") === "1"; } catch (e) {}
+  function beep(ok) {
+    if (mute) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(actx.destination);
+      o.type = "sine"; var t = actx.currentTime;
+      if (ok) { o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(880, t + 0.12); } else o.frequency.setValueAtTime(220, t);
+      g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.start(t); o.stop(t + 0.36);
+    } catch (e) {}
+  }
+  S.beep = beep;
+  function toast(t, ko) { var d = $("#toast"); if (!d) return; d.textContent = t; d.className = "toast on" + (ko ? " ko" : ""); clearTimeout(d._t); d._t = setTimeout(function () { d.className = "toast" + (ko ? " ko" : ""); }, 2600); }
+  S.toast = toast;
+  function fly(at, n, set) {
+    var r = at.getBoundingClientRect();
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("span"); s.className = "fly"; s.textContent = set[i % set.length];
+      s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + 10) + "px";
+      s.style.setProperty("--dx", (Math.random() * 220 - 110) + "px"); s.style.setProperty("--dy", (-60 - Math.random() * 120) + "px");
+      document.body.appendChild(s); setTimeout(function (x) { return function () { x.remove(); }; }(s), 1200);
+    }
+  }
+  var PRAISE = ["أحسنت! عمل دقيق 👏", "ممتاز! يدك ثابتة وعينك دقيقة ✨", "رائع! هكذا يعمل المهندس 📐", "برافو! تركيزك أثمر 🌟", "جميل جدا! واصل بنفس الهدوء 👍"];
+  var ENC = ["ركّز جيدا وخذ وقتك، اقرأ التلميح 💡", "لا تستعجل: السرعة والتركيز لا يجتمعان 🙂", "خطوة خطوة، أنت قريب من الصواب 💪", "الخطأ جزء من التعلّم، حاول مرة أخرى ✨"];
+  function pick(a, i) { return a[i % a.length]; }
+
+  /* ---------- the lab ---------- */
+  S.run = function (cfg) {
+    var KEY = "sahb_" + cfg.key, st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { st = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    var app = $("#app"), TOTAL = 0;
+    cfg.missions.forEach(function (m) { TOTAL += m.pts; });
+    document.title = cfg.docTitle;
+    $("#ttl").textContent = cfg.title; $("#sub").textContent = cfg.sub;
+    var snd = $("#snd"); snd.textContent = mute ? "🔇" : "🔊";
+    snd.setAttribute("aria-label", "الصوت");
+    snd.onclick = function () { mute = !mute; snd.textContent = mute ? "🔇" : "🔊"; try { localStorage.setItem("sahb-mute", mute ? "1" : ""); } catch (e) {} };
+
+    if (cfg.intro) { var ic = S.h("section", "card", "<h2>✋ كيف أعمل؟</h2>" + cfg.intro, app); }
+    if (cfg.book) S.h("section", "card book", "<h2>📘 من الكتاب المدرسي</h2>" + cfg.book, app);
+
+    var cards = [];
+    cfg.missions.forEach(function (m, i) {
+      var c = S.h("section", "card", "", app); c.id = "m-" + m.id;
+      S.h("h2", "", '<span class="tag">' + (i + 1) + "</span>" + m.title + '<span class="pts">' + m.pts + " ن</span>", c);
+      S.h("div", "qt", m.text, c);
+      var box = S.h("div", "", "", c);
+      var s = st[m.id] || (st[m.id] = { t: 0 });
+      var locked = function () { return !!s.done; };
+      var api = m.build(box, { locked: locked, M: S.M, F: S.F });
+      var row = S.h("div", "row", "", c);
+      var chk = S.h("button", "btn", "تحقّق ✔", row); chk.type = "button";
+      var tr = S.h("span", "tries", "", row);
+      var fb = S.h("div", "fb", "", c); fb.setAttribute("aria-live", "polite");
+      var md = S.h("div", "model", "", c);
+      function showTries() { tr.textContent = s.done ? (s.pts > 0 ? "✅ " + s.pts + " / " + m.pts + " · " + "⭐".repeat(s.stars || 0) : "0 / " + m.pts) : "المحاولة " + (s.t + 1) + " من 3"; }
+      function model() {
+        var mo = m.model, h = "<h4>📗 الإجابة النموذجية</h4>";
+        h += "<p><b>الطريقة:</b> " + mo.m + "</p>";
+        (mo.s || []).forEach(function (x) { h += "<p>" + x + "</p>"; });
+        h += "<p><b>الاستنتاج:</b> " + mo.c + "</p>";
+        var sc = m.scale || [[m.title, m.pts]];
+        h += '<table class="sc"><tr><th>سلم التنقيط</th><th>العلامة</th></tr>';
+        sc.forEach(function (r) { h += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+        md.innerHTML = h + "</table>"; md.classList.add("show");
+      }
+      function finish(ok, restore) {
+        chk.disabled = true; c.classList.add("done");
+        if (api.lock) api.lock();
+        if ((!ok || restore) && api.solve) api.solve();
+        if (ok && api.success) api.success();
+        model(); showTries();
+        if (!restore) { upd(); if (ok) { beep(true); fly(chk, 4 + (s.stars || 0) * 2, ["⭐", "🌟", "✨"]); } }
+        if (restore) { fb.className = "fb show " + (ok ? "okm" : "kom"); fb.innerHTML = ok ? "✅ أنجزت هذه المهمة." : "📌 راجع الإجابة النموذجية."; }
+      }
+      chk.onclick = function () {
+        if (s.done) return;
+        var r = api.check();
+        if (r === null) return;
+        var ok = r === true;
+        if (ok) {
+          s.done = 1; s.stars = 3 - s.t; s.pts = m.pts; save();
+          fb.className = "fb show okm"; fb.innerHTML = "✅ " + pick(PRAISE, i + s.t) + (m.okMsg ? "<br>" + m.okMsg : "");
+          toast(pick(PRAISE, i + s.t));
+          finish(true);
+          return;
+        }
+        s.t++; save();
+        c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); beep(false);
+        if (s.t >= 3) {
+          s.done = 1; s.stars = 0; s.pts = 0; save();
+          fb.className = "fb show kom"; fb.innerHTML = "لا بأس، فكلّ خطأ درسٌ يقرّبك من النجاح. انظر الشكل الصحيح والإجابة النموذجية 👇";
+          toast("لا بأس، فكلّ خطأ درسٌ يقرّبك من النجاح", true);
+          finish(false);
+          return;
+        }
+        var msg = (typeof r === "string" && r) ? r + "<br>" : "";
+        var hint = s.t === 1 ? m.h1 : m.h2;
+        if (api.hint) api.hint(s.t);
+        fb.className = "fb show hint"; fb.innerHTML = msg + "💡 <b>تلميح " + s.t + ":</b> " + hint;
+        toast(pick(ENC, i + s.t), true); fly(chk, s.t === 1 ? 3 : 5, ["⭐", "💡", "✨"]);
+        showTries();
+      };
+      showTries();
+      if (s.done) finish(s.pts > 0, true);
+      cards.push(c);
+    });
+
+    var fin = S.h("section", "card", "", app); fin.id = "final";
+    window.totalQuestionsCount = cfg.missions.length;
+    function upd() {
+      var sc = 0, stars = 0, dn = 0;
+      cfg.missions.forEach(function (m) { var s = st[m.id]; if (s && s.done) { dn++; sc += s.pts || 0; stars += s.stars || 0; } });
+      window.totalScore = sc; window.totalStars = stars; window.completedQuestions = dn;
+      $("#score").textContent = sc + " / " + TOTAL; $("#stars").textContent = "⭐ " + stars;
+      $("#prog").style.width = Math.round(dn / cfg.missions.length * 100) + "%";
+      if (dn === cfg.missions.length) {
+        var msg = sc >= 17 ? "🏅 مهندس متمكّن! عمل دقيق ومتقن." : sc >= 12 ? "👍 عمل جيد، أعد المهام التي أخطأت فيها لتتقنها." : "💪 بداية طيبة. اقرأ الإجابات النموذجية ثم أعد المختبر.";
+        fin.innerHTML = "<h2>🏁 نتيجتك في المختبر</h2><div class='big'>" + sc + " / " + TOTAL + "</div><p>⭐ " + stars + "</p><p>" + msg + "</p>" + (cfg.next ? "<p>" + cfg.next + "</p>" : "") +
+          "<button type='button' class='btn sec' id='again'>🔁 أعد المختبر من البداية</button>";
+        fin.classList.add("show");
+        $("#again").onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+      }
+    }
+    upd();
+    bidi(app);
+  };
+})();
+
+</script>
+<script>
+/* 3AM S6 (term 3): volume of a pyramid (and of a cone). The pupil drags the apex up or down to get a given volume. */
+(function () {
+  var S = SAHB, M = S.M;
+  var U = 15, X0 = 110, Y0 = 280;
+  /* o: {a, b (base cm), h0} */
+  function fig(box, o, api) {
+    var svg = S.svg(box, 360, 300, "هرم قاعدته مستطيل"), g = S.el("g", {}, svg), h = o.h0, hd, live = S.h("div", "live", "", box);
+    var dv = [o.b * U * 0.55, -o.b * U * 0.4];
+    function pt(x, y) { return { x: X0 + x * U + y * dv[0] / o.b, y: Y0 + y * dv[1] / o.b }; }
+    function draw() {
+      g.innerHTML = "";
+      var A = pt(0, 0), B = pt(o.a, 0), C = pt(o.a, o.b), D = pt(0, o.b), H = pt(o.a / 2, o.b / 2), Sx = { x: H.x, y: H.y - h * U };
+      function ln(p, q, dash, col, w) { S.el("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: col || "#1d2433", "stroke-width": w || 2, "stroke-dasharray": dash ? "5 4" : "" }, g); }
+      ln(A, B); ln(B, C); ln(C, D, true); ln(D, A, true);
+      S.el("polygon", { points: [A, B, Sx].map(function (p) { return p.x + "," + p.y; }).join(" "), fill: "rgba(11,79,138,.10)" }, g);
+      S.el("polygon", { points: [B, C, Sx].map(function (p) { return p.x + "," + p.y; }).join(" "), fill: "rgba(11,79,138,.18)" }, g);
+      ln(A, Sx); ln(B, Sx); ln(C, Sx); ln(D, Sx, true);
+      ln(H, Sx, true, "#b45309", 2); S.el("circle", { cx: H.x, cy: H.y, r: 3, fill: "#b45309" }, g);
+      [[A, "A", -16, 16], [B, "B", 6, 16], [C, "C", 6, -4], [D, "D", -16, -4], [H, "H", 6, 14], [Sx, "S", 10, -6]].forEach(function (p) { var t = S.el("text", { x: p[0].x + p[2], y: p[0].y + p[3], "font-size": 16, "font-style": "italic" }, g); t.textContent = p[1]; });
+      S.place(hd, Sx.x, Sx.y);
+      live.innerHTML = '<span class="v">AB = ' + S.f(o.a) + ' cm</span><span class="v">BC = ' + S.f(o.b) + ' cm</span><span class="v ok">SH = ' + h + " cm</span>";
+    }
+    hd = S.handle(svg, 0, 0, "", "#b45309");
+    S.drag(svg, hd, { label: "رأس الهرم S: اسحبه عموديا", raw: true, disabled: api.locked,
+      move: function (x, y) { var H = pt(o.a / 2, o.b / 2), nh = Math.round((H.y - y) / U); if (nh >= 1 && nh <= 12) { h = nh; draw(); } },
+      key: function (dx, dy) { var nh = h + (dx || -dy); if (nh >= 1 && nh <= 12) { h = nh; draw(); } },
+      text: function () { return "الارتفاع " + h + " سنتيمتر"; } });
+    draw();
+    return { h: function () { return h; }, set: function (v) { h = v; draw(); } };
+  }
+  function choice(box, api, opts, good) {
+    var sel = -1, btns = [], op = S.h("div", "opts", "", box);
+    opts.forEach(function (t, i) { var b = S.h("button", "opt", t, op); b.type = "button"; btns.push(b); b.onclick = function () { if (api.locked()) return; sel = i; btns.forEach(function (x, j) { x.classList.toggle("sel", j === i); }); }; });
+    return {
+      check: function () { if (sel < 0) { S.toast("اختر إجابة أولا", true); return null; } return sel === good ? true : ""; },
+      solve: function () { btns.forEach(function (x, j) { x.classList.toggle("good", j === good); x.classList.remove("sel"); }); },
+      success: function () { btns[good].classList.add("good"); }
+    };
+  }
+  function target(id, pts, title, o, th, text, h1, h2, model, scale) {
+    var fg;
+    return {
+      id: id, pts: pts, title: title, text: text,
+      build: function (box, api) {
+        fg = fig(box, o, api);
+        return {
+          check: function () { var h = fg.h(); if (h === th) return true; if (h === th * 3) return "انتبه: نسيت أن تقسم على 3."; return "مع " + M("SH = " + h + " cm") + " لا نحصل على الحجم المطلوب."; },
+          solve: function () { fg.set(th); }
+        };
+      },
+      h1: h1, h2: h2, model: model, scale: scale
+    };
+  }
+
+  var e1 = {
+    id: "e1", pts: 4, title: "أستكشف: الهرم ومتوازي المستطيلات",
+    text: "هرم ومتوازي مستطيلات لهما نفس القاعدة ونفس الارتفاع. ✍️ علّل في كراسك (ارجع إلى الكتاب أعلاه)، ثم اختر: حجم الهرم يساوي",
+    build: function (box, api) { return choice(box, api, ["1 نصف حجم متوازي المستطيلات", "2 ثلث حجم متوازي المستطيلات", "3 حجم متوازي المستطيلات"], 1); },
+    h1: "حجم متوازي المستطيلات = مساحة القاعدة × الارتفاع.",
+    h2: "اقرأ قانون حجم الهرم في الكتاب: ماذا نفعل بجداء مساحة القاعدة والارتفاع؟",
+    model: { m: "نقارن القانونين.", s: ["حجم متوازي المستطيلات = مساحة القاعدة × الارتفاع.", "حجم الهرم = ثلث جداء مساحة القاعدة والارتفاع."], c: "حجم الهرم ثلث حجم متوازي المستطيلات الذي له نفس القاعدة ونفس الارتفاع." },
+    scale: [["الاختيار مع التعليل", 4]]
+  };
+
+  var q1 = target("q1", 6, "أحسب ثم أسحب: هرم قاعدته مربع",
+    { a: 6, b: 6, h0: 3 }, 8,
+    "هرم " + M("SABCD") + " قاعدته مربع طول ضلعه " + M("6 cm") + " وحجمه " + M("96 cm³") + ".<br>✍️ احسب في كراسك ارتفاعه " + M("SH") + "، ثم <b>اسحب الرأس " + M("S") + "</b> حتى يصبح الارتفاع مساويا لما حسبته.",
+    "مساحة القاعدة " + M("6 × 6 = 36") + "، و " + M("V = (36 × SH) ÷ 3") + ".",
+    M("36 × SH = 96 × 3 = 288") + "، ثم " + M("SH = 288 ÷ 36") + ".",
+    { m: "حجم الهرم = (مساحة القاعدة × الارتفاع) ÷ 3.", s: ['مساحة القاعدة: <span class="mb">6 × 6 = 36</span><span class="mb">36 × SH ÷ 3 = 96</span><span class="mb">36 × SH = 288</span><span class="mb">SH = 288 ÷ 36 = 8</span>'], c: M("SH = 8 cm") + "." },
+    [["مساحة القاعدة 36", 1], ["المعادلة", 2], ["SH = 8 cm", 2], ["وضع S", 1]]);
+
+  var q2 = target("q2", 5, "أحسب ثم أسحب: هرم قاعدته مستطيل",
+    { a: 8, b: 3, h0: 10 }, 5,
+    "هرم " + M("SABCD") + " قاعدته مستطيل بعداه " + M("8 cm") + " و " + M("3 cm") + " وحجمه " + M("40 cm³") + ".<br>✍️ احسب في كراسك ارتفاعه، ثم <b>اسحب الرأس " + M("S") + "</b>.",
+    "مساحة القاعدة " + M("8 × 3 = 24") + ".",
+    M("24 × SH = 40 × 3 = 120") + "، ثم اقسم على " + M("24") + ".",
+    { m: "حجم الهرم = (مساحة القاعدة × الارتفاع) ÷ 3.", s: ['مساحة القاعدة: <span class="mb">8 × 3 = 24</span><span class="mb">24 × SH = 40 × 3 = 120</span><span class="mb">SH = 120 ÷ 24 = 5</span>'], c: M("SH = 5 cm") + "." },
+    [["مساحة القاعدة 24", 1], ["الحساب SH = 5 cm", 3], ["وضع S", 1]]);
+
+  var q3 = {
+    id: "q3", pts: 5, title: "حجم مخروط الدوران",
+    text: "مخروط دوران نصف قطر قاعدته " + M("3 cm") + " وارتفاعه " + M("4 cm") + ". ✍️ احسب في كراسك حجمه (خذ " + M("π ≈ 3,14") + ")، ثم اختر.",
+    build: function (box, api) { return choice(box, api, ["1 " + M("113,04 cm³"), "2 " + M("37,68 cm³"), "3 " + M("12,56 cm³")], 1); },
+    h1: "حجم المخروط = (مساحة القاعدة × الارتفاع) ÷ 3، ومساحة القاعدة " + M("π × r²") + ".",
+    h2: M("3,14 × 9 = 28,26") + "، ثم " + M("28,26 × 4 ÷ 3") + " = ؟",
+    model: { m: "حجم مخروط الدوران = " + M("(π × r² × h) ÷ 3") + ".", s: ['<span class="mb">3,14 × 3² = 3,14 × 9 = 28,26</span><span class="mb">28,26 × 4 = 113,04</span><span class="mb">113,04 ÷ 3 = 37,68</span>'], c: "حجم المخروط " + M("37,68 cm³") + " تقريبا." },
+    scale: [["مساحة القاعدة", 2], ["الضرب في الارتفاع والقسمة على 3", 3]]
+  };
+
+  S.run({
+    key: "3m_m6_haram_v1",
+    docTitle: "مختبر حجم الهرم والمخروط (الثالثة متوسط)",
+    title: "مختبر حجم الهرم والمخروط",
+    sub: "السنة الثالثة متوسط · المقطع السادس",
+    intro: '<div class="how">✋ <b>اسحب رأس الهرم ' + M("S") + '</b> (النقطة البرتقالية) نحو الأعلى أو الأسفل: يتغيّر الارتفاع ' + M("SH") + ' بخطوة ' + M("1 cm") + '. الرسم منظور مصغّر.<br>⌨️ على الحاسوب: Tab ثم الأسهم.<br>✍️ اكتب الحساب في كراسك قبل السحب.</div>',
+    book: '<div class="rule">«حجم الهرم يساوي ثلث جداء مساحة قاعدة وارتفاع هذا الهرم. إذا رمزنا بـ A إلى مساحة القاعدة وإلى الارتفاع بـ h وإلى الحجم بـ V فإنّ: V = ' + S.F("A × h", "3") + ' .» (ص 202)</div>' +
+      '<div class="rule">«حجم مخروط الدوران يساوي ثلث جداء مساحة قاعدة وارتفاع هذا المخروط. إذا رمزنا إلى نصف قطر القاعدة بـ r وإلى الارتفاع بـ h وإلى الحجم بـ V فإنّ: V = ' + S.F("π × r² × h", "3") + ' .» (ص 204)</div>' +
+      '<div class="src">الكتاب المدرسي للسنة الثالثة متوسط، الباب 13، «معارف».</div>',
+    missions: [e1, q1, q2, q3],
+    next: "واصل مع درس «أُتقِن: الهرم» في نفس القسم."
+  });
+})();
+
+</script>
+</body>
+</html>
