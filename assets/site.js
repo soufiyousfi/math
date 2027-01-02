@@ -2433,7 +2433,7 @@ body.sx-exam .sx-calc-fab{bottom:74px}
 
     /* ---- C. exam mode (optional) ---- */
     var EXK = "math-exam:" + rel, examOn = false, exTimer = null, exBar = null, warned = false;
-    var EXMIN = { idmaj: 40, fard: 60, wadjib: 60, series: 60, tahaddi: 45, chahada: 120, bem: 120, ikhtibar: level === "4m" ? 120 : 90 };
+    var EXMIN = { idmaj: 40, fard: 60, wadjib: 60, series: 60, tahaddi: 45, chahada: 120, bem: 120, ikhtibar: 120 };
     function exGet() { try { return JSON.parse(store(EXK) || "null"); } catch (e) { return null; } }
     function exPut(s) { store(EXK, JSON.stringify(s)); }
     function exDel() { try { localStorage.removeItem(EXK); } catch (e) {} }
